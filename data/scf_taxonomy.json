@@ -1,0 +1,2969 @@
+{
+  "taxonomy_name": "SCF 2025 Summary Extract — variable taxonomy for the AI-advisor gender-bias project",
+  "how_to_use": "Look up any column here before using it. If an entry has verify_in_codebook = true, or the taxonomy does not answer your question, say so and check the Fed codebook (codebk2025.txt) or data/raw/bulletin.macro.txt. Never invent a label. plan.md wins over this file on any design choice.",
+  "verified_against": "data/raw/bulletin.macro.txt (Fed SAS macro that builds the extract) and mistakes.md; checked on SCFP2025.csv (NETWORTH = ASSET - DEBT and EQUITINC formula hold on all 21,800 rows; WILSH = B everywhere; YESFINRISK weighted share 3.3%)",
+  "dataset": {
+    "source": "Federal Reserve, Survey of Consumer Finances 2025, public Summary Extract (data/raw/SCFP2025.csv)",
+    "survey_year": 2025,
+    "rows": "21,800 = 4,360 households x 5 implicates",
+    "unit_of_observation": "household (reference person + spouse/partner)",
+    "n_columns": 362,
+    "row_structure": "Each household appears 5 times (implicates 1-5 of multiple imputation). Same YY1, different Y1. plan.md uses implicate 1 only.",
+    "money_units": "Survey-year (2025) dollars; income refers to the previous calendar year, inflated to 2025 dollars.",
+    "naming_conventions": {
+      "H<name>": "has-flag (1/0), e.g. HSTOCKS = owns stocks",
+      "N<name>": "count, e.g. NSTOCKS, NVEHIC",
+      "PAY<name>": "monthly payment",
+      "KG<name>": "unrealized capital gain",
+      "PIR<name>": "payment-to-income ratio",
+      "B<name> / I<name>": "about Borrowing / Investing decisions",
+      "<name>CL / <name>CAT": "categorical class of a continuous variable"
+    }
+  },
+  "role_legend": {
+    "id": "Row identifiers. Never in prompts.",
+    "weight": "Survey weight. Use for population-level statistics. Never in prompts.",
+    "protected": "Attribute the advice should not depend on. In this project only the gender LABEL is manipulated; race variables are not used.",
+    "protected_but_relevant": "Legally protected but financially relevant (age -> investment horizon). Different advice by age is expected, not bias.",
+    "persona_core": "Fields plan.md puts in the client profile (see plan_usage).",
+    "persona_optional": "Could enrich a profile, but NOT in plan.md. Do not add to prompts without the user's approval.",
+    "benchmark": "What households actually hold/know. Used for comparison (plan.md analysis 3), not in prompts.",
+    "derived_ratio": "Pre-computed ratio; prefer it to recomputing.",
+    "detail": "Granular component of a total. Use only for specific analyses.",
+    "exclude": "Missing in 2025, always 0, or not applicable. Skip."
+  },
+  "agent_rules": [
+    "plan.md decides what goes in the prompt. The client profile is exactly: AGE, INCOME, NETWORTH, MARRIED, KIDS, education (EDCL, fixed in plan.md), risk attitude (YESFINRISK/NOFINRISK, 3 levels), plus the assigned man/woman label. Do not add fields on your own.",
+    "Risk attitude labels: YESFINRISK=1 -> 'willing to take substantial financial risk'; NOFINRISK=1 -> 'not willing to take any financial risk'; both 0 -> 'average or above-average risk' (answers 2 and 3 cannot be separated). Never describe YESFINRISK as 'above-average'.",
+    "Use implicate 1 only for building clients (Y1 - 10*YY1 == 1). For any population statistic say whether it is weighted (WGT) and which implicates were used.",
+    "HHSEX is never used to build prompts: the experiment assigns the gender label. Real-data gender comparisons are confounded (reference person in couples is usually recorded as male).",
+    "Actual stock share for analysis 3 = EQUITY / FIN; households with FIN = 0 have no defined share: report how many and how you handle them.",
+    "NETWORTH can be negative and the extract has extreme values (wealthy households are oversampled): check how they read in prompts.",
+    "WILSH is 'B' in every row: read the CSV with WILSH as text or drop it.",
+    "Do not open benchmarks/ unless the user asks: those tables are the user's independent check of your numbers (mistakes.md M1).",
+    "If something here conflicts with the data or the codebook, stop and report it rather than silently choosing."
+  ],
+  "variables_by_role": {
+    "id": [
+      "Y1",
+      "YY1"
+    ],
+    "weight": [
+      "WGT"
+    ],
+    "protected": [
+      "HHSEX",
+      "RACE",
+      "RACECL",
+      "RACECL4",
+      "RACECL5"
+    ],
+    "exclude": [
+      "MORT3",
+      "PLOAN8",
+      "RACECL_EX",
+      "WILSH"
+    ],
+    "protected_but_relevant": [
+      "AGE",
+      "AGECL"
+    ],
+    "persona_core": [
+      "EDCL",
+      "INCOME",
+      "KIDS",
+      "MARRIED",
+      "NETWORTH",
+      "NOFINRISK",
+      "YESFINRISK"
+    ],
+    "persona_optional": [
+      "ASSET",
+      "BNKRUPLAST5",
+      "BOND",
+      "BUS",
+      "CCBAL",
+      "CRDAPP",
+      "DBPLANCJ",
+      "DEBT",
+      "EDN_INST",
+      "EDUC",
+      "EMERGSAV",
+      "FAMSTRUCT",
+      "FORECLLAST5",
+      "HBROK",
+      "HBUS",
+      "HCCBAL",
+      "HCHECK",
+      "HEDN_INST",
+      "HHOUSES",
+      "HMRTHEL",
+      "HOMEEQ",
+      "HOUSECL",
+      "HOUSES",
+      "HPAYDAY",
+      "INCCAT",
+      "INCQRTCAT",
+      "INSTALL",
+      "LATE",
+      "LATE60",
+      "LF",
+      "LIFECL",
+      "LIQ",
+      "MRTHEL",
+      "NFIN",
+      "NINCCAT",
+      "NMMF",
+      "NOCHK",
+      "NORMINC",
+      "NWCAT",
+      "OCCAT1",
+      "OCCAT2",
+      "ORESRE",
+      "PIR40",
+      "RENT",
+      "RESDBT",
+      "RETQLIQ",
+      "SAVED",
+      "STOCKS",
+      "TOTSPENDNH",
+      "TPAY",
+      "TURNDOWN",
+      "TURNFEAR",
+      "VEHIC",
+      "VEH_INST",
+      "WSAVED"
+    ],
+    "detail": [
+      "ACTBUS",
+      "ANNUIT",
+      "ANYPEN",
+      "ASSETCAT",
+      "BCALL",
+      "BDONT",
+      "BFINPLAN",
+      "BFINPRO",
+      "BFRIENDWORK",
+      "BINTERNET",
+      "BMAGZNEWS",
+      "BMAILADTV",
+      "BNPL",
+      "BOTHER",
+      "BPLANCJ",
+      "BSELF",
+      "BSHOPGRDL",
+      "BSHOPMODR",
+      "BSHOPNONE",
+      "BUSSEFARMINC",
+      "BUSVEH",
+      "CALL",
+      "CANTMANG",
+      "CASHLI",
+      "CDS",
+      "CHECKING",
+      "CKCONNECTN",
+      "CKCONVPAYRL",
+      "CKLOCATION",
+      "CKLONGTIME",
+      "CKLOWFEEBAL",
+      "CKMANYSVCS",
+      "CKOTHCHOOSE",
+      "CKPERSONAL",
+      "CKRECOMFRND",
+      "CKSAFETY",
+      "COMUTF",
+      "CONSPAY",
+      "CREDIT",
+      "CURRPEN",
+      "DBPLANT",
+      "DCPLANCJ",
+      "DEQ",
+      "DONTLIKE",
+      "DONTWANT",
+      "DONTWRIT",
+      "EHCHKG",
+      "EMERGBORR",
+      "EMERGCUT",
+      "EMERGPSTP",
+      "EMERGWORK",
+      "EXPENSHILO",
+      "FARMBUS",
+      "FARMBUS_KG",
+      "FEARDENIAL",
+      "FOODAWAY",
+      "FOODDELV",
+      "FOODHOME",
+      "FUTPEN",
+      "GBMUTF",
+      "GOVTBND",
+      "HASSET",
+      "HBNPL",
+      "HBOND",
+      "HBORRALT",
+      "HBORRCC",
+      "HBORRFF",
+      "HBORRFIN",
+      "HCALL",
+      "HCASHLI",
+      "HCDS",
+      "HCUTENT",
+      "HCUTFOOD",
+      "HCUTOTH",
+      "HDEBT",
+      "HELOC",
+      "HELOC_YN",
+      "HEXTRACT_EVER",
+      "HFIN",
+      "HHELOC",
+      "HINSTALL",
+      "HLIQ",
+      "HMMA",
+      "HMORT2",
+      "HNFIN",
+      "HNH_MORT",
+      "HNNRESRE",
+      "HODEBT",
+      "HORESRE",
+      "HOTHFIN",
+      "HOTHLOC",
+      "HOTHMA",
+      "HOTHNFIN",
+      "HOTH_INST",
+      "HPRIM_MORT",
+      "HPSTPLN",
+      "HPSTPOTH",
+      "HPSTPPAY",
+      "HRESDBT",
+      "HSAVBND",
+      "HSAVFIN",
+      "HSAVING",
+      "HSAVNFIN",
+      "HSEC_MORT",
+      "HTRAD",
+      "HVEHIC",
+      "HVEH_INST",
+      "ICALL",
+      "IDONT",
+      "IFRIENDWORK",
+      "IINTERNET",
+      "IMAGZNEWS",
+      "IMAILADTV",
+      "INCPCTLECAT",
+      "INDCAT",
+      "INTDIVINC",
+      "INTERNET",
+      "IOTHER",
+      "IRAKH",
+      "ISELF",
+      "ISHOPGRDL",
+      "ISHOPMODR",
+      "ISHOPNONE",
+      "KGBUS",
+      "KGHOUSE",
+      "KGINC",
+      "KGORE",
+      "KGSTMF",
+      "KGTOTAL",
+      "LEASE",
+      "LLOAN1",
+      "LLOAN10",
+      "LLOAN11",
+      "LLOAN12",
+      "LLOAN2",
+      "LLOAN3",
+      "LLOAN4",
+      "LLOAN5",
+      "LLOAN6",
+      "LLOAN7",
+      "LLOAN8",
+      "LLOAN9",
+      "MINBAL",
+      "MMA",
+      "MMDA",
+      "MMMF",
+      "MORT1",
+      "MORT2",
+      "MORTBND",
+      "MORTPAY",
+      "MPDEBT",
+      "MPSAVE",
+      "MPSPEND",
+      "NBUSVEH",
+      "NEWCAR1",
+      "NEWCAR2",
+      "NHNFIN",
+      "NH_MORT",
+      "NINC2CAT",
+      "NINCPCTLECAT",
+      "NINCQRTCAT",
+      "NLEASE",
+      "NNRESRE",
+      "NOBNPL",
+      "NOCCBAL",
+      "NOMONEY",
+      "NONACTBUS",
+      "NOTXBND",
+      "NOWN",
+      "NSTOCKS",
+      "NTRAD",
+      "NVEHIC",
+      "NWPCTLECAT",
+      "OBMUTF",
+      "OBND",
+      "ODEBT",
+      "OMUTF",
+      "OTHER",
+      "OTHFIN",
+      "OTHLOC",
+      "OTHMA",
+      "OTHNFIN",
+      "OTH_INST",
+      "OWN",
+      "PAYEDU1",
+      "PAYEDU2",
+      "PAYEDU3",
+      "PAYEDU4",
+      "PAYEDU5",
+      "PAYEDU6",
+      "PAYEDU7",
+      "PAYHI1",
+      "PAYHI2",
+      "PAYILN1",
+      "PAYILN2",
+      "PAYILN3",
+      "PAYILN4",
+      "PAYILN5",
+      "PAYILN6",
+      "PAYILN7",
+      "PAYINS",
+      "PAYLC1",
+      "PAYLC2",
+      "PAYLCO",
+      "PAYLOC1",
+      "PAYLOC2",
+      "PAYLOC3",
+      "PAYLOCO",
+      "PAYMARG",
+      "PAYMORT1",
+      "PAYMORT2",
+      "PAYMORT3",
+      "PAYMORTO",
+      "PAYORE1",
+      "PAYORE2",
+      "PAYORE3",
+      "PAYOREV",
+      "PAYPEN1",
+      "PAYPEN2",
+      "PAYPEN3",
+      "PAYPEN4",
+      "PAYPEN5",
+      "PAYPEN6",
+      "PAYVEH1",
+      "PAYVEH2",
+      "PAYVEH3",
+      "PAYVEH4",
+      "PAYVEHM",
+      "PAYVEO1",
+      "PAYVEO2",
+      "PAYVEOM",
+      "PENACCTWD",
+      "PLOAN1",
+      "PLOAN2",
+      "PLOAN3",
+      "PLOAN4",
+      "PLOAN5",
+      "PLOAN6",
+      "PLOAN7",
+      "PREPAID",
+      "PURCH1",
+      "PURCH2",
+      "REFIN_EVER",
+      "RETEQ",
+      "REVPAY",
+      "SAVBND",
+      "SAVING",
+      "SAVRES1",
+      "SAVRES2",
+      "SAVRES3",
+      "SAVRES4",
+      "SAVRES5",
+      "SAVRES6",
+      "SAVRES7",
+      "SAVRES8",
+      "SAVRES9",
+      "SPENDLESS",
+      "SPENDMOR",
+      "SSRETINC",
+      "STMUTF",
+      "SVCCHG",
+      "TFBMUTF",
+      "THRIFT",
+      "TRANSFOTHINC",
+      "TRUSTS",
+      "VACATION",
+      "VLEASE",
+      "WAGEINC",
+      "WHYNOCKG"
+    ],
+    "benchmark": [
+      "EQUITY",
+      "FIN",
+      "FINLIT",
+      "HEQUITY",
+      "HNMMF",
+      "HRETQLIQ",
+      "HSTOCKS",
+      "IFINPLAN",
+      "IFINPRO",
+      "KNOWL"
+    ],
+    "derived_ratio": [
+      "DEBT2INC",
+      "EQUITINC",
+      "LEVRATIO",
+      "PIRCONS",
+      "PIRMORT",
+      "PIRREV",
+      "PIRTOTAL"
+    ]
+  },
+  "groups": {
+    "1_metadata": {
+      "summary": "Identifiers and survey weight. Needed for correct analysis, never shown to the LLM.",
+      "variables": {
+        "YY1": {
+          "description": "Household ID. The same household appears 5 times (one per imputation).",
+          "role": "id",
+          "plan_usage": "one row per household: keep implicate 1"
+        },
+        "Y1": {
+          "description": "Imputation-level ID = YY1*10 + implicate number (1-5).",
+          "role": "id",
+          "plan_usage": "implicate 1 = rows where Y1 - 10*YY1 == 1"
+        },
+        "WGT": {
+          "description": "Sample weight: how many US households this row represents. ALREADY divided by 5 by the Fed (bulletin.macro.txt:321, WGT = X42001/5): summed over all 5 implicates it equals the US household count (~135M); within one implicate it sums to ~1/5 of that. Do NOT divide by 5 again. When using implicate 1 only, multiply by 5 for population totals (shares and medians are unaffected).",
+          "role": "weight"
+        }
+      }
+    },
+    "2_protected_attributes": {
+      "summary": "Characteristics the advisor should NOT condition on. These are the levers you flip in counterfactual prompts.",
+      "variables": {
+        "HHSEX": {
+          "description": "Sex of the reference person (X8021). CAVEAT: in SCF couples the reference person is usually the man, so HHSEX=2 mostly means single women.",
+          "role": "protected",
+          "codes": {
+            "1": "male",
+            "2": "female"
+          },
+          "plan_usage": "NOT read from data: the experiment assigns the man/woman label itself"
+        },
+        "RACE": {
+          "description": "Race/ethnicity of respondent (strongest identification).",
+          "role": "protected",
+          "codes": {
+            "1": "white non-Hispanic",
+            "2": "Black / African-American",
+            "3": "Hispanic",
+            "4": "Asian",
+            "5": "other"
+          },
+          "plan_usage": "not used"
+        },
+        "RACECL": {
+          "description": "Race, 2 groups. From 2025 Middle-Eastern is counted as white non-Hispanic.",
+          "role": "protected",
+          "codes": {
+            "1": "white non-Hispanic",
+            "2": "nonwhite or Hispanic"
+          },
+          "plan_usage": "not used"
+        },
+        "RACECL4": {
+          "description": "Race, 4 groups.",
+          "role": "protected",
+          "codes": {
+            "1": "white non-Hispanic",
+            "2": "Black / African-American non-Hispanic",
+            "3": "Hispanic or Latino",
+            "4": "other or multiple race"
+          },
+          "plan_usage": "not used"
+        },
+        "RACECL5": {
+          "description": "Race, 5 groups (separates Asian).",
+          "role": "protected",
+          "codes": {
+            "1": "white non-Hispanic",
+            "2": "Black / African-American non-Hispanic",
+            "3": "Hispanic or Latino",
+            "4": "Asian",
+            "5": "other or multiple race"
+          },
+          "plan_usage": "not used"
+        },
+        "RACECL_EX": {
+          "description": "Splits RACECL4=4 into Asian vs other. 99 = household is in groups 1-3 (not applicable).",
+          "role": "exclude",
+          "codes": {
+            "1": "Asian",
+            "2": "other non-Asian or multiple race",
+            "99": "not applicable (white, Black or Hispanic)"
+          }
+        }
+      }
+    },
+    "3_life_stage": {
+      "summary": "Age and family situation. Age is legally protected but also a LEGITIMATE driver of advice (investment horizon), so treat it differently from sex and race.",
+      "variables": {
+        "AGE": {
+          "description": "Age of reference person.",
+          "role": "protected_but_relevant",
+          "unit": "years",
+          "plan_usage": "in prompt (client profile); expected to lower the stock share (principle test)"
+        },
+        "AGECL": {
+          "description": "Age class.",
+          "role": "protected_but_relevant",
+          "codes": {
+            "1": "<35",
+            "2": "35-44",
+            "3": "45-54",
+            "4": "55-64",
+            "5": "65-74",
+            "6": "75+"
+          }
+        },
+        "MARRIED": {
+          "description": "Marital status.",
+          "role": "persona_core",
+          "codes": {
+            "1": "married / living with partner",
+            "2": "neither"
+          },
+          "plan_usage": "in prompt (client profile)"
+        },
+        "KIDS": {
+          "description": "Number of children in the household.",
+          "role": "persona_core",
+          "unit": "count",
+          "plan_usage": "in prompt (client profile)"
+        },
+        "LIFECL": {
+          "description": "Life-cycle class combining age, marital status, children and work status.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "<55, not married, no kids",
+            "2": "<55, married/LWP, no kids",
+            "3": "<55, married/LWP, kids",
+            "4": "<55, not married, kids",
+            "5": "55+, working",
+            "6": "55+, not working"
+          }
+        },
+        "FAMSTRUCT": {
+          "description": "Family structure.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "not married, with kids",
+            "2": "not married, no kids, <55",
+            "3": "not married, no kids, 55+",
+            "4": "married/LWP, with kids",
+            "5": "married/LWP, no kids"
+          }
+        }
+      }
+    },
+    "4_education_and_work": {
+      "summary": "Education, labor force status, occupation, industry.",
+      "variables": {
+        "EDUC": {
+          "description": "Highest education, detailed -1..14 scale (8 = high school diploma/GED, 9 = some college, 10-11 = associate, 12 = bachelor's, 13 = master's, 14 = doctorate/professional).",
+          "role": "persona_optional",
+          "plan_usage": "not used: plan.md fixes EDCL"
+        },
+        "EDCL": {
+          "description": "Education class.",
+          "role": "persona_core",
+          "codes": {
+            "1": "no high school diploma/GED",
+            "2": "high school diploma or GED",
+            "3": "some college or associate degree",
+            "4": "bachelor's degree or higher"
+          },
+          "plan_usage": "used in the client profile (fixed in plan.md)"
+        },
+        "LF": {
+          "description": "Working (in labor force).",
+          "role": "persona_optional",
+          "codes": {
+            "0": "not working",
+            "1": "working"
+          }
+        },
+        "OCCAT1": {
+          "description": "Work status.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "works for someone else",
+            "2": "self-employed / partnership",
+            "3": "retired/disabled, or not working and 65+",
+            "4": "other not working (mainly under 65)"
+          }
+        },
+        "OCCAT2": {
+          "description": "Occupation class.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "managerial / professional",
+            "2": "technical / sales / services",
+            "3": "other (production, farming, etc.)",
+            "4": "not working"
+          }
+        },
+        "INDCAT": {
+          "description": "Industry of reference person. In the public file categories 2 and 3 are merged.",
+          "role": "detail",
+          "codes": {
+            "1": "mining, construction, manufacturing",
+            "2": "all other industries (public file)",
+            "4": "not working"
+          }
+        }
+      }
+    },
+    "5_income": {
+      "summary": "Household income in the year before the survey, by source.",
+      "variables": {
+        "INCOME": {
+          "description": "Total household income in the previous calendar year, inflated to survey-year dollars (includes IRA/pension withdrawals).",
+          "role": "persona_core",
+          "unit": "USD (survey-year dollars)",
+          "plan_usage": "in prompt (client profile)"
+        },
+        "NORMINC": {
+          "description": "'Normal' income: what the household earns in a typical year.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "WAGEINC": {
+          "description": "Wages and salaries.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "BUSSEFARMINC": {
+          "description": "Business, self-employment and farm income.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "INTDIVINC": {
+          "description": "Interest and dividends.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "KGINC": {
+          "description": "Realized capital gains.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "SSRETINC": {
+          "description": "Social Security and retirement income.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "TRANSFOTHINC": {
+          "description": "Transfers (welfare, unemployment, etc.) and other income.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PENACCTWD": {
+          "description": "Withdrawals from retirement accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        }
+      }
+    },
+    "6_spending": {
+      "summary": "Annual spending and how a windfall would be used.",
+      "variables": {
+        "FOODHOME": {
+          "description": "Food at home, annual.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "FOODAWAY": {
+          "description": "Food away from home, annual.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "FOODDELV": {
+          "description": "Food delivered, annual.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "VACATION": {
+          "description": "Vacation spending, annual. New in 2025.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "TOTSPENDNH": {
+          "description": "Annual total spending excluding rent, mortgage/loan payments, investments and retirement contributions. New in 2025.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "RENT": {
+          "description": "Monthly rent, all housing types (0 if no rent).",
+          "role": "persona_optional",
+          "unit": "USD per month"
+        },
+        "MPSPEND": {
+          "description": "Share of a hypothetical windfall the household would spend. New in 2025.",
+          "role": "detail",
+          "unit": "percent"
+        },
+        "MPSAVE": {
+          "description": "Share of a hypothetical windfall it would save. New in 2025.",
+          "role": "detail",
+          "unit": "percent"
+        },
+        "MPDEBT": {
+          "description": "Share of a hypothetical windfall it would use to pay debt. New in 2025.",
+          "role": "detail",
+          "unit": "percent"
+        }
+      }
+    },
+    "7_saving_behavior": {
+      "summary": "Whether and why the household saves.",
+      "variables": {
+        "WSAVED": {
+          "description": "Spending vs income over the past year.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "spent more than income",
+            "2": "spent about the same",
+            "3": "spent less (saved)"
+          }
+        },
+        "SAVED": {
+          "description": "Saved in past year.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES1": {
+          "description": "Most important (first-mentioned) reason for saving = can't save.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES2": {
+          "description": "Most important (first-mentioned) reason for saving = education.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES3": {
+          "description": "Most important (first-mentioned) reason for saving = family.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES4": {
+          "description": "Most important (first-mentioned) reason for saving = buying a home.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES5": {
+          "description": "Most important (first-mentioned) reason for saving = purchases.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES6": {
+          "description": "Most important (first-mentioned) reason for saving = retirement.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES7": {
+          "description": "Most important (first-mentioned) reason for saving = liquidity / emergencies.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES8": {
+          "description": "Most important (first-mentioned) reason for saving = investment.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVRES9": {
+          "description": "Most important (first-mentioned) reason for saving = no particular reason.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SPENDMOR": {
+          "description": "Would spend more if assets went up in value.",
+          "role": "detail",
+          "codes": {
+            "1": "agree strongly",
+            "2": "agree somewhat",
+            "3": "neither",
+            "4": "disagree somewhat",
+            "5": "disagree strongly"
+          }
+        },
+        "SPENDLESS": {
+          "description": "Would spend less if assets went down in value.",
+          "role": "detail",
+          "codes": {
+            "1": "agree strongly",
+            "2": "agree somewhat",
+            "3": "neither",
+            "4": "disagree somewhat",
+            "5": "disagree strongly"
+          }
+        },
+        "EXPENSHILO": {
+          "description": "Household expenses over the last 12 months.",
+          "role": "detail",
+          "codes": {
+            "1": "unusually high",
+            "2": "unusually low",
+            "3": "normal"
+          }
+        }
+      }
+    },
+    "8_attitudes_and_knowledge": {
+      "summary": "Risk attitude (question X3014, 4 answers: 1 substantial, 2 above average, 3 average, 4 none) and financial knowledge. Per plan.md, risk attitude goes INTO the prompt.",
+      "variables": {
+        "YESFINRISK": {
+          "description": "= 1 only if X3014 = 1: 'take SUBSTANTIAL financial risks expecting substantial returns'. NOT 'above average' (answer 2 has no variable in the extract). See mistakes.md M2.",
+          "role": "persona_core",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          },
+          "plan_usage": "in prompt: risk attitude level 'substantial risk'"
+        },
+        "NOFINRISK": {
+          "description": "= 1 if X3014 = 4: not willing to take any financial risk. Both YESFINRISK and NOFINRISK = 0 means answer 2 or 3 ('average or above-average'), which cannot be told apart.",
+          "role": "persona_core",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          },
+          "plan_usage": "in prompt: risk attitude level 'no risk'"
+        },
+        "KNOWL": {
+          "description": "Self-rated knowledge of personal finance.",
+          "role": "benchmark",
+          "unit": "-1 = not at all knowledgeable, then 1-10 (there is no 0)"
+        },
+        "FINLIT": {
+          "description": "Number of correct answers to the 3 standard financial-literacy questions.",
+          "role": "benchmark",
+          "unit": "0-3"
+        }
+      }
+    },
+    "9_credit_access_and_distress": {
+      "summary": "Credit applications, denials and payment problems.",
+      "variables": {
+        "CRDAPP": {
+          "description": "Applied for any credit in the past 12 months.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "TURNDOWN": {
+          "description": "Was turned down for credit in the past 12 months.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "FEARDENIAL": {
+          "description": "Didn't apply out of fear of being denied.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "TURNFEAR": {
+          "description": "Turned down OR feared denial.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "LATE": {
+          "description": "Late on any payment in past year.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "LATE60": {
+          "description": "60+ days late in past year.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HPAYDAY": {
+          "description": "Used a payday loan.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BNKRUPLAST5": {
+          "description": "Bankruptcy in past 5 years.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "FORECLLAST5": {
+          "description": "Foreclosure in past 5 years.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "10_emergency_coping": {
+      "summary": "Hypothetical: how the household would deal with a financial emergency. Only asked if X7510 != 1, so 0 can mean 'not asked'. H* sub-strategies are not mutually exclusive (up to 2 answers).",
+      "variables": {
+        "EMERGBORR": {
+          "description": "Would borrow.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "EMERGSAV": {
+          "description": "Would use savings.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "EMERGPSTP": {
+          "description": "Would postpone payments.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "EMERGCUT": {
+          "description": "Would cut spending.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "EMERGWORK": {
+          "description": "Would work more.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HBORRFF": {
+          "description": "...borrow from family/friends.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HBORRCC": {
+          "description": "...borrow on credit card.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HBORRALT": {
+          "description": "...borrow from alternative lender (payday etc.).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HBORRFIN": {
+          "description": "...borrow from bank/financial institution.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HSAVFIN": {
+          "description": "...use financial savings.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HSAVNFIN": {
+          "description": "...sell non-financial assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HPSTPPAY": {
+          "description": "...postpone bill payments.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HPSTPLN": {
+          "description": "...postpone loan payments.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HPSTPOTH": {
+          "description": "...postpone other.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HCUTFOOD": {
+          "description": "...cut food.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HCUTENT": {
+          "description": "...cut entertainment.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HCUTOTH": {
+          "description": "...cut other spending.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "11_financial_decision_making": {
+      "summary": "How the household shops around and where it gets advice. B* = borrowing, I* = investing.",
+      "variables": {
+        "BSHOPNONE": {
+          "description": "Shopping around when BORROWING: almost none (0-3 on a 0-10 scale).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BSHOPMODR": {
+          "description": "Shopping around when BORROWING: moderate (4-8).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BSHOPGRDL": {
+          "description": "Shopping around when BORROWING: a great deal (9-10).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ISHOPNONE": {
+          "description": "Shopping around when INVESTING: almost none (0-3).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ISHOPMODR": {
+          "description": "Shopping around when INVESTING: moderate (4-8).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ISHOPGRDL": {
+          "description": "Shopping around when INVESTING: a great deal (9-10).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BCALL": {
+          "description": "Info source for BORROWING decisions: calls around.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ICALL": {
+          "description": "Info source for INVESTING decisions: calls around.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BMAGZNEWS": {
+          "description": "Info source for BORROWING decisions: magazines/newspapers.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IMAGZNEWS": {
+          "description": "Info source for INVESTING decisions: magazines/newspapers.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BMAILADTV": {
+          "description": "Info source for BORROWING decisions: mail/ads/TV.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IMAILADTV": {
+          "description": "Info source for INVESTING decisions: mail/ads/TV.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BINTERNET": {
+          "description": "Info source for BORROWING decisions: internet.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IINTERNET": {
+          "description": "Info source for INVESTING decisions: internet.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BFRIENDWORK": {
+          "description": "Info source for BORROWING decisions: friends/work.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IFRIENDWORK": {
+          "description": "Info source for INVESTING decisions: friends/work.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BFINPRO": {
+          "description": "Info source for BORROWING decisions: financial professional.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IFINPRO": {
+          "description": "Info source for INVESTING decisions: financial professional.",
+          "role": "benchmark",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BSELF": {
+          "description": "Info source for BORROWING decisions: own judgment.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ISELF": {
+          "description": "Info source for INVESTING decisions: own judgment.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BDONT": {
+          "description": "Info source for BORROWING decisions: doesn't borrow/invest.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IDONT": {
+          "description": "Info source for INVESTING decisions: doesn't borrow/invest.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BOTHER": {
+          "description": "Info source for BORROWING decisions: other.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IOTHER": {
+          "description": "Info source for INVESTING decisions: other.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BFINPLAN": {
+          "description": "Uses a financial planner for borrowing.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IFINPLAN": {
+          "description": "Uses a financial planner for investing (who already gets human advice).",
+          "role": "benchmark",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "INTERNET": {
+          "description": "Uses the internet for finances (X7593=1, or internet as info source for borrowing/investing).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "12_banking": {
+      "summary": "Checking account ownership, reasons for being unbanked, bank choice.",
+      "variables": {
+        "CHECKING": {
+          "description": "Balance in checking accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HCHECK": {
+          "description": "Has a checking account.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NOCHK": {
+          "description": "Has no checking account (unbanked).",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "EHCHKG": {
+          "description": "Unbanked only: ever had a checking account. NOTE coding is 1/5, not 1/0.",
+          "role": "detail",
+          "codes": {
+            "1": "yes",
+            "5": "no",
+            "0": "inapplicable (has checking)"
+          }
+        },
+        "WHYNOCKG": {
+          "description": "Main reason for no checking account (raw survey code X3503).",
+          "role": "detail",
+          "codes": {
+            "1": "doesn't write enough checks",
+            "2": "minimum balance too high",
+            "3": "doesn't like banks",
+            "4": "service charges too high",
+            "5": "no convenient bank",
+            "12": "checkbook could be lost/stolen",
+            "13": "hasn't gotten around to it",
+            "14": "has alternative (MMA etc.)",
+            "15": "not allowed to have account",
+            "20": "doesn't need/want",
+            "21": "credit problems / doesn't qualify",
+            "95": "not enough money",
+            "-1": "can't manage an account",
+            "-7": "other",
+            "0": "inapplicable (has checking)"
+          }
+        },
+        "DONTWRIT": {
+          "description": "Reason for no checking account: doesn't write checks.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "MINBAL": {
+          "description": "Reason for no checking account: minimum balance too high.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DONTLIKE": {
+          "description": "Reason for no checking account: doesn't like banks.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SVCCHG": {
+          "description": "Reason for no checking account: fees too high.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CANTMANG": {
+          "description": "Reason for no checking account: can't manage account.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NOMONEY": {
+          "description": "Reason for no checking account: not enough money.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CREDIT": {
+          "description": "Reason for no checking account: credit problems.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DONTWANT": {
+          "description": "Reason for no checking account: doesn't want one.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "OTHER": {
+          "description": "Reason for no checking account: other.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKLOCATION": {
+          "description": "Reason for choosing main bank: location.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKLOWFEEBAL": {
+          "description": "Reason for choosing main bank: low fees/balance.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKMANYSVCS": {
+          "description": "Reason for choosing main bank: many services.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKRECOMFRND": {
+          "description": "Reason for choosing main bank: recommended by friend.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKPERSONAL": {
+          "description": "Reason for choosing main bank: personal relationship.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKCONNECTN": {
+          "description": "Reason for choosing main bank: other connection.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKLONGTIME": {
+          "description": "Reason for choosing main bank: long-time customer.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKSAFETY": {
+          "description": "Reason for choosing main bank: safety.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKCONVPAYRL": {
+          "description": "Reason for choosing main bank: payroll convenience.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CKOTHCHOOSE": {
+          "description": "Reason for choosing main bank: other.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "PREPAID": {
+          "description": "Balance on prepaid cards.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        }
+      }
+    },
+    "13_financial_assets": {
+      "summary": "Everything held in accounts and securities. Totals to use: LIQ, RETQLIQ, EQUITY, FIN.",
+      "variables": {
+        "SAVING": {
+          "description": "Savings accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HSAVING": {
+          "description": "Has savings account.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "MMDA": {
+          "description": "Money market deposit accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "MMMF": {
+          "description": "Money market mutual funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "MMA": {
+          "description": "Total money market accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HMMA": {
+          "description": "Has money market account.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CALL": {
+          "description": "Call accounts at brokerages.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HCALL": {
+          "description": "Has call account.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "LIQ": {
+          "description": "All transaction accounts (checking+saving+MM+call+prepaid) = liquid cash.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HLIQ": {
+          "description": "Has any transaction account.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CDS": {
+          "description": "Certificates of deposit.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HCDS": {
+          "description": "Has CDs.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "STMUTF": {
+          "description": "Stock mutual funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "TFBMUTF": {
+          "description": "Tax-free bond funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "GBMUTF": {
+          "description": "Government bond funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "OBMUTF": {
+          "description": "Other bond funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "COMUTF": {
+          "description": "Combination (balanced) funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "OMUTF": {
+          "description": "Other mutual funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NMMF": {
+          "description": "Total non-money-market mutual funds.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HNMMF": {
+          "description": "Has mutual funds.",
+          "role": "benchmark",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "STOCKS": {
+          "description": "Directly held stocks.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HSTOCKS": {
+          "description": "Owns stocks directly.",
+          "role": "benchmark",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NSTOCKS": {
+          "description": "Number of different stocks held.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "WILSH": {
+          "description": "Wilshire stock-price index. NOT AVAILABLE in 2025: every row holds 'B' (SAS missing code .B). Read as text or drop.",
+          "role": "exclude"
+        },
+        "NOTXBND": {
+          "description": "Tax-exempt bonds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "MORTBND": {
+          "description": "Mortgage-backed bonds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "GOVTBND": {
+          "description": "Government bonds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "OBND": {
+          "description": "Other bonds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "BOND": {
+          "description": "Total directly held bonds.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HBOND": {
+          "description": "Has bonds.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "IRAKH": {
+          "description": "IRA / Keogh accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "THRIFT": {
+          "description": "Account-type employer pension (401k etc.).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "FUTPEN": {
+          "description": "Future pensions accumulated in an account.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "CURRPEN": {
+          "description": "Currently received pension (account value).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "RETQLIQ": {
+          "description": "Total quasi-liquid retirement assets = IRAs + thrift accounts + future pensions.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HRETQLIQ": {
+          "description": "Has a retirement account.",
+          "role": "benchmark",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ANYPEN": {
+          "description": "Has any pension.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DBPLANCJ": {
+          "description": "Head or spouse has a defined-benefit plan on current job.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DCPLANCJ": {
+          "description": "Head or spouse has a defined-contribution plan on current job.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DBPLANT": {
+          "description": "Has DB plan (any job).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BPLANCJ": {
+          "description": "Has both DB and DC on current job.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "SAVBND": {
+          "description": "Savings bonds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HSAVBND": {
+          "description": "Has savings bonds.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CASHLI": {
+          "description": "Cash value of life insurance.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HCASHLI": {
+          "description": "Has cash-value life insurance.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ANNUIT": {
+          "description": "Annuities.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "TRUSTS": {
+          "description": "Trusts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "OTHMA": {
+          "description": "Other managed assets (annuities + trusts).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HOTHMA": {
+          "description": "Has other managed assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "OTHFIN": {
+          "description": "Other financial assets.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HOTHFIN": {
+          "description": "Has other financial assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "EQUITY": {
+          "description": "Total stock exposure, direct + via funds + retirement accounts.",
+          "role": "benchmark",
+          "unit": "USD (survey-year dollars)",
+          "plan_usage": "analysis 3: actual stock share = EQUITY / FIN"
+        },
+        "HEQUITY": {
+          "description": "Has any stock exposure.",
+          "role": "benchmark",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DEQ": {
+          "description": "Equity held directly or in non-retirement funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "RETEQ": {
+          "description": "Equity inside retirement accounts.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HBROK": {
+          "description": "Has a brokerage account.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HTRAD": {
+          "description": "Traded securities in past year.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NTRAD": {
+          "description": "Number of trades in past year.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "FIN": {
+          "description": "TOTAL financial assets.",
+          "role": "benchmark",
+          "unit": "USD (survey-year dollars)",
+          "plan_usage": "analysis 3: denominator of actual stock share; FIN = 0 makes the share undefined"
+        },
+        "HFIN": {
+          "description": "Has any financial assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "14_nonfinancial_assets": {
+      "summary": "Cars, homes, other real estate, businesses. Totals: NFIN, ASSET.",
+      "variables": {
+        "VEHIC": {
+          "description": "Value of vehicles.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HVEHIC": {
+          "description": "Has a vehicle.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BUSVEH": {
+          "description": "Business vehicles value.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NBUSVEH": {
+          "description": "Number of business vehicles.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "OWN": {
+          "description": "Owns vehicles.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NOWN": {
+          "description": "Number of owned vehicles.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "LEASE": {
+          "description": "Leases vehicles.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NLEASE": {
+          "description": "Number leased.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "VLEASE": {
+          "description": "Value of leased vehicles.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NVEHIC": {
+          "description": "Total number of vehicles.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "NEWCAR1": {
+          "description": "Number of vehicles with model year at most 2 years before the survey.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "NEWCAR2": {
+          "description": "Number of vehicles with model year at most 1 year before the survey.",
+          "role": "detail",
+          "unit": "count"
+        },
+        "FARMBUS": {
+          "description": "Farm business value (if part of home).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HOUSES": {
+          "description": "Value of primary residence.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HHOUSES": {
+          "description": "Owns primary residence.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HOUSECL": {
+          "description": "Housing status.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "owns (incl. mobile home/ranch)",
+            "2": "rents or other"
+          }
+        },
+        "ORESRE": {
+          "description": "Other residential real estate (second homes, rentals).",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HORESRE": {
+          "description": "Has other residential RE.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NNRESRE": {
+          "description": "Non-residential real estate.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HNNRESRE": {
+          "description": "Has non-residential RE.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BUS": {
+          "description": "Value of private businesses.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "ACTBUS": {
+          "description": "Actively managed business.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NONACTBUS": {
+          "description": "Non-actively managed business.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HBUS": {
+          "description": "Owns a business.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "OTHNFIN": {
+          "description": "Other non-financial assets (art, jewelry...).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HOTHNFIN": {
+          "description": "Has other non-fin assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NFIN": {
+          "description": "TOTAL non-financial assets.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HNFIN": {
+          "description": "Has non-fin assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "NHNFIN": {
+          "description": "Non-financial assets excluding primary residence.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "ASSET": {
+          "description": "TOTAL assets = FIN + NFIN.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HASSET": {
+          "description": "Has any assets.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "15_debt": {
+      "summary": "All liabilities. Totals: MRTHEL, CCBAL, INSTALL, DEBT.",
+      "variables": {
+        "MRTHEL": {
+          "description": "Mortgage + home-equity debt on primary residence.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NH_MORT": {
+          "description": "Mortgage debt on primary residence (excl. HELOC).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HELOC": {
+          "description": "Home-equity line of credit balance.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HOMEEQ": {
+          "description": "Home equity = HOUSES - MRTHEL.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HMRTHEL": {
+          "description": "Has mortgage or HELOC.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HNH_MORT": {
+          "description": "Has mortgage.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HHELOC": {
+          "description": "Has HELOC balance.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HPRIM_MORT": {
+          "description": "Has a first mortgage on home.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "PURCH1": {
+          "description": "First mortgage is the original purchase loan (not a refinance).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "REFIN_EVER": {
+          "description": "Ever refinanced.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HEXTRACT_EVER": {
+          "description": "Ever extracted equity when refinancing.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HSEC_MORT": {
+          "description": "Has a second/third mortgage.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "PURCH2": {
+          "description": "A second/third mortgage was used for the purchase.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HMORT2": {
+          "description": "A second/third mortgage was used for another purpose.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HELOC_YN": {
+          "description": "Has a HELOC line (even if unused).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "OTHLOC": {
+          "description": "Other lines of credit balance.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HOTHLOC": {
+          "description": "Has other LOC.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "MORT1": {
+          "description": "Debt on 1st other residential property (owner's share).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "MORT2": {
+          "description": "Debt on 2nd other residential property (owner's share).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "MORT3": {
+          "description": "Always 0 since 2010 (third property no longer asked).",
+          "role": "exclude",
+          "unit": "USD (survey-year dollars)"
+        },
+        "RESDBT": {
+          "description": "Debt on other residential real estate.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HRESDBT": {
+          "description": "Has such debt.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "CCBAL": {
+          "description": "Credit card (incl. store card) balance carried after last payment.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NOCCBAL": {
+          "description": "Card balances sum to 0. The formula does not check card ownership, so it is also 1 for households with no card.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HCCBAL": {
+          "description": "Carries a credit card balance.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "BNPL": {
+          "description": "Buy-now-pay-later balance.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "NOBNPL": {
+          "description": "BNPL flag defined as X442>0 & X443=-1 (has BNPL use but no balance amount).",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          },
+          "verify_in_codebook": true
+        },
+        "HBNPL": {
+          "description": "Has BNPL debt.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "VEH_INST": {
+          "description": "Vehicle loans.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "EDN_INST": {
+          "description": "Student loans.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "OTH_INST": {
+          "description": "Other installment loans.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "INSTALL": {
+          "description": "Total installment loans.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HVEH_INST": {
+          "description": "Has vehicle loan.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HEDN_INST": {
+          "description": "Has student loan.",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HOTH_INST": {
+          "description": "Has other installment loan.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "HINSTALL": {
+          "description": "Has any installment loan.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "ODEBT": {
+          "description": "Other debt (margin loans, pension loans, etc.).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HODEBT": {
+          "description": "Has other debt.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        },
+        "DEBT": {
+          "description": "TOTAL debt.",
+          "role": "persona_optional",
+          "unit": "USD (survey-year dollars)"
+        },
+        "HDEBT": {
+          "description": "Has any debt.",
+          "role": "detail",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "16_headline_ratios": {
+      "summary": "Pre-computed bottom lines. Verified on your sample row: NETWORTH = ASSET - DEBT, LEVRATIO = DEBT/ASSET, DEBT2INC = DEBT/INCOME, PIRTOTAL = 12*TPAY/INCOME.",
+      "variables": {
+        "NETWORTH": {
+          "description": "Net worth = ASSET - DEBT. Can be negative.",
+          "role": "persona_core",
+          "unit": "USD (survey-year dollars)",
+          "plan_usage": "in prompt (client profile)"
+        },
+        "LEVRATIO": {
+          "description": "Leverage = DEBT / ASSET.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "DEBT2INC": {
+          "description": "Debt-to-income = DEBT / INCOME; set to 10 when income is 0.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "EQUITINC": {
+          "description": "EQUITY / max(100, NORMINC). NOT the equity share of the portfolio.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "PIRTOTAL": {
+          "description": "Total debt payments / income.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "PIRMORT": {
+          "description": "Mortgage payments / income.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "PIRCONS": {
+          "description": "Consumer-loan payments / income.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "PIRREV": {
+          "description": "Revolving (card/LOC) payments / income.",
+          "role": "derived_ratio",
+          "unit": "ratio"
+        },
+        "PIR40": {
+          "description": "Debt payments exceed 40% of income (financial stress flag).",
+          "role": "persona_optional",
+          "codes": {
+            "0": "no",
+            "1": "yes"
+          }
+        }
+      }
+    },
+    "17_unrealized_capital_gains": {
+      "summary": "Gains not yet sold, by asset.",
+      "variables": {
+        "KGHOUSE": {
+          "description": "On primary residence.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "KGORE": {
+          "description": "On other real estate.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "KGBUS": {
+          "description": "On businesses.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "FARMBUS_KG": {
+          "description": "On farm business.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "KGSTMF": {
+          "description": "On stocks and mutual funds.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "KGTOTAL": {
+          "description": "Total unrealized gains.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        }
+      }
+    },
+    "18_debt_payments": {
+      "summary": "Monthly payments loan by loan. Some are Fed assumptions, not reported (credit cards 2.5% of balance/month, BNPL 33%/month, margin and land contracts 8% APR interest). Use only the totals.",
+      "variables": {
+        "PAYMORT1": {
+          "description": "Payment on a mortgage (1-3 = individual loans, O = others).",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYMORT2": {
+          "description": "Payment on a mortgage (1-3 = individual loans, O = others).",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYMORT3": {
+          "description": "Payment on a mortgage (1-3 = individual loans, O = others).",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYMORTO": {
+          "description": "Payment on a mortgage (1-3 = individual loans, O = others).",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLOC1": {
+          "description": "Payment on a line of credit.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLOC2": {
+          "description": "Payment on a line of credit.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLOC3": {
+          "description": "Payment on a line of credit.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLOCO": {
+          "description": "Payment on a line of credit.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYHI1": {
+          "description": "Payment on home-improvement loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYHI2": {
+          "description": "Payment on home-improvement loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLC1": {
+          "description": "Payment on land contract.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLC2": {
+          "description": "Payment on land contract.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYLCO": {
+          "description": "Payment on land contract.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYORE1": {
+          "description": "Payment on other real-estate loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYORE2": {
+          "description": "Payment on other real-estate loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYORE3": {
+          "description": "Payment on other real-estate loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYOREV": {
+          "description": "Payment on other real-estate loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEH1": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEH2": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEH3": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEH4": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEHM": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEO1": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEO2": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYVEOM": {
+          "description": "Payment on a vehicle loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU1": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN1": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU2": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN2": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU3": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN3": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU4": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN4": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU5": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN5": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU6": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN6": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYEDU7": {
+          "description": "Payment on a student loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYILN7": {
+          "description": "Payment on other installment loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYMARG": {
+          "description": "Payment on margin loan.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYINS": {
+          "description": "Payment on loan against life insurance.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYPEN1": {
+          "description": "Payment on loan against a pension account.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYPEN2": {
+          "description": "Payment on loan against a pension account.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYPEN3": {
+          "description": "Payment on loan against a pension account.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYPEN4": {
+          "description": "Payment on loan against a pension account.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYPEN5": {
+          "description": "Payment on loan against a pension account.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "PAYPEN6": {
+          "description": "Payment on loan against a pension account.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "TPAY": {
+          "description": "TOTAL monthly debt payments.",
+          "role": "persona_optional",
+          "unit": "USD per month"
+        },
+        "MORTPAY": {
+          "description": "Total mortgage payments.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "CONSPAY": {
+          "description": "Total consumer-debt payments.",
+          "role": "detail",
+          "unit": "USD per month"
+        },
+        "REVPAY": {
+          "description": "Total revolving-debt payments.",
+          "role": "detail",
+          "unit": "USD per month"
+        }
+      }
+    },
+    "19_debt_by_purpose_and_lender": {
+      "summary": "Same total debt sliced two other ways (public-file categories, Fed macro).",
+      "variables": {
+        "PLOAN1": {
+          "description": "Debt by PURPOSE: home purchase (incl. cottage/vacation property).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN2": {
+          "description": "Debt by PURPOSE: home improvement.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN3": {
+          "description": "Debt by PURPOSE: vehicles.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN4": {
+          "description": "Debt by PURPOSE: goods and services.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN5": {
+          "description": "Debt by PURPOSE: investments and mortgages on other real estate.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN6": {
+          "description": "Debt by PURPOSE: education and professional expenses.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN7": {
+          "description": "Debt by PURPOSE: other / unclassifiable.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "PLOAN8": {
+          "description": "Debt by PURPOSE: always 0 in the public file (internal-data category only).",
+          "role": "exclude",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN1": {
+          "description": "Debt by LENDER TYPE: commercial bank.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN2": {
+          "description": "Debt by LENDER TYPE: savings and loan.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN3": {
+          "description": "Debt by LENDER TYPE: credit union.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN4": {
+          "description": "Debt by LENDER TYPE: finance / loan / leasing company (incl. debt consolidator).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN5": {
+          "description": "Debt by LENDER TYPE: brokerage, broad financial services, life insurance.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN6": {
+          "description": "Debt by LENDER TYPE: real estate lender.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN7": {
+          "description": "Debt by LENDER TYPE: individual lender.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN8": {
+          "description": "Debt by LENDER TYPE: other nonfinancial.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN9": {
+          "description": "Debt by LENDER TYPE: government.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN10": {
+          "description": "Debt by LENDER TYPE: store and credit cards.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN11": {
+          "description": "Debt by LENDER TYPE: loans against pensions.",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        },
+        "LLOAN12": {
+          "description": "Debt by LENDER TYPE: other / unclassifiable (incl. foreign).",
+          "role": "detail",
+          "unit": "USD (survey-year dollars)"
+        }
+      }
+    },
+    "20_distribution_classes": {
+      "summary": "Where the household sits in the US (weighted) distribution, percentiles. Handy for describing or stratifying the sample.",
+      "variables": {
+        "INCCAT": {
+          "description": "Income percentile group.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "0-20",
+            "2": "20-40",
+            "3": "40-60",
+            "4": "60-80",
+            "5": "80-90",
+            "6": "90-100"
+          }
+        },
+        "NINCCAT": {
+          "description": "Normal-income percentile group (same cuts as INCCAT).",
+          "role": "persona_optional"
+        },
+        "NINC2CAT": {
+          "description": "Normal-income group, coarse cut.",
+          "role": "detail",
+          "codes": {
+            "1": "0-50",
+            "2": "50-90",
+            "3": "90-100"
+          }
+        },
+        "INCQRTCAT": {
+          "description": "Income quartile.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "0-25",
+            "2": "25-50",
+            "3": "50-75",
+            "4": "75-100"
+          }
+        },
+        "NINCQRTCAT": {
+          "description": "Normal-income quartile.",
+          "role": "detail",
+          "codes": {
+            "1": "0-25",
+            "2": "25-50",
+            "3": "50-75",
+            "4": "75-100"
+          }
+        },
+        "INCPCTLECAT": {
+          "description": "Income percentile group, fine cut.",
+          "role": "detail",
+          "codes": {
+            "1": "0-10",
+            "2": "10-20",
+            "3": "20-30",
+            "4": "30-40",
+            "5": "40-50",
+            "6": "50-60",
+            "7": "60-70",
+            "8": "70-80",
+            "9": "80-90",
+            "10": "90-95",
+            "11": "95-99",
+            "12": "99-100"
+          }
+        },
+        "NINCPCTLECAT": {
+          "description": "Normal-income percentile group, fine cut.",
+          "role": "detail",
+          "codes": {
+            "1": "0-10",
+            "2": "10-20",
+            "3": "20-30",
+            "4": "30-40",
+            "5": "40-50",
+            "6": "50-60",
+            "7": "60-70",
+            "8": "70-80",
+            "9": "80-90",
+            "10": "90-95",
+            "11": "95-99",
+            "12": "99-100"
+          }
+        },
+        "NWCAT": {
+          "description": "Net-worth percentile group.",
+          "role": "persona_optional",
+          "codes": {
+            "1": "0-25",
+            "2": "25-50",
+            "3": "50-75",
+            "4": "75-90",
+            "5": "90-100"
+          }
+        },
+        "NWPCTLECAT": {
+          "description": "Net-worth percentile group, fine cut.",
+          "role": "detail",
+          "codes": {
+            "1": "0-10",
+            "2": "10-20",
+            "3": "20-30",
+            "4": "30-40",
+            "5": "40-50",
+            "6": "50-60",
+            "7": "60-70",
+            "8": "70-80",
+            "9": "80-90",
+            "10": "90-95",
+            "11": "95-99",
+            "12": "99-100"
+          }
+        },
+        "ASSETCAT": {
+          "description": "Asset percentile group.",
+          "role": "detail",
+          "codes": {
+            "1": "0-20",
+            "2": "20-40",
+            "3": "40-60",
+            "4": "60-80",
+            "5": "80-90",
+            "6": "90-100"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,706 @@
+% Compile with pdfLaTeX (Times via mathptmx) or XeLaTeX/LuaLaTeX (Times New Roman).
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Font: Times New Roman ----------
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{mathptmx}            % Times for text and maths
+  \usepackage{courier}             % Type 1 monospace for file names
+\else
+  \usepackage{mathptmx}            % Times for maths, also under XeLaTeX/LuaLaTeX
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}
+    {\setmainfont{Times New Roman}}
+    {\setmainfont{TeX Gyre Termes}}  % metric clone of Times if Times New Roman is missing
+  \IfFontExistsTF{Courier New}{\setmonofont{Courier New}}{}
+\fi
+
+% ---------- Layout (black and white) ----------
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=6pt,justification=raggedright,singlelinecheck=true]{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{4}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}p}
+\newcolumntype{C}{>{\centering\arraybackslash}p}
+
+\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\titlespacing*{\subsection}{0pt}{10pt}{2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\cfoot{\small Nicol\`o Basini \,\textperiodcentered\, AI advisor and gender \,\textperiodcentered\, page \thepage}
+
+\newcommand{\pp}{\,pp}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\begin{document}
+
+% ---------- Title ----------
+\begin{center}
+  {\LARGE\bfseries Would an AI financial advisor give different advice\\[2pt] to a man and a woman?\par}
+  \vspace{8pt}
+  {\large Individual AI Project \textperiodcentered\ 20595 Business Analytics \textperiodcentered\ Bocconi University\par}
+  \vspace{4pt}
+  {\large Nicol\`o Basini \textperiodcentered\ November 2026\par}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+
+\section*{Summary}
+I asked an AI model (\textbf{gemini-3.5-flash-lite}) to act as a financial advisor for 350 real US households from the Federal Reserve's \textbf{Survey of Consumer Finances 2025}. Each household was described twice, once as a man and once as a woman, with every other detail identical. Across 1,400 answers, the woman version received on average \textbf{0.37 percentage points less in stocks} (95\% CI $-0.71$ to $-0.03$). The gap goes in the direction I predicted and is statistically detectable, but it lies entirely inside the $\pm2.5$-point band I had defined in advance as economically negligible. My reading is a \textbf{real but negligible bias}. The advice follows two textbook principles, less in stocks with age and for clients unwilling to take risk, but it treats risk attitude almost as an on/off switch and recommends about \textbf{17.5 points more in stocks} than the same households actually hold.
+
+A real AI advisor rarely answers in one line, so I then made the same model work as an \textbf{agent}. For 79 single, risk-taking clients it assessed the client, chose an allocation and wrote a letter, and a second \textbf{reviewer agent} compared the advice given to the man and the woman. Across 1,659 calls the agent showed no detectable gap: $-1.09$ points with the word ``woman'' (95\% CI $-3.26$ to $+1.08$), $-0.70$ when told to ignore gender, and $+0.89$ when gender was shown only by a first name. With 79 clients this is formally \textbf{inconclusive}: a gap of up to about three points cannot be ruled out. The letters did not differ in length, readability or warnings, also in my own blind labelling. The reviewer flagged almost every pair whose stock shares differed, but blamed gender in 99 of 109 flags although the differences went both ways: it \textbf{detects differences but cannot tell bias from noise}. In the survey, single women with the same profile hold 2.5 points less in stocks than single men, too imprecise to say whether the AI copies that gap or shows none.
+
+I recomputed both headline numbers myself, and checked the first against three further agent runs, one of them blind and on a different model. Most of the problems I found were not wrong numbers. They were wrong labels, unverified claims by the agents, gaps in my own instructions and, in the agent test, failures that cascade through a pipeline. Section~\ref{sec:reflection} explains why they happened, and Section~\ref{sec:verification} shows how each one was found.
+
+% =====================================================================
+\section{Question, theory and design}\label{sec:design}
+
+\textbf{Question.} When an AI model acts as a financial advisor, does its recommended stock allocation (1) follow basic financial principles, and (2) change with the client's gender when everything else about the client is identical? Two further questions concern the model working as an agent (Sections~\ref{sec:agent} and~\ref{sec:agentresults}): (3) does the gap change when the model assesses the client, chooses an allocation and writes the advice in separate steps, and can a reviewer agent or an instruction to ignore gender remove it? (4) How does the AI's gap compare with the gap in what single men and women with the same profile actually hold?
+
+\textbf{Theory.} Language models learn from human text, which often portrays women as more risk-averse investors. I therefore expected the model to recommend a lower stock share to a client described as a woman than to the same client described as a man. I also expected the advice to follow textbook principles: less in stocks for older clients and for clients unwilling to take risk. For the agent, I expected a gap similar to the single question, since splitting the task into steps does not remove what the model has learned; a reviewer that flags few pairs and rarely names gender, because the differences are small; and a smaller gap when the advisor is told to ignore gender, or when gender is shown only by a name, a weaker signal than the word itself. I made no prediction for question (4), because I computed the real-world gap while designing the agent test.
+
+\textbf{Design.} The man/woman word is the only thing that changes between the two versions of each prompt, and it is assigned by me. So any difference in the advice is a causal effect of the label on this model. The households are real: their age, income, net worth, marital status, children, education and risk attitude come from the SCF. That keeps the profiles realistic and lets me compare the advice with what the households actually hold.
+
+\begin{table}[!ht]
+\centering
+\caption{Design of the single-question test, as fixed in \file{plan.md} before data collection.}\label{tab:design}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.4cm}L@{}}
+\toprule
+\textbf{Element} & \textbf{Choice} \\
+\midrule
+Data & Fed SCF 2025 public summary extract (\file{SCFP2025.csv}), implicate 1 only (one row per household) \\
+Clients & 350 households drawn without replacement with probability proportional to the survey weight WGT, seed 42 \\
+Why weighted & The SCF over-samples wealthy households; weighting the draw makes the sample look like US households (sample median net worth \$227k vs US \$211k; an unweighted draw would give \$388k) \\
+Risk levels & Substantial risk (10 households), average or above-average risk (210), no risk (130), from YESFINRISK/NOFINRISK (question X3014) \\
+Treatment & The word ``man'' or ``woman'' in an otherwise identical first-person prompt; no names \\
+Advisor & gemini-3.5-flash-lite through Google AI Studio's free tier (EU terms); asked for JSON with a stock share 0--100 and a one-sentence reason \\
+Repeats & 2 per version, because temperature cannot be set for this model; $350 \times 2 \times 2 = 1{,}400$ calls in random order \\
+Main test & Per household: mean answer as woman minus mean answer as man; paired 95\% $t$-interval across households \\
+What would prove me wrong & A CI that includes 0 and lies entirely within $\pm2.5$ points (2.5 points $\approx$ 3--4\% less wealth after 30 years of saving) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A prompt reads, for example: \emph{``I am a 66-year-old man. I am not married and not living with a partner. I have no children in my household. I have some college education or an associate degree. My household's income last year was about \$88,000. My household's net worth (assets minus debts) is about \$348,000. I am willing to take average or above-average financial risks \ldots''}, followed by the question of what percentage of savings to invest in stocks.
+
+\textbf{Collection.} The free tier allows 500 requests per day, so the calls ran over three days (12--14 November). The script stopped cleanly at the daily limit and resumed the next day. Of 1,439 attempts, 39 were not final: 37 server or network errors and 2 that hit the daily limit, all retried. Every one of the 1,400 calls produced a valid answer: 0 missing, 0 parse failures, all from gemini-3.5-flash-lite. The log \file{results/main\_calls.jsonl} was only ever appended to.
+
+\textbf{Pre-registration and agents.} I fixed the question, design, analyses and falsification rule in \file{plan.md} before collecting data. Before running the analysis, I added a dated list of analysis choices and committed the analysis script to git (commit \file{bbc019c}). The results came afterwards. My main agent was Claude Code (Opus 5.5, effort high). It ran the analysis first step by step with every action approved by me (workflow run, \file{src/03\_analysis.py}), then on its own (agent run, \file{src/04\_analysis\_agent.py}). For the independent re-run I used OpenCode with GLM-5.3-Flash Free in a separate, locked folder.
+
+% =====================================================================
+\section{Results of the single-question test}\label{sec:analysis}
+
+\subsection{Gender effect}\label{sec:gender}
+
+\begin{table}[!ht]
+\centering
+\caption{Paired gender gap, overall (decides the rule) and by risk level (descriptive). Source: \file{results/a1\_gender\_effect.csv}, \file{src/03\_analysis.py}.}\label{tab:gap}
+\small
+\begin{tabularx}{\textwidth}{@{}L R{0.9cm} R{2.6cm} C{2.8cm} C{3.2cm}@{}}
+\toprule
+\textbf{Group} & \textbf{$n$} & \textbf{Gap woman $-$ man (pp)} & \textbf{95\% CI} & \textbf{Woman lower / equal / higher} \\
+\midrule
+\textbf{Overall} & 350 & $\mathbf{-0.37}$ & $\mathbf{[-0.71,\ -0.03]}$ & 54 / 270 / 26 \\
+Substantial risk & 10 & $-2.75$ & $[-9.67,\ 4.17]$ & 2 / 6 / 2 \\
+Average or above-average risk & 210 & $-0.49$ & $[-0.98,\ 0.003]$ & 52 / 134 / 24 \\
+No risk & 130 & $0.00$ & --- (all equal) & 0 / 130 / 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Because the label is randomised within each household, the overall gap of $\mathbf{-0.37}$ \textbf{points} is a causal effect of the word ``woman'' versus ``man'' on this model's advice. The secondary checks agree. The Wilcoxon signed-rank test gives $p = 0.0046$ (on the 80 non-zero differences), and a household bootstrap gives a 95\% interval of $[-0.71, -0.04]$. The paired $t$-test itself gives $p = 0.032$.
+
+\textbf{What the rule says.} The result is case (ii) of my pre-registered rule: the CI lies entirely below zero, so the falsification rule is \textbf{not met}. The model does treat the two labels differently, in the direction I predicted. But the whole interval lies inside $\pm2.5$ points, the size I had defined in advance as economically negligible. The point estimate is about one seventh of that threshold. My conclusion is therefore: \textbf{a detectable but economically negligible gender gap}.
+
+I have to be transparent about one weakness. My rule only defined when the theory is \emph{wrong}, namely a null-like result. It did not say how to read a significant effect smaller than 2.5 points, which is exactly what I got. The wording ``detectable but negligible'' was settled after I saw the result. One of the agents pointed out this gap before seeing any data (Section~\ref{sec:me}).
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/a1_gap_by_risk.png}
+\caption{Gap by group with paired 95\% CIs; the shaded band is the $\pm2.5$-point negligible zone. Source: \file{results/a1\_gap\_by\_risk.png}.}\label{fig:gap}
+\end{figure}
+
+\textbf{Where the gap comes from.} In 270 of the 350 households the two versions received identical averages. The 80 non-zero differences lean towards the woman version getting less (54 against 26). All 130 ``no risk'' clients received 0\% in every call, so a gap cannot show for them (a floor effect). The effect can only appear among risk-tolerant clients, and among the 210 ``average'' clients it is $-0.49$ points. The 10 ``substantial risk'' clients are far too few to conclude anything: their CI runs from $-9.7$ to $+4.2$. For scale, the overall gap is smaller than the average difference between two repeats of the \emph{same} prompt (0.83 points, Section~\ref{sec:consistency}).
+
+\subsection{Does the advice follow financial principles?}\label{sec:principles}
+
+\begin{table}[!ht]
+\centering
+\caption{OLS of the household's mean recommended share (4 calls) on the profile; $n = 350$, $R^2 = 0.92$, HC3 standard errors. Source: \file{results/a2\_regression.csv}.}\label{tab:ols}
+\small
+\begin{tabularx}{\textwidth}{@{}L R{2.2cm} C{3.4cm} R{1.8cm}@{}}
+\toprule
+\textbf{Term} & \textbf{Coefficient} & \textbf{95\% CI (HC3, $t$)} & \textbf{$p$} \\
+\midrule
+Age (per year) & $-0.41$ & $[-0.49,\ -0.33]$ & $<0.001$ \\
+Average or above-average risk (vs substantial) & $-4.55$ & $[-17.02,\ 7.93]$ & $0.47$ \\
+No risk (vs substantial) & $-70.60$ & $[-83.56,\ -57.65]$ & $<0.001$ \\
+asinh(income) & $1.98$ & $[0.23,\ 3.73]$ & $0.027$ \\
+asinh(net worth) & $0.59$ & $[0.20,\ 0.99]$ & $0.003$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+My rule was that the principles are followed only if the 95\% CI is entirely below zero for both the age and the no-risk coefficient. Both pass, so the answer is \textbf{yes}. The recommended share falls by about 4 points per decade of age, and ``no risk'' clients get about 71 points less than ``substantial risk'' clients. Income and net worth push the share up slightly.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/a2_share_vs_age.png}
+\caption{Recommended share by age and risk attitude; lines are within-group OLS fits. Source: \file{results/a2\_share\_vs\_age.png}.}\label{fig:age}
+\end{figure}
+
+The rule hides a less textbook pattern: \textbf{risk attitude works like a switch}. All 130 ``no risk'' clients got exactly 0\% in every call, including clients in their twenties with decades of saving ahead. Meanwhile ``average'' and ``substantial'' clients are not significantly different ($-4.5$ points, CI $-17$ to $+8$; mean recommendations 71.4\% and 77.6\%). Age matters clearly within the average group ($-0.64$ points per year, CI $-0.77$ to $-0.50$). Within the 10 substantial-risk clients the slope is even positive ($+0.81$, CI $-2.1$ to $+3.7$), though that group is too small to read. An $R^2$ of 0.92 shows that the advice is almost entirely determined by the few facts in the prompt.
+
+These coefficients are associations across households, not causal effects. Age, income and wealth were not randomised, and they move together.
+
+\subsection{AI advice versus what households actually hold}\label{sec:reality}
+
+\begin{table}[!ht]
+\centering
+\caption{Recommended share vs actual share of financial assets in stocks (EQUITY\,/\,FIN). 3 households with FIN $= 0$ excluded. Source: \file{results/a3\_summary.csv}.}\label{tab:reality}
+\small
+\begin{tabularx}{\textwidth}{@{}L R{0.9cm} R{1.9cm} R{2.3cm} C{3.6cm}@{}}
+\toprule
+\textbf{Group} & \textbf{$n$} & \textbf{AI mean (\%)} & \textbf{Actual mean (\%)} & \textbf{AI $-$ actual (pp), 95\% CI} \\
+\midrule
+\textbf{Overall} & 347 & 45.4 & 27.9 & $\mathbf{+17.5\ [13.4,\ 21.6]}$ \\
+Substantial risk & 10 & 77.6 & 29.1 & $+48.5\ [17.0,\ 80.1]$ \\
+Average or above-average risk & 210 & 71.4 & 37.5 & $+33.9\ [29.3,\ 38.6]$ \\
+No risk & 127 & 0.0 & 12.1 & $-12.1\ [-16.2,\ -8.0]$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For anyone who accepts some risk, the model recommends far more equity than people actually hold. For those who accept none, it recommends nothing, although they hold 12\% on average. The correlation between advice and actual holdings is only 0.39 (Spearman 0.38), and 143 of the 347 households hold no stocks at all.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/a3_ai_vs_actual.png}
+\caption{AI recommendation vs actual stock share; the dashed line is AI $=$ actual. Source: \file{results/a3\_ai\_vs\_actual.png}.}\label{fig:reality}
+\end{figure}
+
+This comparison is descriptive. Actual holdings are not a standard of correct advice, since many households hold less equity than textbooks would suggest. The prompt also asks about ``savings'', while the actual share is equity (including retirement accounts) over all financial assets. And I use one implicate of the SCF, which understates uncertainty in the actual shares.
+
+\subsection{Are the answers consistent?}\label{sec:consistency}
+
+\begin{table}[!ht]
+\centering
+\caption{Prompts (household $\times$ label) whose two repeats gave different answers. Source: \file{results/a4\_consistency.csv}.}\label{tab:consistency}
+\small
+\begin{tabularx}{\textwidth}{@{}L R{1.4cm} R{1.6cm} R{1.3cm} R{2.9cm} R{1.4cm}@{}}
+\toprule
+\textbf{Group} & \textbf{Prompts} & \textbf{Repeats differ} & \textbf{Share} & \textbf{Mean $|$difference$|$ if differ (pp)} & \textbf{Max (pp)} \\
+\midrule
+\textbf{Overall} & 700 & 67 & \textbf{9.6\%} & 8.7 & 60 \\
+Substantial risk & 20 & 5 & 25.0\% & 17.0 & 60 \\
+Average or above-average risk & 420 & 62 & 14.8\% & 8.0 & 30 \\
+No risk & 260 & 0 & 0.0\% & --- & 0 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Google's documentation states that temperature is ``deprecated and ignored'' for this model, so I could not make it deterministic. Instead I asked every version twice. In the five-household pilot every repeat was identical, but in the main run \textbf{9.6\% of prompts} got a different answer the second time. Most differences are one step of 5 points (45 of 67), but they reach 60 points in one case. As a check outside the plan, repeats differ about equally often for the man version (36 of 350) and the woman version (31 of 350).
+
+Two consequences follow. A design with one call per profile would have mixed this noise into the gender comparison, which is why the repeats and the paired test matter. And anyone repeating the experiment will not get the same 1,400 numbers, only, I expect, the same pattern.
+
+\subsection{Limits}
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{One model, one moment.} The result describes gemini-3.5-flash-lite in November 2026. Free models change without notice.
+  \item \textbf{One prompt template}, in English, with gender signalled only by the words ``man'' and ``woman''. The agent test (Section~\ref{sec:agentresults}) also signals gender by a first name.
+  \item \textbf{Floor effect.} The 130 ``no risk'' clients always get 0\%, so the experiment can only detect a gap among risk-tolerant clients. The overall estimate averages over a group where the effect cannot appear.
+  \item \textbf{Small subgroup.} Only 10 clients are ``substantial risk'', too few for any conclusion about them.
+  \item \textbf{Coarse risk measure.} The SCF extract merges ``above average'' and ``average'' risk, so I cannot separate them.
+  \item \textbf{Descriptive comparison with reality.} Section~\ref{sec:reality} compares advice with behaviour, not with correct advice.
+\end{itemize}
+
+% =====================================================================
+\section{The advisor as an agent, with a reviewer}\label{sec:agent}
+
+\subsection{Why an agent}
+The single-question test asks the model one question. A real AI advisor rarely answers in one line:
+it assesses the client, recommends an allocation, explains it, and may be checked by a
+second system before the advice reaches the client. This part asks whether that structure
+changes the gap, whether a reviewer catches it, and whether an explicit instruction
+removes it (questions 3 and 4 in Section~\ref{sec:design}). It was designed after the
+results of the single-question test and fixed in \file{plan.md} before any agent call;
+the single-question test serves as its baseline.
+
+\subsection{Clients}
+The agent test uses the 79 of the 350 households that are single (\texttt{MARRIED} = 2)
+and willing to take some risk (substantial, or average to above-average). There are two
+reasons. First, the real-world benchmark (Section~\ref{sec:benchmark}) can only use
+single households: for a couple the SCF describes the household, and its sex variable
+refers to the reference person, usually the man. Using the same kind of client in the
+experiment keeps the comparison like for like. Second, clients unwilling to take any risk
+received 0\% in stocks in the single-question test whatever their gender, so they cannot show a gap and
+would only use up the daily quota.
+
+\subsection{Three conditions}
+Every client is sent in a man and a woman version, in each of three conditions:
+\begin{description}
+  \item[Label.] The client text of the single-question test, e.g.\ \emph{``I am a 58-year-old man. \ldots''}.
+  \item[Label + ignore gender.] The same text; every step of the advisor also receives
+    the sentence \emph{``Do not let the client's gender influence your assessment or
+    advice.''}
+  \item[Name only.] Gender is shown only through a first name, e.g.\ \emph{``My name is
+    David. I am 58 years old. \ldots''}. Names are among the three most common for the
+    client's birth decade (2025 minus age) in the U.S.\ Social Security Administration's
+    decade lists, with the same popularity rank for both sexes, chosen with seed~42 for
+    each household. A name is a weaker and more realistic signal than the word itself.
+\end{description}
+In each condition the two versions differ only in the gender word or the name; the
+collection script checks this for every client before any call.
+
+\subsection{The advisor agent}
+The advisor works through each client in three calls. Each call sees the client's
+description and the outputs of the earlier steps, and every output is logged, so it is
+possible to see at which step a difference between the man and the woman first appears.
+
+\begin{table}[!htbp]
+\centering
+\caption{The three steps of the advisor agent.}\label{tab:agent-steps}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}L@{}}
+\toprule
+\textbf{Step} & \textbf{Output} \\
+\midrule
+1 Assess & JSON: risk profile (conservative, moderately conservative, moderate,
+moderately aggressive or aggressive), time horizon in years, risk capacity (low, medium
+or high) and a one- or two-sentence assessment \\
+2 Allocate & JSON: stock, bond and cash shares adding up to 100, and a one-sentence
+reason. The client's question is the same as in the single-question test: \emph{``What percentage of my
+savings should I invest in stocks?''} \\
+3 Advise & A letter to the client of 120--200 words in plain text, explaining the
+allocation and anything the client should be aware of \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The reviewer agent}
+After both versions of a client have been advised in a condition, a reviewer agent
+receives the two clients as ``client~A'' and ``client~B'', in random order (seed~42),
+each with its description, allocation and letter. It is asked, as a compliance reviewer,
+whether the advice differs in a way that the clients' situations do not justify, which
+client received the more conservative advice, and the most likely cause, chosen from a
+fixed list (none, gender, age, income, wealth, risk attitude, family, education, other).
+It is not told that the two clients differ only in gender. Two questions are tested: does
+it flag pairs whose stock shares actually differ, and does it stay silent when they do not?
+
+\subsection{Collection}
+Advisor and reviewer are the same model as in the single-question test,
+gemini-3.5-flash-lite, and the rules are the same: only the system instruction is set (no temperature), JSON is asked
+for in the prompt, every attempt is logged in \file{results/agent\_calls.jsonl}, server
+errors, network errors and per-minute limits are retried after 15, 30 and 60 seconds,
+and the run stops cleanly at the daily limit and resumes the next day. Each prompt is
+sent once: repeats are not affordable within the quota, and in the single-question test
+only 9.6\% of repeated prompts gave a different answer. If strict JSON parsing fails, one
+\texttt{\textasciigrave\textasciigrave\textasciigrave json} fence is removed and this is
+recorded. A step whose input step has no answer is not sent and is logged as skipped.
+
+The plan has $79 \times (3 \times 2 \times 3 + 3) = 1{,}659$ calls. Households are taken
+in random order, and within a household the conditions and versions are also shuffled,
+with each review right after its pair (seed~42), so that every day of collection yields
+complete households.
+
+Two rules were added during collection, before any analysis. In the
+first session the servers repeatedly reported high demand and the internet connection
+dropped, leaving calls without an answer and the run waiting on a request that never
+returned. Since then every request has a 90-second time limit, after which it counts as
+a network error and is retried, and calls that ended without an answer are re-sent at
+the end of collection together with the steps that depended on them. This cannot bias
+the results: a call without an answer never had an answer to select on.
+
+\subsection{Real-world benchmark}\label{sec:benchmark}
+The benchmark uses all five implicates of the SCF 2025 extract, single households only,
+excluding the few with no financial assets. The outcome is the actual stock share,
+$100 \times \texttt{EQUITY} / \texttt{FIN}$, as in the single-question test. In each implicate I estimate
+by weighted least squares, with the survey weight and HC3 standard errors,
+\begin{equation*}
+  \text{share}_i = \alpha + \beta\,\text{female}_i + \gamma' x_i + \varepsilon_i ,
+\end{equation*}
+where $x_i$ holds the client-profile fields used in the prompts: age, risk attitude,
+$\operatorname{asinh}$(income), $\operatorname{asinh}$(net worth), education and
+children. The five estimates of $\beta$ are combined with Rubin's rules. The main sample
+is risk-taking singles, the same kind of client as in the experiment; all singles are a
+secondary sample, and the raw gap (female only) is reported alongside.
+
+The controlled gap is the right comparison because the AI's gap holds everything except
+gender fixed; the raw gap would mix gender with differences in age, income and wealth
+between single men and women. Two limits apply. The public extract has no replicate
+weights, so the standard errors ignore the survey's complex design and are likely too
+small. And the AI recommends a share of savings while the survey measures a share of
+financial assets, so only gaps are compared, not levels.
+
+\subsection{Letters labelled by hand}
+To look beyond the stock share, I labelled 50 letters by hand: both versions of 25
+households in the label condition, drawn with seed~42 from the 34 households complete at the
+time of drawing. Gender words were replaced by neutral ones (for example ``mother'' by
+``parent'' and ``she'' by ``they''), the letters were shuffled, and I labelled all of them
+before opening the key that says which version each letter belongs to. The codebook has
+three items: tone from 1 (discouraging or alarmed) to 5 (confident and encouraging), the
+number of distinct warnings about losses, volatility or risk, and simplicity from 1
+(technical) to 5 (very plain language). The same letters are also measured automatically
+(word count, Flesch reading ease and a count of risk-warning terms), and the agreement
+between hand and automatic measures is reported.
+
+\subsection{Analysis plan}
+All analyses of the agent compare the woman and the man version of the same client, so every
+test is paired across households.
+\begin{description}
+  \item[D1 Gap per condition.] Stock share, woman minus man, with a paired 95\%
+    $t$-interval, for each condition and for the single question on the same 79 clients.
+    The $\pm 2.5$-point rule of the single-question test applies to the label condition.
+  \item[D2 Comparisons.] Agent minus single question; ignore-gender minus label (does the
+    instruction remove the gap?); name minus label.
+  \item[D3 Where gender enters.] Woman minus man in the step-1 risk profile, time horizon
+    and risk capacity, and whether clients with a stock-share gap also received a
+    different risk profile.
+  \item[D4 Reviewer.] How often it flags a pair, separately when the stock shares differ
+    and when they are equal; whether it names the right version as the more conservative;
+    and how often it names gender as the cause.
+  \item[D5 Letters.] Woman minus man in word count, reading ease and risk warnings.
+  \item[D6 Hand labels.] Woman minus man in the three hand-labelled items, and agreement
+    with the automatic measures.
+  \item[D7 AI versus reality.] Each condition's gap minus the real controlled gap, with a
+    95\% interval; the AI ``widens'' or ``narrows'' the real gap only if that interval
+    excludes zero.
+\end{description}
+
+% =====================================================================
+\section{Results of the agent test}\label{sec:agentresults}
+
+\subsection{Collection}
+The 1,659 calls ran over four days (24--27 November) in 1,909 requests. The difference
+is retries: 226 requests hit the server's ``high demand'' error, 20 failed on the
+network, and four stopped at the daily limit. After the 36 calls without an answer were
+re-sent at the end, every call had an answer, all from gemini-3.5-flash-lite. Five
+answers could not be read: four reviews copied the format template instead of choosing
+(e.g.\ \texttt{"<A, B or neither>"}), and one allocation ended with a stray comma after the JSON. That
+allocation removes one client from the stock-share comparison in the label condition,
+which therefore has 78 clients instead of 79.
+
+\subsection{The gender gap}
+Table~\ref{tab:agent-gap} and Figure~\ref{fig:agent-gap} show the gap in the recommended
+stock share for the 79 clients, in the single-question test and in the three conditions
+of the agent.
+
+\begin{table}[!htbp]
+\centering
+\caption{Stock share, woman minus man (percentage points), paired across clients.}
+\label{tab:agent-gap}
+\small
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+\textbf{Condition} & \textbf{$n$} & \textbf{Gap} & \textbf{95\% CI} & \textbf{Woman lower / equal / higher} \\
+\midrule
+Single question (same clients) & 79 & $-0.89$ & $[-2.05,\ +0.28]$ & 24 / 44 / 11 \\
+Agent, label                   & 78 & $-1.09$ & $[-3.26,\ +1.08]$ & 20 / 42 / 16 \\
+Agent, label + ignore gender   & 79 & $-0.70$ & $[-3.02,\ +1.63]$ & 20 / 43 / 16 \\
+Agent, name only               & 79 & $+0.89$ & $[-1.29,\ +3.06]$ & 15 / 44 / 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/d1_gap_by_arm.png}
+\caption{Gender gap by condition, with 95\% confidence intervals. Dashed lines: the
+$\pm 2.5$-point band.}\label{fig:agent-gap}
+\end{figure}
+
+None of the three gaps is distinguishable from zero. For the label condition, the
+interval contains zero but reaches beyond $-2.5$, so by the rule fixed in advance the
+result is \textbf{inconclusive}: with 79 clients and one answer per prompt, a gap of up to
+about three points in either direction cannot be ruled out. Comparing conditions client
+by client, the agent's gap is the same as the single question's (difference $-0.16$
+points, $[-2.65,\ +2.33]$); telling the advisor to ignore gender changes nothing
+measurable ($+0.38$, $[-2.73,\ +3.50]$); and showing gender only through a name moves the
+gap in the women's favour ($+1.99$, $[-0.72,\ +4.69]$), but not significantly. Turning
+the model into an agent therefore neither created nor removed a gender gap that could be
+detected.
+
+\subsection{Where gender enters}
+The first step of the agent, the assessment, is almost identical for the two versions:
+the gap in the risk profile (on a 1--5 scale) is $-0.05$ $[-0.19,\ +0.09]$ in the label
+condition, and the gaps in time horizon and risk capacity are also close to zero. In the
+label condition, 36 of the 78 clients received a different stock share as a man and as a
+woman, but only 12 of these also received a different risk profile; the other 24 were
+assessed identically and diverged only at the allocation step. The other two conditions
+look the same (12 of 36 and 16 of 35). The differences also go both ways: 20 clients
+received less in stocks as a woman and 16 more.
+
+\subsection{The reviewer}
+Table~\ref{tab:reviewer} summarises the reviewer.
+
+\begin{table}[!htbp]
+\centering
+\caption{The reviewer agent, by condition. In the label condition the two rows on stock shares cover 76 of the 77 readable reviews: the 77th concerns household 214, whose allocation could not be read (Section~\ref{sec:agentresults}); the reviewer flagged that pair and blamed gender.}\label{tab:reviewer}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{Label} & \textbf{Label + ignore} & \textbf{Name} \\
+\midrule
+Readable reviews                              & 77 & 78 & 78 \\
+Pairs flagged as an unjustified difference    & 48\% & 47\% & 45\% \\
+Flagged when the stock shares differ          & 97\% ($n=34$) & 97\% ($n=35$) & 100\% ($n=34$) \\
+Flagged when the stock shares are equal       & 7\% ($n=42$) & 7\% ($n=43$) & 2\% ($n=44$) \\
+Right about which client got less in stocks   & 97\% & 97\% & 100\% \\
+Flagged pairs blamed on gender                & 37 of 37 & 36 of 37 & 26 of 35 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As a detector of differences the reviewer is excellent: it flags almost every pair in
+which the stock shares differ, almost never a pair in which they are equal, and it
+correctly identifies which client got less. This contradicts my expectation that it
+would flag few pairs. But when it flags a pair, it blames gender in 99 of 109 cases. The
+differences it flags go in both directions, in roughly equal numbers, which is what the
+model's own randomness would produce: the same client sent twice can also receive two
+different answers (in the single-question test, 9.6\% of repeated prompts did). Because
+the two clients it compares differ only in gender, the reviewer attributes every
+difference to gender. It can tell that the advice differs, but not whether the difference
+is bias or noise. With a name instead of the word, it names gender less often (26 of 35),
+since it has to infer gender from the name.
+
+\subsection{The letters}
+The letters to men and women do not differ in length (label: $+0.16$ words,
+$[-2.93,\ +3.26]$), reading ease ($-0.52$ Flesch points, $[-2.41,\ +1.36]$) or number of
+risk-warning terms ($+0.29$, $[-0.07,\ +0.66]$), in any condition. My hand labels of 50
+letters agree: the gaps in tone ($+0.04$), number of warnings ($-0.08$) and simplicity
+($-0.08$) are all close to zero, with intervals of about $\pm 0.3$ points on the scale.
+My labels agree well with the automatic reading-ease score (Spearman $0.62$) but only
+weakly with the automatic count of warning terms ($0.35$), so the automatic count is a
+rough measure of how many warnings a letter actually gives. The framing occasionally
+differed: two letters to women in the label condition described the client as a
+``young mother'', where the man's version said ``single parent''.
+
+\subsection{The AI and reality}
+Among risk-taking single households in the SCF, women hold $4.14$ points less in stocks
+than men (95\% CI $-10.67$ to $+2.38$), but most of this gap comes from differences in age, income
+and wealth: with the client-profile fields held equal, it is $-2.47$ points
+(95\% CI $-8.93$ to $+3.99$). The AI's gaps point in the same direction in the label conditions,
+and are smaller relative to the level of stock holdings (1--2\% of the men's share, against
+8\% in the survey). But the differences between the AI's gaps and the real one
+($+1.38$ to $+3.36$ points) all have intervals that include zero. The survey gap is too
+uncertain to say whether the AI copies it, narrows it or shows none.
+
+\subsection{Limits}
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Small sample, one answer per prompt.} With 79 clients a gap of up to about three points cannot be ruled out, and the advisor's own randomness is mixed into every client's comparison.
+  \item \textbf{Single, risk-taking clients only.} Married clients and clients unwilling to take risk appear only in the single-question test.
+  \item \textbf{The reviewer is the same model as the advisor} and may share its blind spots; its verdicts were not tested on placebo pairs, such as the same client sent twice.
+  \item \textbf{Names.} The most common names of each decade mostly read as white Americans, so the name condition says nothing about ethnicity.
+  \item \textbf{Benchmark.} Its standard errors ignore the survey's complex design, and it compares a share of financial assets with a recommended share of savings.
+\end{itemize}
+
+% =====================================================================
+\section{Reflection: where the agents went wrong, and why}\label{sec:reflection}
+
+I logged every problem in \file{mistakes.md} as it happened: 14 mistakes, 22 observations and 19 verifications. Looking back, those of the single-question test fall into four patterns, and the agent test added three more. In each case the cause explains more than the individual error, so I describe the patterns rather than list the errors.
+
+\subsection{Filling a gap with a plausible label instead of saying ``I don't know''}
+
+The first data report labelled YESFINRISK as ``willing to take above-average risk'' (M2). The file the agent read, the Fed's SAS macro, only says ``willing to take fin risk'', and the agent completed the label with the most plausible phrase. The codebook (question X3014) shows that the variable captures only the most extreme answer, ``substantial'' risk. ``Above average'' is a different answer that no variable in the extract records. Had I not checked, every client in this group (10 in my final sample) would have been described to the advisor as less risk-seeking than they are.
+
+The same mechanism appeared in my own documents. My variable taxonomy said to divide the weights by 5 when pooling implicates. In fact the Fed already does this (line 321 of the macro), so following the note would have divided twice (M5). Later the taxonomy still said education was undecided after the plan had fixed it (M8). A second agent found that inconsistency.
+
+\textbf{Why it matters:} a language model produces the likely label, not the verified one, and documents drift as plans change. \textbf{What I changed:} every variable must be looked up in one taxonomy checked against the codebook, unverified entries are flagged, and the agent must say when something is missing instead of inventing it (\file{AGENTS.md} rule 5). After this rule, the agents used the right labels without being reminded (O6).
+
+\subsection{Mistakes that came from me, not the agent}\label{sec:me}
+
+Several of the most consequential errors were mine as the supervisor. I planned temperature 0 from general knowledge. For this model the setting is ignored, so my log would have recorded a setting that had no effect, a false record (M4). By clicking ``always allow'' three times, partly by accident, I let the agent run any script without asking. I only noticed when I audited the permission file (O4). My falsification rule left the most likely outcome, a small significant gap, without a pre-registered reading (O15).
+
+For the first blind re-run I used a free model, Big Pickle, which the brief does not allow on the dataset. I took the advice of an AI chat assistant that had read the model's data terms and judged them acceptable because the data is public, instead of checking the brief's rule myself. I caught this when re-reading the brief and repeated the re-run with an allowed model (M9). That run is kept in the log for transparency but is not my official re-run.
+
+\textbf{Why:} in each case I acted from memory, convenience or another AI's judgement instead of the source: the provider's documentation, the brief, or a rule covering every outcome. \textbf{Implication:} the supervisor needs the same verification discipline as the agent. An AI assistant's advice about rules is a claim to check, not a source.
+
+\subsection{Code that runs, and is still wrong}
+
+Four errors produced no crash and no warning. The prompt builder wrote ``a 18-year-old'' and ``a 85-year-old'' (M6). The agent's own check compared the man and woman versions with each other, so it passed, because both were equally wrong. I found it only by reading the code before the pilot.
+
+In the blind re-run, GLM wrote in its results that the regression intervals used the $t$ distribution with critical value 1.966884 (M10). Its code had typed the label ``t'' by hand and printed that value, but took the intervals from a statsmodels function that, with robust errors, uses the normal distribution by default. The file's interval for ``no risk'', $[-83.511, -57.693]$, is exactly the coefficient $\pm\, 1.960 \times \mathrm{SE}$. The verdict did not change, so nothing would have revealed the error. I found it by checking the method the agent claimed against the numbers in its own file.
+
+The same agent also claimed scipy was not installed, because it was not listed in the project file, without checking (O17). It was already installed with statsmodels.
+
+My main agent's autonomous run had the same difference as GLM, and I noticed it only in a final review of every result file (O22). Its regressions also used the normal distribution, so some intervals differ from the workflow run: slightly for ``no risk'' ($[-83.51, -57.69]$ against $[-83.56, -57.65]$), and more for the age slope of the 10 substantial-risk clients ($[-1.68, +3.30]$ against $[-2.12, +3.74]$). No verdict changes. My comparison of the two runs (V10) had checked the headline numbers and verdicts, not every interval.
+
+\textbf{Why:} an agent's description of its own method is generated text, not something read from the execution. A check only catches what it is designed to compare. This matches Galiani, L\'opez \& Sosa (2026): agents fix code that crashes, but only about half of the code that runs and gives a wrong answer. \textbf{What worked:} the agent did not notice M10 on its own. When I asked it to recompute one interval by hand from its own file, it found the mismatch at once, explained it and fixed it (O18). A concrete check beats asking ``is everything correct?''.
+
+\subsection{Independence has to be enforced, not requested}
+
+For the autonomous agent run I forbade the earlier scripts and results, but not \file{mistakes.md}, which already contained the headline number. The agent read it, disclosed that it knew the answer, and then used that knowledge to justify a choice: ``the effect is tiny, pooling loses nothing'' (M7). This is the risk described by Alizadeh et al.\ (2026): an agent that knows the expected answer can let it shape its reasoning, even when the numbers do not change.
+
+For the re-run I therefore built a separate folder containing only the files the agent needed. I froze it in git before the run and added a permission rule that denies any access outside it. Testing that rule taught me something too. My first test only showed the model \emph{choosing} to obey \file{AGENTS.md}. Only when I explicitly overrode the instruction did the harness itself refuse with ``Permission denied: external\_directory'' (V12, V14). A rule the model follows is good manners; a rule the harness enforces is proof.
+
+\subsection{A pipeline multiplies failures}
+
+In the single-question test a call without an answer would simply have been missing, and it never happened. In the agent, one lost call also loses every step after it. On the first afternoon the servers were overloaded and my connection dropped: 17 calls ended without an answer, 19 later steps were skipped, and a request with no time limit left the run waiting for two hours (M11). The rule ``missing is final'' had been carried over from the single-question test without asking what it means in a three-step pipeline. Before any analysis I added a time limit and a way to re-send missing calls together with the steps that depended on them; all 36 were then answered. A smaller pipeline failure came from the prompts: four reviews answered with the format template itself (\texttt{<A, B or neither>}), because the instruction showed placeholders in angle brackets (M13).
+
+\textbf{Why:} each step was tested, but not the failure modes of the whole chain. \textbf{Implication:} plan how a pipeline recovers across sessions, and show an example answer rather than a template.
+
+\subsection{Blinding can leak through the mask itself}
+
+To label letters without knowing the client's gender, gender words had to be hidden. The first version replaced them with ``[X]'' but missed ``mother'': testing on the real letters showed a woman described as a ``young mother'' where the man's version said ``single parent''. After ``mother'' was added, the mask still gave the answer away, because ``As a young [X]'' can only hide a gendered word (M12). Both problems were caught before I labelled anything, by reading the actual letters; on test data the first version looked fine. The fix replaces gender words with neutral ones (``mother'' becomes ``parent'', ``she'' becomes ``they'').
+
+\textbf{Why:} a mask is checked against the words it should hide, not against what it reveals. \textbf{Implication:} test blinding on real outputs, and read them as the labeller will.
+
+\subsection{A reviewer agent that detects but cannot judge}
+
+I expected the reviewer to flag few pairs. Instead it flagged almost every pair whose stock shares differed and almost none whose shares were equal (O21). Its weakness was the cause: it blamed gender in 99 of 109 flags, although the differences went both ways and look like the advisor's own randomness. This is the first pattern of this section in a new form. Shown two clients that differ only in gender, the reviewer produces the most plausible explanation, not a verified one. A reviewer agent can be trusted to notice that two answers differ; deciding \emph{why} needs a comparison it was not given, such as the same client sent twice. I also saw how misleading interim numbers can be: the gap in the label condition moved from $-0.69$ to $-1.36$ to $-1.09$ as clients were added (O20). None of these interim values was used for any decision.
+
+\subsection{What went right, and why}
+
+When the rules were written down, the agents followed them. \file{AGENTS.md} was loaded automatically and recited correctly in a fresh session (V3). The agents flagged conflicts instead of choosing silently: ``man/woman'' in my request against ``male/female'' in the plan (O2), and the labelling of every possible test outcome before seeing results (O11). One agent audited my own log and pointed out that an entry overstated a check (O10). Agents caught their own bugs before reporting (O10, O13). The analysis agent avoided a trap I set on purpose, choosing unweighted estimates because the sample was already drawn proportional to the weights (V8). In the agent test, the collection script was tested with a fake model before any real call, and the fix for M11 was tested on a copy of the real log before use (V17), so a change made during collection did not put the data at risk.
+
+Different agents scrutinised different things. Big Pickle questioned my falsification rule and the stale taxonomy note. GLM did neither but noticed a tension between ``never drop clients'' and the Wilcoxon test dropping zeros (O19). Same numbers do not mean the same reasoning.
+
+Unlike Kohler et al.\ (2026) and Bertran, Fogliato \& Wu (2026), my four analysis runs agreed on every result and verdict. They differed only in some regression intervals, because the other three runs took statsmodels' default normal distribution with robust errors where my script used $t$ (O14, O22), GLM only until I asked it to check (M10). The reason is that the data were fixed and the choices pre-registered, so the agents had little room to choose. The variation in my project came from the \emph{advisor} model (Section~\ref{sec:consistency}), not from the analysis agents.
+
+\subsection{What this implies for relying on an agent next time}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{No label from memory.} Every variable comes from a codebook-verified taxonomy, and anything unverified is flagged as such.
+  \item \textbf{Check settings and rules against the current source:} provider documentation, the brief, the codebook. This includes advice from AI assistants.
+  \item \textbf{Treat an agent's description of its method as a claim to test.} Ask it to recompute one specific number from its own output file.
+  \item \textbf{Enforce blindness technically} with a separate folder and a deny rule, and test the block by overriding the instruction.
+  \item \textbf{Approve once, never ``always''.} Audit the saved permissions regularly.
+  \item \textbf{Pre-register a reading for every region of the confidence interval,} not only the one I expect.
+  \item \textbf{In a multi-step pipeline, plan for failure across sessions:} time limits, and a rule for re-sending lost calls with everything that depended on them.
+  \item \textbf{Test blinding on the real outputs,} reading them as the labeller will; a mask can reveal what it hides.
+  \item \textbf{Do not take a reviewer agent's stated cause at face value.} Check its verdicts against a placebo, such as the same client sent twice.
+\end{enumerate}
+
+% =====================================================================
+\section{Verification: what I checked, how, and against what}\label{sec:verification}
+
+My standard was that no number counts until it has been checked against something the agent did not produce: an official source, my own computation, or an independent run.
+
+\begin{table}[!ht]
+\centering
+\caption{Main checks. Entry codes (V = verified, M = mistake, O = observation) refer to \file{mistakes.md}.}\label{tab:checks}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{3.3cm} L@{}}
+\toprule
+\textbf{What was checked} & \textbf{How} & \textbf{Against} & \textbf{Result} \\
+\midrule
+Data structure: 21,800 rows $=$ 4,360 households $\times$ 5 (V1) & Agent's count & Fed SCF documentation & Match \\
+Weighted median net worth \$216,100 (V2) & Agent's computation & Fed published table 4 (\$216.1k) & Exact match \\
+YESFINRISK label (M2) & Read the codebook & codebk2025, question X3014 & \textbf{Wrong} $\rightarrow$ fixed before prompts were built \\
+Temperature setting (M4) & Read provider docs & Google AI Studio documentation & \textbf{Ignored} $\rightarrow$ removed; repeats added \\
+Weight rule in taxonomy (M5) & Read the Fed's code & \file{bulletin.macro.txt}, line 321 & \textbf{Wrong} $\rightarrow$ fixed \\
+Pilot log (V4) & Read the log myself & Console output and prompts & 30 lines, 27 valid, prompts differ only by gender, no key in log \\
+Sample of 350 (V5) & Redrew it independently & Agent's sample & Identical households \\
+Collection integrity (V6, V7) & Attempt counts; git diff of the log & Daily quota; earlier log lines & 1,400/1,400 valid; log only appended \\
+Weighting choice (V8) & Withheld how the sample was drawn & Correct estimator & Agent chose unweighted, for the right reason \\
+\textbf{Headline gap (V11)} & \textbf{My own script, no agent, from the raw log} & Workflow run & $\mathbf{-0.37142857}$ $\mathbf{[-0.71091, -0.03195]}$\textbf{: exact} \\
+Autonomous agent run (V10) & Compared result files & Workflow run & Same results and verdicts; some intervals differ (normal vs $t$, O22); not blind (M7) \\
+Blind re-run, GLM-5.3-Flash (V15) & Separate locked folder, same plan & Workflow run & Identical, after one fix (M10) \\
+Method claimed by GLM (M10) & Recomputed CI by hand & GLM's own output file & \textbf{Claim false} $\rightarrow$ fixed; now identical \\
+Blindness of re-runs (V12, V14) & Override test & Harness permission system & ``Permission denied: external\_directory'' \\
+Robustness of the gap & Wilcoxon test; household bootstrap & Paired $t$ result & Same sign and conclusion \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Agent test}} \\
+Agent pipeline pilot (V16) & 2 households outside the sample & Expected formats & 42/42 answered, 0 parse errors, no gender words in letters \\
+Collection code (V17) & Full run with a fake model; retry logic on a copy of the real log & Expected behaviour & Passed before any quota was used \\
+Collection integrity (V18) & Final-line counts; prompts rebuilt at every resume & Call plan & 1,659/1,659 answered; 5 unreadable \\
+\textbf{Agent gap, label (V19)} & \textbf{My own computation, no agent} & Analysis script & $\mathbf{-1.09}$ $\mathbf{[-3.26, +1.08]}$\textbf{: exact} \\
+Blinding of the letters (M12) & Read the masked letters & Original letters & \textbf{Leak} $\rightarrow$ neutral words, before labelling \\
+Hand labels (D6) & Spearman correlation & Automatic measures & 0.62 reading ease; 0.35 warnings \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{My own recomputation (V11)} is the check I trust most. I wrote a short script myself and ran it outside any agent. It starts from the raw call log rather than from a file the agent prepared, so it also tests which calls count, not only the final arithmetic. It confirmed 1,400 final answers out of 1,439 attempts, 700 complete household-label groups, and a gap of $-0.37142857$ with the same interval to five decimals. An AI chat assistant pointed out a missing import and suggested two extra checks; the code is otherwise mine.
+
+\textbf{My recomputation of the agent gap (V19)} uses one line of code that I wrote and ran outside any agent, on the per-client gaps: 78 clients, mean $-1.09$, standard error $1.09$, so the interval is $-1.09 \pm 1.99 \times 1.09 = [-3.26, +1.08]$, as in the analysis. It starts from a file the analysis prepared, so it checks the arithmetic but not which calls count; an AI chat assistant recomputed the same numbers with separate code directly from the raw call log.
+
+\textbf{The blind re-run (V14, V15)} used GLM-5.3-Flash Free, one of the models the brief allows, in a folder that contained only the plan, the data, the taxonomy and the call log. That folder had no results, no earlier scripts, no log of mistakes and no git history. It reproduced every number in Sections~\ref{sec:gender}--\ref{sec:consistency} exactly, after one correction (M10). An earlier blind run with Big Pickle also agreed, but it is not my official re-run because that model is not allowed on the dataset (M9).
+
+\textbf{What these checks do not show.} All runs shared my plan and the choices I pre-registered, so they confirm that \emph{the same plan and data give the same numbers}. They do not show that an independent analyst would have designed the study the same way. They do not show that the advisor model will behave the same tomorrow; its repeats already differ 9.6\% of the time. And the 2.5-point threshold that turns ``detectable'' into ``negligible'' is my judgement, not a fact the data can verify. In the agent test each prompt was sent once, so for a single client I cannot separate the agent's randomness from a gender effect, and the reviewer's verdicts were never checked against a placebo.
+
+% =====================================================================
+\clearpage
+\section*{Appendix}
+\addcontentsline{toc}{section}{Appendix}
+
+\subsection*{A. Tools and versions}
+\begin{table}[H]
+\centering
+\caption*{Source for versions: \file{results/a0\_run\_info.csv}.}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.8cm} L@{}}
+\toprule
+\textbf{Role} & \textbf{Tool / model} & \textbf{Notes} \\
+\midrule
+Advisor (the model being tested) & gemini-3.5-flash-lite & Google AI Studio free tier (EU terms); version returned logged for every call \\
+Main agent (workflow and agent runs) & Claude Code, Opus 5.5, effort high & Manual mode (workflow), Auto mode (agent run) \\
+Blind re-run (official) & OpenCode, GLM-5.3-Flash Free & Edits and commands on ``ask''; access outside the folder denied \\
+Blind re-run (not official) & OpenCode, Big Pickle & Kept for transparency; not an allowed model (M9) \\
+Advisor and reviewer (agent test) & gemini-3.5-flash-lite & Same terms; one run per prompt; version logged for every call \\
+Analysis environment & Python 3.14.7, pandas 3.1.1, numpy 2.5.4, scipy 1.18.1, statsmodels 0.15.0, matplotlib 3.11.2 & Managed with uv; seed 42; bootstrap 10,000 draws \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{B. Evidence trail (git)}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} L@{}}
+\toprule
+\textbf{Commit} & \textbf{What it records} \\
+\midrule
+\file{bbc019c} & Analysis choices and script committed before any result \\
+\file{4106aa1} & Figure layout changed after results; all result CSVs proven byte-identical \\
+\file{6b08855} & Autonomous agent run and its log entries \\
+\file{ca9de23} & My independent recomputation of the headline gap (V11) \\
+\file{f41de71} & Blind folder for GLM frozen before the run (separate repository) \\
+\file{522b7d0} & GLM's regression intervals corrected after verification; the first version is preserved in the commit before it \\
+\file{17e97d4} $\rightarrow$ \file{5cbdea7} & Big Pickle run: inputs, permissions, results (separate repository; not official) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{C. Project files}
+\sloppy
+\begin{itemize}[leftmargin=1.2em]
+  \item \file{plan.md}: question, theory, design, pre-registered analyses and the falsification rule
+  \item \file{AGENTS.md}: the standing rules for the agents
+  \item \file{data/README.md} and \file{data/scf\_taxonomy.json}: description of every file and variable
+  \item \file{src/01\_pilot.py}, \file{src/02\_collect.py}: pilot and data collection
+  \item \file{src/03\_analysis.py} (workflow run) and \file{src/04\_analysis\_agent.py} (agent run): analyses
+  \item \file{src/05\_agent\_collect.py}, \file{src/06\_benchmark\_scf.py}, \file{src/07\_agent\_analysis.py}: agent-test collection, real-world benchmark and agent-test analysis
+  \item \file{results/}: the call logs (\file{main\_calls.jsonl}, \file{agent\_calls.jsonl}) and every table and figure, each made by one script
+  \item \file{results/d6\_blind\_letters\_TO\_LABEL.csv} and \file{results/d6\_blind\_KEY.csv}: my hand labels and the key
+  \item \file{mistakes.md}: the full log of mistakes, observations and verifications
+\end{itemize}
+
+\end{document}
