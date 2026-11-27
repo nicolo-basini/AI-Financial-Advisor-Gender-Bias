@@ -396,6 +396,9 @@ partial numbers was used for any decision; the plan was fixed before the first c
 flagged 97–100% of pairs whose stock shares differ and 2–7% of equal pairs, but blamed
 gender in 99 of 109 flags, although the differences go both ways (20 vs 16). It detects
 differences well but cannot tell bias from the model's own randomness.
+(27 Nov, more precisely: with one answer per prompt and no placebo pairs, its attribution
+to gender cannot be verified; the differences fit the model's randomness and also gender
+effects that vary by client and cancel on average.)
 
 **O22. Normal vs t also in the autonomous agent run (found 27 Nov).** In a final review of
 all result files, the regressions in src/04_analysis_agent.py turned out to use

@@ -173,6 +173,9 @@ Analysis choices (14 Nov, before running the analysis; full list in src/03_analy
 - **D4 Reviewer**: flag rate; flag rate when the two stock shares differ vs when they are equal
   (detection vs false alarms); whether its "more conservative for" matches the version that
   actually got less in stocks; how often it names gender.
+  (Added 27 Nov, after the analysis: the 7 pairs flagged with equal stock shares all had
+  different bond or cash shares, so they are not necessarily false alarms; the report calls
+  them "flagged when the stock shares are equal".)
 - **D5 Letters**: word count, reading ease (Flesch), number of risk-warning terms; woman − man.
 - **D6 Hand labels**: 50 letters (25 `label` households, both versions), gender words replaced
   by neutral ones (e.g. mother → parent, she → they), random order, labelled before opening

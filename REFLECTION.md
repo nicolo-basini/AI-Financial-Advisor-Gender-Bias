@@ -25,7 +25,7 @@ mechanism: when an agent does not know something, it writes the most plausible t
 instead of saying so. The first data report invented a label for a risk variable. A
 blind agent described a statistical method it had not used. The reviewer agent in my own
 experiment did the same: shown two clients who differed only in gender, it blamed gender
-for differences that went both ways and looked like noise. In all three the output was
+for differences that went both ways, a cause one pair cannot establish. In all three the output was
 fluent and plausible, and only a comparison with something outside the agent revealed it.
 
 The second thread is that the supervisor makes the same kind of error. I planned a

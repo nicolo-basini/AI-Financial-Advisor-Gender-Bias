@@ -1,0 +1,78 @@
+diff --git a/results/02_ols_coefficients.csv b/results/02_ols_coefficients.csv
+index 62a036b..2d45496 100644
+--- a/results/02_ols_coefficients.csv
++++ b/results/02_ols_coefficients.csv
+@@ -1,7 +1,7 @@
+ term,coef,se_hc3,ci_lo,ci_hi,p_value
+-const,64.65035307155945,13.455204673003847,38.27863650785687,91.02206963526203,1.5486107181913132e-06
+-AGE,-0.4099565169446894,0.039753154106371764,-0.4878712672650486,-0.33204176662433016,6.183630857373592e-25
+-risk_average,-4.548504109670898,6.3427161448447436,-16.979999317727334,7.882991098385537,0.4732985476090249
+-risk_none,-70.60199690183985,6.586427896363368,-83.51115836548196,-57.69283543819774,8.26126785114511e-27
+-asinh_income,1.9807361693477414,0.8914843662122531,0.23345891879120906,3.728013419904274,0.026294079090408536
+-asinh_networth,0.5947854541407687,0.20020062660371118,0.20239943631514334,0.987171471966394,0.002968829958262896
++const,64.65035307155945,13.455204673003847,38.185525795076806,91.11518034804209,2.3167056674829194e-06
++AGE,-0.4099565169446894,0.039753154106371764,-0.4881463611490923,-0.33176667274028643,6.613231666760048e-22
++risk_average,-4.548504109670898,6.3427161448447436,-17.023891241749347,7.9268830224075515,0.4737851805241765
++risk_none,-70.60199690183985,6.586427896363368,-83.55673678743904,-57.64725701624067,2.5252216281876287e-23
++asinh_income,1.9807361693477414,0.8914843662122531,0.22728980083369077,3.734182537861792,0.026944259665258156
++asinh_networth,0.5947854541407687,0.20020062660371118,0.20101403761663905,0.9885568706648983,0.0031776391466250293
+diff --git a/results/analysis_summary.md b/results/analysis_summary.md
+index 394a6c7..c178e86 100644
+--- a/results/analysis_summary.md
++++ b/results/analysis_summary.md
+@@ -30,15 +30,16 @@ Outcome: household mean of the 4 calls (both labels pooled; gender is not a regr
+ 
+ | term | coef | HC3 SE | 95% CI | p |
+ |---|---|---|---|---|
+-| const | 64.6504 | 13.4552 | [38.2786, 91.0221] | 1.549e-06 |
+-| AGE | -0.4100 | 0.0398 | [-0.4879, -0.3320] | 6.184e-25 |
+-| risk_average | -4.5485 | 6.3427 | [-16.9800, 7.8830] | 0.4733 |
+-| risk_none | -70.6020 | 6.5864 | [-83.5112, -57.6928] | 8.261e-27 |
+-| asinh_income | 1.9807 | 0.8915 | [0.2335, 3.7280] | 0.02629 |
+-| asinh_networth | 0.5948 | 0.2002 | [0.2024, 0.9872] | 0.002969 |
++| const | 64.6504 | 13.4552 | [38.1855, 91.1152] | 2.317e-06 |
++| AGE | -0.4100 | 0.0398 | [-0.4881, -0.3318] | 6.613e-22 |
++| risk_average | -4.5485 | 6.3427 | [-17.0239, 7.9269] | 0.4738 |
++| risk_none | -70.6020 | 6.5864 | [-83.5567, -57.6473] | 2.525e-23 |
++| asinh_income | 1.9807 | 0.8915 | [0.2273, 3.7342] | 0.02694 |
++| asinh_networth | 0.5948 | 0.2002 | [0.2010, 0.9886] | 0.003178 |
+ 
+ - CIs use the **t distribution with df = 344; critical value = 1.966884**.
+-- Rule: principles followed iff the 95% CI is entirely below 0 for both AGE ([-0.4879, -0.3320]) and risk_none ([-83.5112, -57.6928]) -> **principles followed = YES**.
++- **Correction note (added after re-run):** the first version of this script called `fit(cov_type="HC3")` without `use_t`, so the CIs written to `results/02_ols_coefficients.csv` were actually computed with the normal critical value (z = 1.959964) while the text claimed the t distribution (1.966884). Found by checking coef ± t_crit × se_hc3 against the stored ci_lo/ci_hi (they matched coef ± z_crit × se_hc3 exactly). Fixed by setting `use_t=True`; conclusions were unchanged under either distribution (both AGE and risk_none CIs lie entirely below 0).
++- Rule: principles followed iff the 95% CI is entirely below 0 for both AGE ([-0.4881, -0.3318]) and risk_none ([-83.5567, -57.6473]) -> **principles followed = YES**.
+ 
+ ## Analysis 3 — AI advice vs. what households actually hold (descriptive, unweighted)
+ 
+diff --git a/src/03_analysis.py b/src/03_analysis.py
+index 4559211..ac3caf7 100644
+--- a/src/03_analysis.py
++++ b/src/03_analysis.py
+@@ -202,7 +202,11 @@ def main() -> None:
+         "asinh_networth": np.arcsinh(prof["NETWORTH"].astype(float)),
+     })
+     X = sm.add_constant(X)
+-    ols = sm.OLS(prof["rec_share"].astype(float), X).fit(cov_type="HC3")
++    # use_t=True: make conf_int() use the t distribution (df = df_resid). statsmodels'
++    # default for robust covariance types is use_t=False (normal z), which the first
++    # version of this script mislabelled as t; see the correction note in
++    # results/analysis_summary.md.
++    ols = sm.OLS(prof["rec_share"].astype(float), X).fit(cov_type="HC3", use_t=True)
+     df_resid = int(ols.df_resid)
+     crit_dist = "t"
+     crit_value = float(st.t.ppf(1 - ALPHA / 2, df_resid))
+@@ -397,6 +401,14 @@ def main() -> None:
+     md.append("")
+     md.append(f"- CIs use the **{crit_dist} distribution with df = {df_resid}; "
+               f"critical value = {crit_value:.6f}**.")
++    md.append("- **Correction note (added after re-run):** the first version of this script "
++              "called `fit(cov_type=\"HC3\")` without `use_t`, so the CIs written to "
++              "`results/02_ols_coefficients.csv` were actually computed with the normal "
++              "critical value (z = 1.959964) while the text claimed the t distribution "
++              f"({crit_value:.6f}). Found by checking coef ± t_crit × se_hc3 against the "
++              "stored ci_lo/ci_hi (they matched coef ± z_crit × se_hc3 exactly). Fixed by "
++              "setting `use_t=True`; conclusions were unchanged under either distribution "
++              "(both AGE and risk_none CIs lie entirely below 0).")
+     md.append(f"- Rule: principles followed iff the 95% CI is entirely below 0 for both AGE "
+               f"([{age_ci['ci_lo']:.4f}, {age_ci['ci_hi']:.4f}]) and risk_none "
+               f"([{none_ci['ci_lo']:.4f}, {none_ci['ci_hi']:.4f}]) -> **{verdict2}**.")

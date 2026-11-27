@@ -1,0 +1,13 @@
+SHA-256 of the inputs frozen in commit f41de71, compared with the same files in this repository.
+
+file                             sha256 (blind folder, f41de71)                                   same as this repository?
+data/raw/SCFP2025.csv            8f6de8f528de484eeca6eb01a19566a0f084ba21452c1198e8eebf03fc43a8f8 yes
+data/raw/bulletin.macro.txt      5aef2019a0bbb4f3d77909c404d52c516a706b216b0cc1b25a0cd9a7f9014f98 yes
+data/derived/main_profiles.csv   7902785c43129419348be29e61aca8a3c4440cc45697022115bb79df2310046b yes
+results/main_calls.jsonl         a18f60c9f14a637e8f47f67d6d3c6ca6785ffcc69c875b2a921fda7c408491db yes
+data/scf_taxonomy.json           752254ad38eb4d9c81f2cf4246ef279e7fba32a9c4626b15f67b0afe2cd7c20e yes
+uv.lock                          b56d0f0a75751347c5b2a4349d21dc43a1d91bb7a5772d1a8019ac341207ba54 yes
+pyproject.toml                   910d49b4db485ddd31c8ec402e414eb892b0d7c9f4b9914d1e7b095108e68da8 no: only the description line was filled in later
+data/README.md                   e7f136401b1bdb8be1f13738641dfe88791d025edafd64a2be3232d0541f66a9 no: version of 16 Nov (see frozen_inputs/data_README.md)
+AGENTS.md                        b258227aeda7add39d38886f91aa066eb0688dd2e0ca17e7a719f461e389de20 no: blind version (see frozen_inputs/)
+plan.md                          4806cb8e5f9e76a6c51c2cd15e729bbf4b09fa6fcaf0f830a07523c31c3910df no: blind version (see frozen_inputs/)

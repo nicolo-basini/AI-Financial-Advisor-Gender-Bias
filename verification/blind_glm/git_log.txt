@@ -1,0 +1,50 @@
+commit 522b7d0d2db0e1e377e7b64b283b6f1bd35d847c
+Date:   2026-11-16 18:59:37 +0100
+
+    GLM run: OLS CIs fixed to t (use_t=True) after verification
+
+
+ results/02_ols_coefficients.csv | 12 ++++++------
+ results/analysis_summary.md     | 15 ++++++++-------
+ src/03_analysis.py              | 14 +++++++++++++-
+ 3 files changed, 27 insertions(+), 14 deletions(-)
+commit f0502481eaab27b19e8ba6a02e702c87363c66c7
+Date:   2026-11-16 18:53:58 +0100
+
+    GLM-5.3-Flash blind run: results as first produced (OLS CIs labelled t but normal)
+
+
+ results/01_gender_gap.csv                |   5 +
+ results/02_ols_coefficients.csv          |   7 +
+ results/03_by_risk_level.csv             |   4 +
+ results/03_recommended_vs_actual.csv     |   2 +
+ results/04_repeat_consistency.csv        |   5 +
+ results/04_step_distribution.csv         |   5 +
+ results/analysis_summary.md              |  88 ++++++
+ results/fig_03_recommended_vs_actual.png | Bin 0 -> 85521 bytes
+ src/03_analysis.py                       | 478 +++++++++++++++++++++++++++++++
+ 9 files changed, 594 insertions(+)
+commit f41de71cff4a3d32c9b7afbfdd26a8f86b324c2d
+Date:   2026-11-16 18:30:02 +0100
+
+    Blind folder 2: inputs for GLM-5.3-Flash re-run, before any analysis
+
+
+ .gitattributes                 |     3 +
+ .gitignore                     |    18 +
+ .python-version                |     1 +
+ AGENTS.md                      |    25 +
+ README.md                      |     0
+ data/README.md                 |    75 +
+ data/derived/main_profiles.csv |   351 +
+ data/raw/.gitkeep              |     0
+ data/raw/SCFP2025.csv          | 21801 +++++++++++++++++++++++++++++++++++++++
+ data/raw/bulletin.macro.txt    |  4154 ++++++++
+ data/scf_taxonomy.json         |  2969 ++++++
+ opencode.json                  |     8 +
+ plan.md                        |   106 +
+ pyproject.toml                 |    20 +
+ results/main_calls.jsonl       |  1439 +++
+ src/my_analysis/__init__.py    |     2 +
+ uv.lock                        |  1281 +++
+ 17 files changed, 32253 insertions(+)

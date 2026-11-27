@@ -10,7 +10,8 @@ using real US households from the Federal Reserve's **Survey of Consumer Finance
   in stocks (95% CI −0.71 to −0.03), detectable but economically negligible.
 - **Agent test** (79 single, risk-taking clients, 1,659 calls): an advisor agent working in
   three steps, plus a reviewer agent. No detectable gap (−1.09, CI −3.26 to +1.08);
-  the reviewer detects differences but blames gender for what looks like noise.
+  the reviewer detects differences and blames gender for almost all of them, a cause the
+  design cannot verify.
 - **Real-world benchmark**: single women with the same profile hold 2.5 points less in
   stocks than single men, too imprecise to say whether the AI copies that gap.
 
@@ -23,6 +24,7 @@ using real US households from the Federal Reserve's **Survey of Consumer Finance
 | **Error analysis** | [`ERROR_ANALYSIS.md`](ERROR_ANALYSIS.md), based on the full log in [`mistakes.md`](mistakes.md) |
 | **Reflection** (one page) | [`REFLECTION.md`](REFLECTION.md) |
 | Full report (analysis, reflection, verification) | [`report/AI_advisor_gender_report.pdf`](report/AI_advisor_gender_report.pdf) |
+| Verification evidence (git log, official blind re-run) | [`verification/`](verification/) |
 
 ## Repository structure
 
@@ -50,7 +52,7 @@ using real US households from the Federal Reserve's **Survey of Consumer Finance
 ├── results/                call logs (*.jsonl), every table (*.csv), figure (*.png) and run log
 │   └── agent_run/          outputs of the autonomous agent run (src/04)
 ├── benchmarks/             my independent check (my_check.py) and the Fed's published tables
-└── .claude/settings.json   agent configuration (auto memory off)
+└── verification/           git log of this project and the official blind re-run (blind_glm/)
 ```
 
 Results files are prefixed by the analysis that made them: `a*` single-question test
@@ -91,7 +93,8 @@ uv run python src/05_agent_collect.py --retry-missing
 ```
 
 The model gives different answers to the same prompt about 10% of the time, so new
-collections will not reproduce the exact numbers, only the pattern.
+collections will not reproduce the exact numbers; they would test whether the pattern
+holds.
 
 ## Data
 
@@ -102,6 +105,7 @@ Federal Reserve Board, *Survey of Consumer Finances 2025*, public summary extrac
 ## Not included
 
 - `.env` (the API key) is excluded by `.gitignore`.
-- The two blind re-runs were done in separate local folders, each its own git repository
-  (`my-analysis-blind`, Big Pickle, not official; `my-analysis-blind2`, GLM-5.3-Flash,
-  official). Their results are reported in `mistakes.md` (V12–V15) and in the report.
+- The first blind re-run (`my-analysis-blind`, Big Pickle, not official, M9). Its results
+  are reported in `mistakes.md` (V12–V13) and in the report. The official re-run
+  (`my-analysis-blind2`, GLM-5.3-Flash) is included in
+  [`verification/blind_glm/`](verification/blind_glm/).

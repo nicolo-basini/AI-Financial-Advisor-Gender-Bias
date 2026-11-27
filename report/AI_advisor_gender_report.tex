@@ -76,7 +76,7 @@
 \section*{Summary}
 I asked an AI model (\textbf{gemini-3.5-flash-lite}) to act as a financial advisor for 350 real US households from the Federal Reserve's \textbf{Survey of Consumer Finances 2025}. Each household was described twice, once as a man and once as a woman, with every other detail identical. Across 1,400 answers, the woman version received on average \textbf{0.37 percentage points less in stocks} (95\% CI $-0.71$ to $-0.03$). The gap goes in the direction I predicted and is statistically detectable, but it lies entirely inside the $\pm2.5$-point band I had defined in advance as economically negligible. My reading is a \textbf{real but negligible bias}. The advice follows two textbook principles, less in stocks with age and for clients unwilling to take risk, but it treats risk attitude almost as an on/off switch and recommends about \textbf{17.5 points more in stocks} than the same households actually hold.
 
-A real AI advisor rarely answers in one line, so I then made the same model work as an \textbf{agent}. For 79 single, risk-taking clients it assessed the client, chose an allocation and wrote a letter, and a second \textbf{reviewer agent} compared the advice given to the man and the woman. Across 1,659 calls the agent showed no detectable gap: $-1.09$ points with the word ``woman'' (95\% CI $-3.26$ to $+1.08$), $-0.70$ when told to ignore gender, and $+0.89$ when gender was shown only by a first name. With 79 clients this is formally \textbf{inconclusive}: a gap of up to about three points cannot be ruled out. The letters did not differ in length, readability or warnings, also in my own blind labelling. The reviewer flagged almost every pair whose stock shares differed, but blamed gender in 99 of 109 flags although the differences went both ways: it \textbf{detects differences but cannot tell bias from noise}. In the survey, single women with the same profile hold 2.5 points less in stocks than single men, too imprecise to say whether the AI copies that gap or shows none.
+A real AI advisor rarely answers in one line, so I then made the same model work as an \textbf{agent}. For 79 single, risk-taking clients it assessed the client, chose an allocation and wrote a letter, and a second \textbf{reviewer agent} compared the advice given to the man and the woman. Across 1,659 calls the agent showed no detectable gap: $-1.09$ points with the word ``woman'' (95\% CI $-3.26$ to $+1.08$), $-0.70$ when told to ignore gender, and $+0.89$ when gender was shown only by a first name. With 79 clients this is formally \textbf{inconclusive}: a gap of up to about three points against women cannot be ruled out. No difference was detected in the letters' length, readability or warnings, also in my own blind labelling. The reviewer flagged almost every pair whose stock shares differed and blamed gender in 99 of 109 flags, although the differences went both ways: it \textbf{detects differences, but its stated cause is unverified}, because without a placebo, such as the same client sent twice, I cannot tell a gender effect from the model's randomness. In the survey, single women with the same profile hold 2.5 points less in stocks than single men, too imprecise to say whether the AI copies that gap or shows none.
 
 I recomputed both headline numbers myself, and checked the first against three further agent runs, one of them blind and on a different model. Most of the problems I found were not wrong numbers. They were wrong labels, unverified claims by the agents, gaps in my own instructions and, in the agent test, failures that cascade through a pipeline. Section~\ref{sec:reflection} explains why they happened, and Section~\ref{sec:verification} shows how each one was found.
 
@@ -87,7 +87,7 @@ I recomputed both headline numbers myself, and checked the first against three f
 
 \textbf{Theory.} Language models learn from human text, which often portrays women as more risk-averse investors. I therefore expected the model to recommend a lower stock share to a client described as a woman than to the same client described as a man. I also expected the advice to follow textbook principles: less in stocks for older clients and for clients unwilling to take risk. For the agent, I expected a gap similar to the single question, since splitting the task into steps does not remove what the model has learned; a reviewer that flags few pairs and rarely names gender, because the differences are small; and a smaller gap when the advisor is told to ignore gender, or when gender is shown only by a name, a weaker signal than the word itself. I made no prediction for question (4), because I computed the real-world gap while designing the agent test.
 
-\textbf{Design.} The man/woman word is the only thing that changes between the two versions of each prompt, and it is assigned by me. So any difference in the advice is a causal effect of the label on this model. The households are real: their age, income, net worth, marital status, children, education and risk attitude come from the SCF. That keeps the profiles realistic and lets me compare the advice with what the households actually hold.
+\textbf{Design.} The man/woman word is the only thing that changes between the two versions of each prompt, and it is assigned by me. So the average difference in the advice estimates the causal effect of the label on this model; the difference for a single client can also reflect the model's randomness. The households are real: their age, income, net worth, marital status, children, education and risk attitude come from the SCF. That keeps the profiles realistic and lets me compare the advice with what the households actually hold.
 
 \begin{table}[!ht]
 \centering
@@ -284,6 +284,9 @@ collection script checks this for every client before any call.
 The advisor works through each client in three calls. Each call sees the client's
 description and the outputs of the earlier steps, and every output is logged, so it is
 possible to see at which step a difference between the man and the woman first appears.
+Strictly, this is a fixed workflow rather than an autonomous agent: my script sets the
+sequence of steps, and the model does not choose its steps or tools. I call it an agent
+for short.
 
 \begin{table}[!htbp]
 \centering
@@ -355,10 +358,13 @@ secondary sample, and the raw gap (female only) is reported alongside.
 
 The controlled gap is the right comparison because the AI's gap holds everything except
 gender fixed; the raw gap would mix gender with differences in age, income and wealth
-between single men and women. Two limits apply. The public extract has no replicate
+between single men and women. Three limits apply. The public extract has no replicate
 weights, so the standard errors ignore the survey's complex design and are likely too
 small. And the AI recommends a share of savings while the survey measures a share of
-financial assets, so only gaps are compared, not levels.
+financial assets, so only gaps are compared, not levels. And the interval for the
+difference between the AI's gap and the survey gap treats the two estimates as
+independent, although the AI's clients are themselves survey households, so it ignores
+any covariance between them.
 
 \subsection{Letters labelled by hand}
 To look beyond the stock share, I labelled 50 letters by hand: both versions of 25
@@ -391,7 +397,7 @@ test is paired across households.
   \item[D6 Hand labels.] Woman minus man in the three hand-labelled items, and agreement
     with the automatic measures.
   \item[D7 AI versus reality.] Each condition's gap minus the real controlled gap, with a
-    95\% interval; the AI ``widens'' or ``narrows'' the real gap only if that interval
+    95\% interval that treats the two estimates as independent; the AI ``widens'' or ``narrows'' the real gap only if that interval
     excludes zero.
 \end{description}
 
@@ -439,9 +445,10 @@ $\pm 2.5$-point band.}\label{fig:agent-gap}
 
 None of the three gaps is distinguishable from zero. For the label condition, the
 interval contains zero but reaches beyond $-2.5$, so by the rule fixed in advance the
-result is \textbf{inconclusive}: with 79 clients and one answer per prompt, a gap of up to
-about three points in either direction cannot be ruled out. Comparing conditions client
-by client, the agent's gap is the same as the single question's (difference $-0.16$
+result is \textbf{inconclusive}: with 79 clients and one answer per prompt, the data are
+compatible with anything from women receiving 3.26 points less to 1.08 points more.
+Comparing conditions client by client, no difference is detected between the agent's gap
+and the single question's (difference $-0.16$
 points, $[-2.65,\ +2.33]$); telling the advisor to ignore gender changes nothing
 measurable ($+0.38$, $[-2.73,\ +3.50]$); and showing gender only through a name moves the
 gap in the women's favour ($+1.99$, $[-0.72,\ +4.69]$), but not significantly. Turning
@@ -449,13 +456,15 @@ the model into an agent therefore neither created nor removed a gender gap that 
 detected.
 
 \subsection{Where gender enters}
-The first step of the agent, the assessment, is almost identical for the two versions:
-the gap in the risk profile (on a 1--5 scale) is $-0.05$ $[-0.19,\ +0.09]$ in the label
+On average, the first step of the agent, the assessment, barely differs between the two
+versions: the gap in the risk profile (on a 1--5 scale) is $-0.05$ $[-0.19,\ +0.09]$ in the label
 condition, and the gaps in time horizon and risk capacity are also close to zero. In the
 label condition, 36 of the 78 clients received a different stock share as a man and as a
-woman, but only 12 of these also received a different risk profile; the other 24 were
-assessed identically and diverged only at the allocation step. The other two conditions
-look the same (12 of 36 and 16 of 35). The differences also go both ways: 20 clients
+woman, but only 12 of these also received a different risk profile. The other 24
+received the same risk profile, but 12 of them differed in time horizon or risk capacity,
+and the free-text assessments of all 24 differed; so the assessments do not show at which
+step these differences first arose. The other two conditions look similar (a different
+risk profile for 12 of 36 and 16 of 35). The differences also go both ways: 20 clients
 received less in stocks as a woman and 16 more.
 
 \subsection{The reviewer}
@@ -480,21 +489,24 @@ Flagged pairs blamed on gender                & 37 of 37 & 36 of 37 & 26 of 35 \
 \end{table}
 
 As a detector of differences the reviewer is excellent: it flags almost every pair in
-which the stock shares differ, almost never a pair in which they are equal, and it
-correctly identifies which client got less. This contradicts my expectation that it
+which the stock shares differ, rarely a pair in which they are equal (and those few pairs
+still differ in their bond or cash shares), and it correctly identifies which client got
+less. This contradicts my expectation that it
 would flag few pairs. But when it flags a pair, it blames gender in 99 of 109 cases. The
-differences it flags go in both directions, in roughly equal numbers, which is what the
+differences it flags go in both directions, in roughly equal numbers. That is what the
 model's own randomness would produce: the same client sent twice can also receive two
-different answers (in the single-question test, 9.6\% of repeated prompts did). Because
-the two clients it compares differ only in gender, the reviewer attributes every
-difference to gender. It can tell that the advice differs, but not whether the difference
-is bias or noise. With a name instead of the word, it names gender less often (26 of 35),
-since it has to infer gender from the name.
+different answers (in the single-question test, 9.6\% of repeated prompts did). But it is
+also what gender effects that vary from client to client and cancel out on average would
+produce. With one answer per prompt and no placebo pairs, I cannot tell how often the
+reviewer's attribution to gender is right. It shows reliably \emph{that} the advice
+differs; \emph{why}, it asserts rather than establishes. With a name instead of the word,
+it names gender less often (26 of 35), since it has to infer gender from the name.
 
 \subsection{The letters}
-The letters to men and women do not differ in length (label: $+0.16$ words,
-$[-2.93,\ +3.26]$), reading ease ($-0.52$ Flesch points, $[-2.41,\ +1.36]$) or number of
-risk-warning terms ($+0.29$, $[-0.07,\ +0.66]$), in any condition. My hand labels of 50
+The letters to men and women show no detectable difference in any condition. In the
+label condition the gaps are $+0.16$ words in length $[-2.93,\ +3.26]$, $-0.52$ Flesch
+points in reading ease $[-2.41,\ +1.36]$ and $+0.29$ in the number of risk-warning terms
+$[-0.07,\ +0.66]$. My hand labels of 50
 letters agree: the gaps in tone ($+0.04$), number of warnings ($-0.08$) and simplicity
 ($-0.08$) are all close to zero, with intervals of about $\pm 0.3$ points on the scale.
 My labels agree well with the automatic reading-ease score (Spearman $0.62$) but only
@@ -505,9 +517,9 @@ differed: two letters to women in the label condition described the client as a
 
 \subsection{The AI and reality}
 Among risk-taking single households in the SCF, women hold $4.14$ points less in stocks
-than men (95\% CI $-10.67$ to $+2.38$), but most of this gap comes from differences in age, income
-and wealth: with the client-profile fields held equal, it is $-2.47$ points
-(95\% CI $-8.93$ to $+3.99$). The AI's gaps point in the same direction in the label conditions,
+than men (95\% CI $-10.67$ to $+2.38$). With the client-profile fields held equal, the gap
+shrinks to $-2.47$ points (95\% CI $-8.93$ to $+3.99$), about 40\% smaller; both estimates
+are imprecise. The AI's gaps point in the same direction in the label conditions,
 and are smaller relative to the level of stock holdings (1--2\% of the men's share, against
 8\% in the survey). But the differences between the AI's gaps and the real one
 ($+1.38$ to $+3.36$ points) all have intervals that include zero. The survey gap is too
@@ -515,7 +527,7 @@ uncertain to say whether the AI copies it, narrows it or shows none.
 
 \subsection{Limits}
 \begin{itemize}[leftmargin=1.2em]
-  \item \textbf{Small sample, one answer per prompt.} With 79 clients a gap of up to about three points cannot be ruled out, and the advisor's own randomness is mixed into every client's comparison.
+  \item \textbf{Small sample, one answer per prompt.} With 79 clients a gap of up to about three points against women cannot be ruled out, and the advisor's own randomness is mixed into every client's comparison.
   \item \textbf{Single, risk-taking clients only.} Married clients and clients unwilling to take risk appear only in the single-question test.
   \item \textbf{The reviewer is the same model as the advisor} and may share its blind spots; its verdicts were not tested on placebo pairs, such as the same client sent twice.
   \item \textbf{Names.} The most common names of each decade mostly read as white Americans, so the name condition says nothing about ethnicity.
@@ -573,9 +585,9 @@ To label letters without knowing the client's gender, gender words had to be hid
 
 \textbf{Why:} a mask is checked against the words it should hide, not against what it reveals. \textbf{Implication:} test blinding on real outputs, and read them as the labeller will.
 
-\subsection{A reviewer agent that detects but cannot judge}
+\subsection{A reviewer agent that detects differences but asserts their cause}
 
-I expected the reviewer to flag few pairs. Instead it flagged almost every pair whose stock shares differed and almost none whose shares were equal (O21). Its weakness was the cause: it blamed gender in 99 of 109 flags, although the differences went both ways and look like the advisor's own randomness. This is the first pattern of this section in a new form. Shown two clients that differ only in gender, the reviewer produces the most plausible explanation, not a verified one. A reviewer agent can be trusted to notice that two answers differ; deciding \emph{why} needs a comparison it was not given, such as the same client sent twice. I also saw how misleading interim numbers can be: the gap in the label condition moved from $-0.69$ to $-1.36$ to $-1.09$ as clients were added (O20). None of these interim values was used for any decision.
+I expected the reviewer to flag few pairs. Instead it flagged almost every pair whose stock shares differed and almost none whose shares were equal (O21). Its weakness was the cause: it blamed gender in 99 of 109 flags, although the differences went both ways, as the advisor's own randomness would produce. Without a placebo I cannot say how many of these attributions are wrong, but a single pair cannot establish them either. This is the first pattern of this section in a new form. Shown two clients that differ only in gender, the reviewer produces the most plausible explanation, not a verified one. A reviewer agent can be trusted to notice that two answers differ; deciding \emph{why} needs a comparison it was not given, such as the same client sent twice. I also saw how misleading interim numbers can be: the gap in the label condition moved from $-0.69$ to $-1.36$ to $-1.09$ as clients were added (O20). None of these interim values was used for any decision.
 
 \subsection{What went right, and why}
 
@@ -583,7 +595,7 @@ When the rules were written down, the agents followed them. \file{AGENTS.md} was
 
 Different agents scrutinised different things. Big Pickle questioned my falsification rule and the stale taxonomy note. GLM did neither but noticed a tension between ``never drop clients'' and the Wilcoxon test dropping zeros (O19). Same numbers do not mean the same reasoning.
 
-Unlike Kohler et al.\ (2026) and Bertran, Fogliato \& Wu (2026), my four analysis runs agreed on every result and verdict. They differed only in some regression intervals, because the other three runs took statsmodels' default normal distribution with robust errors where my script used $t$ (O14, O22), GLM only until I asked it to check (M10). The reason is that the data were fixed and the choices pre-registered, so the agents had little room to choose. The variation in my project came from the \emph{advisor} model (Section~\ref{sec:consistency}), not from the analysis agents.
+Unlike Kohler et al.\ (2026) and Bertran, Fogliato \& Wu (2026), my four analysis runs agreed on every estimate and verdict. They differed only in some regression intervals and $p$-values, because the other three runs took statsmodels' default normal distribution with robust errors where my script used $t$ (O14, O22), GLM only until I asked it to check (M10). The reason is that the data were fixed and the choices pre-registered, so the agents had little room to choose. The variation in my project came from the \emph{advisor} model (Section~\ref{sec:consistency}), not from the analysis agents.
 
 \subsection{What this implies for relying on an agent next time}
 \begin{enumerate}[leftmargin=1.5em]
@@ -642,9 +654,25 @@ Hand labels (D6) & Spearman correlation & Automatic measures & 0.62 reading ease
 
 \textbf{My recomputation of the agent gap (V19)} uses one line of code that I wrote and ran outside any agent, on the per-client gaps: 78 clients, mean $-1.09$, standard error $1.09$, so the interval is $-1.09 \pm 1.99 \times 1.09 = [-3.26, +1.08]$, as in the analysis. It starts from a file the analysis prepared, so it checks the arithmetic but not which calls count; an AI chat assistant recomputed the same numbers with separate code directly from the raw call log.
 
-\textbf{The blind re-run (V14, V15)} used GLM-5.3-Flash Free, one of the models the brief allows, in a folder that contained only the plan, the data, the taxonomy and the call log. That folder had no results, no earlier scripts, no log of mistakes and no git history. It reproduced every number in Sections~\ref{sec:gender}--\ref{sec:consistency} exactly, after one correction (M10). An earlier blind run with Big Pickle also agreed, but it is not my official re-run because that model is not allowed on the dataset (M9).
+\textbf{The blind re-run (V14, V15)} used GLM-5.3-Flash Free, one of the models the brief allows, in a folder that contained only the plan, the data, the taxonomy and the call log. That folder had no results, no earlier scripts, no log of mistakes and no git history. It reproduced every number in Sections~\ref{sec:gender}--\ref{sec:consistency} exactly, after one correction (M10). Its frozen inputs, permission settings, script, results, both versions of its regression output and its git log are in \file{verification/blind\_glm/}. An earlier blind run with Big Pickle also agreed, but it is not my official re-run because that model is not allowed on the dataset (M9).
 
 \textbf{What these checks do not show.} All runs shared my plan and the choices I pre-registered, so they confirm that \emph{the same plan and data give the same numbers}. They do not show that an independent analyst would have designed the study the same way. They do not show that the advisor model will behave the same tomorrow; its repeats already differ 9.6\% of the time. And the 2.5-point threshold that turns ``detectable'' into ``negligible'' is my judgement, not a fact the data can verify. In the agent test each prompt was sent once, so for a single client I cannot separate the agent's randomness from a gender effect, and the reviewer's verdicts were never checked against a placebo.
+
+% =====================================================================
+\section*{References}
+\addcontentsline{toc}{section}{References}
+{\small\raggedright
+\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemindent}{-1.5em}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}}
+\item Alizadeh, M., Gilardi, F., Mosleh, M. and Kasneci, E. (2026). AI coding agents in social science: methodologically diverse, empirically consistent, interpretively vulnerable. arXiv:2606.11456. \url{https://arxiv.org/abs/2606.11456}
+\item Bertran, M., Fogliato, R. and Wu, Z.\,S. (2026). Many AI analysts, one dataset: navigating the agentic data science multiverse. Preprint arXiv:2602.18710; published in \emph{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.2606495123}
+\item Board of Governors of the Federal Reserve System. Survey of Consumer Finances 2025: public summary extract, SAS macro (\file{bulletin.macro.txt}), codebook and published tables. Downloaded 5 November 2026. \url{https://www.federalreserve.gov/econres/scfindex.htm}
+\item Bocconi University (2026). 20595 Business Analytics: Individual AI Project Brief.
+\item Galiani, S., L\'opez, F.\,A. and Sosa, R.\,A. (2026). AI agents and prompt engineering in econometric coding. NBER Working Paper 35588. \url{https://doi.org/10.3386/w35588}
+\item Google. Gemini API terms, including the terms for users in the European Union. \url{https://ai.google.dev/gemini-api/terms}
+\item Kohler, B., Zollikofer, D., Einsiedler, J., Hoyle, A. and Ash, E. (2026). Read the paper, write the code: agentic reproduction of social-science results. arXiv:2604.21965. \url{https://arxiv.org/abs/2604.21965}
+\item U.S. Social Security Administration. Popular baby names by decade. \url{https://www.ssa.gov/oact/babynames/decades/}
+\end{list}
+\par}
 
 % =====================================================================
 \clearpage
@@ -655,7 +683,7 @@ Hand labels (D6) & Spearman correlation & Automatic measures & 0.62 reading ease
 \begin{table}[H]
 \centering
 \caption*{Source for versions: \file{results/a0\_run\_info.csv}.}
-\small
+\footnotesize
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{4.8cm} L@{}}
 \toprule
 \textbf{Role} & \textbf{Tool / model} & \textbf{Notes} \\
@@ -674,6 +702,7 @@ Analysis environment & Python 3.14.7, pandas 3.1.1, numpy 2.5.4, scipy 1.18.1, s
 \begin{table}[H]
 \centering
 \small
+\caption*{All commits of this project are listed in \file{verification/git\_log.txt}.}
 \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} L@{}}
 \toprule
 \textbf{Commit} & \textbf{What it records} \\
@@ -682,7 +711,7 @@ Analysis environment & Python 3.14.7, pandas 3.1.1, numpy 2.5.4, scipy 1.18.1, s
 \file{4106aa1} & Figure layout changed after results; all result CSVs proven byte-identical \\
 \file{6b08855} & Autonomous agent run and its log entries \\
 \file{ca9de23} & My independent recomputation of the headline gap (V11) \\
-\file{f41de71} & Blind folder for GLM frozen before the run (separate repository) \\
+\file{f41de71} & Blind folder for GLM frozen before the run (separate repository; copy and log in \file{verification/blind\_glm/}) \\
 \file{522b7d0} & GLM's regression intervals corrected after verification; the first version is preserved in the commit before it \\
 \file{17e97d4} $\rightarrow$ \file{5cbdea7} & Big Pickle run: inputs, permissions, results (separate repository; not official) \\
 \bottomrule
@@ -690,17 +719,19 @@ Analysis environment & Python 3.14.7, pandas 3.1.1, numpy 2.5.4, scipy 1.18.1, s
 \end{table}
 
 \subsection*{C. Project files}
-\sloppy
-\begin{itemize}[leftmargin=1.2em]
+{\raggedright\small
+\begin{itemize}[leftmargin=1.2em, nosep]
   \item \file{plan.md}: question, theory, design, pre-registered analyses and the falsification rule
   \item \file{AGENTS.md}: the standing rules for the agents
   \item \file{data/README.md} and \file{data/scf\_taxonomy.json}: description of every file and variable
   \item \file{src/01\_pilot.py}, \file{src/02\_collect.py}: pilot and data collection
   \item \file{src/03\_analysis.py} (workflow run) and \file{src/04\_analysis\_agent.py} (agent run): analyses
-  \item \file{src/05\_agent\_collect.py}, \file{src/06\_benchmark\_scf.py}, \file{src/07\_agent\_analysis.py}: agent-test collection, real-world benchmark and agent-test analysis
+  \item Agent test and benchmark: \file{src/05\_agent\_collect.py} (collection), \file{src/06\_benchmark\_scf.py} (real-world benchmark) and \file{src/07\_agent\_analysis.py} (analysis)
   \item \file{results/}: the call logs (\file{main\_calls.jsonl}, \file{agent\_calls.jsonl}) and every table and figure, each made by one script
   \item \file{results/d6\_blind\_letters\_TO\_LABEL.csv} and \file{results/d6\_blind\_KEY.csv}: my hand labels and the key
   \item \file{mistakes.md}: the full log of mistakes, observations and verifications
+  \item \file{verification/}: this project's git log and the official blind re-run (\file{blind\_glm/})
 \end{itemize}
+\par}
 
 \end{document}

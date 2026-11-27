@@ -1,0 +1,2 @@
+n_kept,n_excluded_fin_le_0,mean_recommended,median_recommended,mean_actual,median_actual,mean_diff_rec_minus_actual,diff_ci_lo,diff_ci_hi,diff_t_crit,pearson_r,pearson_p
+347,3,45.44668587896253,60.0,27.932521270226307,13.333333333333334,17.514164608736227,13.449880641599849,21.578448575872606,1.9668438982060894,0.39209928409741,3.3645518544751053e-14

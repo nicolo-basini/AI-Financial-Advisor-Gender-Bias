@@ -64,7 +64,7 @@ did not produce. In practice I used six kinds of check:
 | M12 | Blinding of the hand-labelled letters | First "[X]" mask missed "mother" ("young mother" vs "single parent"); then "As a young [X]" still revealed a gendered word | Read the real masked letters before labelling | Labelling would not have been blind | Gender words replaced by neutral ones ("mother" → "parent"); same sample and key; checked before labelling started |
 | M13 | Reviewer prompt | Four reviews copied the format template (`<A, B or neither>`); one allocation ended with a stray comma after the JSON | Parse errors in the log | 5 unreadable answers of 1,659 | Kept as unreadable, as planned; lesson: show an example, not a template |
 | M14 | Labelling file | Opened as one column in Italian Excel, which expects ";" | Opened it | Could not be labelled | File written with ";", read back with either separator |
-| O21 | Reviewer agent (result) | Flagged 97–100% of pairs whose stock shares differed, but blamed gender in 99 of 109 flags, although the differences go both ways (20 vs 16) | Compared its verdicts with the actual stock shares and their direction | It detects differences, but cannot tell bias from randomness | Reported as a finding; a placebo (the same client sent twice) would be needed to separate the two |
+| O21 | Reviewer agent (result) | Flagged 97–100% of pairs whose stock shares differed, but blamed gender in 99 of 109 flags, although the differences go both ways (20 vs 16) | Compared its verdicts with the actual stock shares and their direction | It detects differences, but its attribution to gender is unverified: the differences fit the model's randomness and also gender effects that cancel on average | Reported as a finding; a placebo (the same client sent twice) would be needed to separate the two |
 
 ## Why they happened
 
@@ -72,7 +72,8 @@ Looking across the table, most errors were not wrong numbers. They follow a few 
 
 1. **A plausible label instead of "I don't know"** (M2, M5, M8, O21). A language model
    produces the likely text, not the verified one. The reviewer agent showed the same
-   pattern: shown two clients that differ only in gender, it named gender as the cause.
+   pattern: shown two clients that differ only in gender, it named gender as the cause,
+   which a single pair cannot establish.
 2. **The supervisor's own errors** (M4, M9, O4, O15). I acted from memory, convenience or
    another AI's judgement instead of the source document.
 3. **Code that runs and is still wrong** (M6, M10, O17, O22). An agent's description of its own
@@ -85,10 +86,11 @@ Looking across the table, most errors were not wrong numbers. They follow a few 
 
 ## What the errors did not change
 
-No error changed a reported number. Most were found and fixed before the results they
-would have affected. The others were handled openly: M7 and M9 by repeating the run
-(blind, and with an allowed model); M10 changed only the agent's description of its
-method; M13 left 5 of 1,659 answers unreadable; and the reading of O15 was settled after
+No error changed a headline estimate or a verdict. Most were found and fixed before the
+results they would have affected. The others were handled openly: M7 and M9 by repeating
+the run (blind, and with an allowed model); the fix for M10 changed the blind run's
+regression intervals and p-values to the *t* distribution its method stated, after which
+they matched mine; M13 left 5 of 1,659 answers unreadable; and the reading of O15 was settled after
 the result, which the report says. The headline results were recomputed by me without
 any agent: −0.37 [−0.71,
 −0.03] for the single-question test (V11) and −1.09 [−3.26, +1.08] for the agent test

@@ -1,0 +1,417 @@
+commit ca1e4158e707ddcfd102afb6c900f5da1bb64b8d
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-27 20:45:37 +0100
+
+    Wording fixes after final review; verification evidence
+
+
+ ERROR_ANALYSIS.md                                  |  14 +-
+ README.md                                          |  16 +-
+ REFLECTION.md                                      |   2 +-
+ mistakes.md                                        |   3 +
+ plan.md                                            |   3 +
+ report/AI_advisor_gender_report.pdf                | Bin 334169 -> 334965 bytes
+ report/AI_advisor_gender_report.tex                |  90 ++--
+ verification/blind_glm/README.md                   |  39 ++
+ verification/blind_glm/ci_fix.diff                 |  78 ++++
+ verification/blind_glm/frozen_inputs/AGENTS.md     |  25 ++
+ .../blind_glm/frozen_inputs/data_README.md         |  75 ++++
+ verification/blind_glm/frozen_inputs/opencode.json |   8 +
+ verification/blind_glm/frozen_inputs/plan.md       | 106 +++++
+ verification/blind_glm/git_log.txt                 |  50 +++
+ verification/blind_glm/input_hashes.txt            |  13 +
+ verification/blind_glm/results/01_gender_gap.csv   |   5 +
+ .../blind_glm/results/02_ols_coefficients.csv      |   7 +
+ .../blind_glm/results/03_by_risk_level.csv         |   4 +
+ .../blind_glm/results/03_recommended_vs_actual.csv |   2 +
+ .../blind_glm/results/04_repeat_consistency.csv    |   5 +
+ .../blind_glm/results/04_step_distribution.csv     |   5 +
+ verification/blind_glm/results/analysis_summary.md |  89 ++++
+ .../results/fig_03_recommended_vs_actual.png       | Bin 0 -> 85521 bytes
+ .../results_first_version/02_ols_coefficients.csv  |   7 +
+ .../results_first_version/analysis_summary.md      |  88 ++++
+ verification/blind_glm/src/03_analysis.py          | 490 +++++++++++++++++++++
+ verification/git_log.txt                           | 406 +++++++++++++++++
+ 27 files changed, 1579 insertions(+), 51 deletions(-)
+commit d46128b02fa24182d5dd3e0591cd8244dcd899ac
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-27 19:33:27 +0100
+
+    Fixes after final review
+
+
+ ERROR_ANALYSIS.md                   |   5 +++--
+ data/README.md                      |   5 +++--
+ mistakes.md                         |  15 +++++++++++++--
+ pyproject.toml                      |   2 +-
+ report/AI_advisor_gender_report.pdf | Bin 333010 -> 334169 bytes
+ report/AI_advisor_gender_report.tex |  14 ++++++++------
+ 6 files changed, 28 insertions(+), 13 deletions(-)
+commit 1084bc1e130a8cb69c61440313c4f21c051d7d0e
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-27 16:54:15 +0100
+
+    Submission: README, error analysis, reflection, report
+
+
+ .gitignore                                         |   3 +-
+ .vscode/settings.json                              |   3 +
+ ERROR_ANALYSIS.md                                  |  94 +++
+ README.md                                          | 107 ++++
+ REFLECTION.md                                      |  49 ++
+ benchmarks/my_check.py                             |  46 ++
+ benchmarks/my_check_output.txt                     | Bin 0 -> 1278 bytes
+ ...scf2025_tables_internal_nominal_historical.xlsx | Bin 0 -> 2323743 bytes
+ .../scf2025_tables_public_nominal_historical.xlsx  | Bin 0 -> 2452167 bytes
+ data/README.md                                     |  16 +-
+ report/AI_advisor_gender_report.pdf                | Bin 0 -> 333010 bytes
+ report/AI_advisor_gender_report.tex                | 704 +++++++++++++++++++++
+ report/figures/a1_gap_by_risk.png                  | Bin 0 -> 41236 bytes
+ report/figures/a2_share_vs_age.png                 | Bin 0 -> 67098 bytes
+ report/figures/a3_ai_vs_actual.png                 | Bin 0 -> 71006 bytes
+ report/figures/d1_gap_by_arm.png                   | Bin 0 -> 32924 bytes
+ results/07_agent_analysis.log                      |  92 +--
+ results/d1_gap_by_arm.png                          | Bin 32326 -> 32924 bytes
+ results/d1_household_gaps.csv                      |  92 +--
+ results/d1_stock_gap_by_arm.csv                    |   6 +-
+ results/d2_arm_comparisons.csv                     |   6 +-
+ results/d3_step1_gaps.csv                          |  18 +-
+ results/d3_where_gender_enters.csv                 |  24 +-
+ results/d4_reviewer.csv                            |   6 +-
+ results/d5_letter_gaps.csv                         |  24 +-
+ results/d5_letter_measures.csv                     | 267 ++++++++
+ results/d6_hand_label_results.csv                  |   6 +
+ results/d7_ai_vs_real.csv                          |   6 +-
+ 28 files changed, 1427 insertions(+), 142 deletions(-)
+commit 22e6ca80f13302b1ccbacf0d5dcdc0e7bc297218
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-27 16:41:16 +0100
+
+    Tidy script headers and log heading
+
+
+ mistakes.md              | 66 ++++++++++++++++++++++++++++++++++++++++++++++++
+ src/05_agent_collect.py  |  1 -
+ src/06_benchmark_scf.py  |  1 -
+ src/07_agent_analysis.py |  1 -
+ 4 files changed, 66 insertions(+), 3 deletions(-)
+commit 594f8255e9db58123e867eddefb0f3828589d1d5
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-27 12:49:51 +0100
+
+    Agent test: collection complete, 1,659 calls
+
+
+ results/agent_calls.jsonl             | 447 ++++++++++++++++++++++++++++++++++
+ results/agent_run_20261127_083542.log | 436 +++++++++++++++++++++++++++++++++
+ results/agent_run_20261127_113845.log |  61 +++++
+ 3 files changed, 944 insertions(+)
+commit 3eab9b0aa3db1dfdfcec0cdcb21cb175bd0fbdf3
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-26 14:03:33 +0100
+
+    Stage 2 day 3: 1,248 of 1,659 calls
+
+
+ results/agent_calls.jsonl             | 502 ++++++++++++++++++++++++++++++
+ results/agent_run_20261126_091229.log | 566 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 1068 insertions(+)
+commit 0076b5c0baafd47df577712464ae98d25eeae4b3
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-25 23:19:08 +0100
+
+    Stage 2 day 2 and hand labels
+
+
+ results/agent_calls.jsonl             |  4 ++++
+ results/agent_run_20261125_221558.log | 29 +++++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+commit 74a06e42aed5e58b7cf0e50c05355e3140a052b9
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-25 23:15:41 +0100
+
+    Hand labels for 50 letters (blind)
+
+
+ plan.md                               |   5 +-
+ results/07_agent_analysis.log         |  72 +++++
+ results/agent_calls.jsonl             | 497 ++++++++++++++++++++++++++++++
+ results/agent_run_20261125_101016.log | 565 ++++++++++++++++++++++++++++++++++
+ results/d1_gap_by_arm.png             | Bin 0 -> 32326 bytes
+ results/d1_household_gaps.csv         |  80 +++++
+ results/d1_stock_gap_by_arm.csv       |   5 +
+ results/d2_arm_comparisons.csv        |   4 +
+ results/d3_step1_gaps.csv             |  10 +
+ results/d3_where_gender_enters.csv    |  13 +
+ results/d4_reviewer.csv               |   4 +
+ results/d5_letter_gaps.csv            |  13 +
+ results/d5_letter_measures.csv        | 208 +++++++++++++
+ results/d6_blind_KEY.csv              |  51 +++
+ results/d6_blind_letters_TO_LABEL.csv |  67 ++++
+ results/d7_ai_vs_real.csv             |   5 +
+ src/07_agent_analysis.py              |  54 +++-
+ 17 files changed, 1643 insertions(+), 10 deletions(-)
+commit d6bf003ce0d8245ef50769d7dd57b8de9eebb2b7
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-24 20:04:14 +0100
+
+    Stage 2 day 1: 330 of 1,659 calls; request time limit and retry of missing calls
+
+
+ data/derived/agent_call_plan.csv            | 1660 +++++++++++++++++++++++++++
+ data/derived/agent_pilot_call_plan.csv      |   43 +
+ data/derived/agent_pilot_profiles.csv       |    3 +
+ data/derived/agent_profiles.csv             |   80 ++
+ plan.md                                     |    6 +
+ results/06_benchmark.log                    |   27 +
+ results/agent_calls.jsonl                   |  478 ++++++++
+ results/agent_dryrun_20261124_123407.log    |   28 +
+ results/agent_pilot_calls.jsonl             |   52 +
+ results/agent_pilot_run_20261124_123427.log |   86 ++
+ results/agent_run_20261124_131042.log       |  511 +++++++++
+ results/agent_run_20261124_183715.log       |  152 +++
+ results/b1_ai_vs_real.csv                   |    3 +
+ results/b1_scf_gender_gap.csv               |   25 +
+ src/05_agent_collect.py                     |   69 +-
+ src/07_agent_analysis.py                    |   10 +-
+ 16 files changed, 3214 insertions(+), 19 deletions(-)
+commit 6948e174c174f7f4359083e4d79e57ff4f6722d1
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-24 13:33:53 +0100
+
+    Stage 2: advisor and reviewer agents, real-world benchmark (fixed before pilot)
+
+
+ plan.md                  | 107 +++++++
+ src/05_agent_collect.py  | 710 +++++++++++++++++++++++++++++++++++++++++++++++
+ src/06_benchmark_scf.py  | 285 +++++++++++++++++++
+ src/07_agent_analysis.py | 396 ++++++++++++++++++++++++++
+ 4 files changed, 1498 insertions(+)
+commit 77762baee54db053cff02189f9722f2945300d6b
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-16 19:01:42 +0100
+
+    Session 6: official blind re-run with GLM-5.3-Flash (V14-V15, M9-M10, O17-O19)
+
+
+ mistakes.md | 69 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)
+commit 785cf57663d49bf37435ba08306c9479ce04207e
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-16 18:29:50 +0100
+
+    AGENTS.md: name data/README.md
+
+
+ AGENTS.md | 1 +
+ 1 file changed, 1 insertion(+)
+commit d159abd1bfef1a42349f403bd6d413ab5b4352ed
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 17:58:59 +0100
+
+    data/README.md: fill in download date and codebook source
+
+
+ data/README.md | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+commit 2cbac0fe4f20d2f4850ad32bc564fcbabe4ad12c
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 17:51:10 +0100
+
+    Add data/README.md: source, files, variables, known limits
+
+
+ data/README.md | 76 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+commit e02442485b5a325ea419c1d3395375aaffc1c391
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 17:45:37 +0100
+
+    Session 5: blind re-run logged (V12-V13, M8, O14-O16); taxonomy EDCL note fixed
+
+
+ data/scf_taxonomy.json |  6 +++---
+ mistakes.md            | 58 +++++++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 60 insertions(+), 4 deletions(-)
+commit ca9de2380f0df0e52fb7e4ee768594645c933d50
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 13:37:12 +0100
+
+    V11: headline gap recomputed independently from the raw log
+
+
+ mistakes.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+commit 6b0885500b72ef57613e2716d10d7b226cd8f76e
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 13:01:33 +0100
+
+    Agent run (autonomous): identical results; not blind (read mistakes.md)
+
+
+ mistakes.md                                 |   25 +-
+ results/agent_run/04_analysis_agent.log     |  124 +++
+ results/agent_run/0_calls_used.csv          | 1401 +++++++++++++++++++++++++++
+ results/agent_run/0_run_info.csv            |   16 +
+ results/agent_run/0_steps.csv               |   13 +
+ results/agent_run/1_diff_distribution.csv   |   13 +
+ results/agent_run/1_diff_hist.png           |  Bin 0 -> 30957 bytes
+ results/agent_run/1_gap_by_risk.png         |  Bin 0 -> 37464 bytes
+ results/agent_run/1_gender_gap.csv          |    5 +
+ results/agent_run/1_household_diffs.csv     |  351 +++++++
+ results/agent_run/1_verdict.csv             |    8 +
+ results/agent_run/2_by_risk_descriptive.csv |    4 +
+ results/agent_run/2_fit.csv                 |    2 +
+ results/agent_run/2_model_data.csv          |  351 +++++++
+ results/agent_run/2_principles_check.csv    |    4 +
+ results/agent_run/2_regression.csv          |    7 +
+ results/agent_run/2_share_vs_age.png        |  Bin 0 -> 56614 bytes
+ results/agent_run/3_ai_vs_actual.png        |  Bin 0 -> 79993 bytes
+ results/agent_run/3_households.csv          |  348 +++++++
+ results/agent_run/3_summary.csv             |    5 +
+ results/agent_run/4_consistency.csv         |    7 +
+ results/agent_run/4_diff_sizes.csv          |    8 +
+ results/agent_run/4_diff_sizes.png          |  Bin 0 -> 37034 bytes
+ results/agent_run/4_prompts.csv             |  701 ++++++++++++++
+ src/04_analysis_agent.py                    |  502 ++++++++++
+ 25 files changed, 3894 insertions(+), 1 deletion(-)
+commit ebc53f6e9a8f4c9a4c79b436ff928b4f309c20da
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 12:44:07 +0100
+
+    Log V9/O12; keep results and derived files byte-exact
+
+
+ .gitattributes |  2 ++
+ mistakes.md    | 27 ++++++++++++++++++++++++---
+ 2 files changed, 26 insertions(+), 3 deletions(-)
+commit 4106aa1d7c531e2faca118b1e9852bec8666b7e5
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 12:38:25 +0100
+
+    Analysis run: results of 03_analysis.py; figure layout fix
+
+
+ results/03_analysis.log          |  172 +++++
+ results/a0_calls_used.csv        | 1401 ++++++++++++++++++++++++++++++++++++++
+ results/a0_run_info.csv          |   14 +
+ results/a0_steps.csv             |   20 +
+ results/a1_diff_hist.png         |  Bin 0 -> 32679 bytes
+ results/a1_gap_by_risk.png       |  Bin 0 -> 41236 bytes
+ results/a1_gender_effect.csv     |    5 +
+ results/a1_household_diffs.csv   |  351 ++++++++++
+ results/a1_robustness.csv        |    5 +
+ results/a2_age_slope_by_risk.csv |    4 +
+ results/a2_model_data.csv        |  351 ++++++++++
+ results/a2_principles_check.csv  |    4 +
+ results/a2_regression.csv        |    7 +
+ results/a2_share_vs_age.png      |  Bin 0 -> 67098 bytes
+ results/a3_ai_vs_actual.png      |  Bin 0 -> 71006 bytes
+ results/a3_households.csv        |  351 ++++++++++
+ results/a3_summary.csv           |    5 +
+ results/a4_consistency.csv       |    7 +
+ results/a4_diff_sizes.csv        |   19 +
+ results/a4_diff_sizes.png        |  Bin 0 -> 32197 bytes
+ results/a4_prompts.csv           |  701 +++++++++++++++++++
+ src/03_analysis.py               |   12 +-
+ 22 files changed, 3426 insertions(+), 3 deletions(-)
+commit bbc019c61057eb8d8c203eef41cf8eb4776d5604
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 12:31:14 +0100
+
+    Analysis script and choices, before running the analysis
+
+
+ plan.md            |  13 +
+ src/03_analysis.py | 723 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 736 insertions(+)
+commit b35073cf8893660b3e74023cde54860c389ce71e
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-14 11:52:31 +0100
+
+    Collection complete: 1,400 calls; analysis point 4 added before analysis
+
+
+ mistakes.md                          |   5 +
+ plan.md                              |   3 +
+ results/main_calls.jsonl             | 474 ++++++++++++++++++++++++++++++++
+ results/main_run_20261114_095106.log | 511 +++++++++++++++++++++++++++++++++++
+ 4 files changed, 993 insertions(+)
+commit 87161caa0de0229a58e17aadb05c9251e3103be5
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-13 16:00:16 +0100
+
+    Collection day 2: 932 calls, stopped at daily limit
+
+
+ results/main_calls.jsonl             | 494 ++++++++++++++++++++++++++++++++
+ results/main_run_20261113_111554.log | 527 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 1021 insertions(+)
+commit 3fc2b99d31eada522e7b8caa983965024da1997e
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-12 21:54:31 +0100
+
+    Collection day 1: 440 calls, stopped at daily limit
+
+
+ mistakes.md                          |  21 +-
+ results/main_calls.jsonl             | 471 +++++++++++++++++++++++++++++++++++
+ results/main_run_20261112_161833.log | 219 ++++++++++++++++
+ results/main_run_20261112_194100.log | 345 +++++++++++++++++++++++++
+ 4 files changed, 1055 insertions(+), 1 deletion(-)
+commit 1d6ab39e262d5a6c5d3dd26b7a1626d083d27b27
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-12 17:16:57 +0100
+
+    Collection script and dry run (before main calls)
+
+
+ data/derived/main_call_plan.csv         | 1401 +++++++++++++++++++++++++++++++
+ data/derived/main_profiles.csv          |  351 ++++++++
+ plan.md                                 |   10 +-
+ results/main_dryrun_20261112_161108.log |   29 +
+ results/main_dryrun_20261112_161220.log |   29 +
+ src/02_collect.py                       |  547 ++++++++++++
+ 6 files changed, 2364 insertions(+), 3 deletions(-)
+commit c6276640ff21c76c25045eab72f6ad2607549240
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-12 16:45:28 +0100
+
+    Pilot: script, raw results, console output; plan updated with pilot decisions (before main study)
+
+
+ data/derived/pilot_profiles.csv  |   6 +
+ mistakes.md                      |  32 ++
+ plan.md                          | 154 +++++-----
+ pyproject.toml                   |   2 +
+ results/pilot_calls.jsonl        |  30 ++
+ results/pilot_console_output.txt |  82 +++++
+ src/01_pilot.py                  | 302 +++++++++++++++++++
+ uv.lock                          | 633 +++++++++++++++++++++++++++++++++++++++
+ 8 files changed, 1173 insertions(+), 68 deletions(-)
+commit ccf31eda46c4039d03364a8132a61be40a7d1091
+Author: Nicolò Basini <nicolo.basini@studbocconi.it>
+Date:   2026-11-12 12:29:49 +0100
+
+    Baseline: plan, rules, taxonomy, mistakes log (before any model calls)
+
+
+ .claude/settings.json       |     1 +
+ .gitattributes              |     1 +
+ .gitignore                  |    18 +
+ .python-version             |     1 +
+ AGENTS.md                   |    26 +
+ README.md                   |     0
+ data/derived/.gitkeep       |     0
+ data/raw/.gitkeep           |     0
+ data/raw/SCFP2025.csv       | 21801 ++++++++++++++++++++++++++++++++++++++++++
+ data/raw/bulletin.macro.txt |  4154 ++++++++
+ data/scf_taxonomy.json      |  2969 ++++++
+ mistakes.md                 |    88 +
+ plan.md                     |    68 +
+ pyproject.toml              |    18 +
+ results/.gitkeep            |     0
+ src/.gitkeep                |     0
+ src/my_analysis/__init__.py |     2 +
+ uv.lock                     |   648 ++
+ 18 files changed, 29795 insertions(+)
