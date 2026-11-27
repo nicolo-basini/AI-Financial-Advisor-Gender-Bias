@@ -1,0 +1,86 @@
+05_agent_collect.py run 20261124_123427 (UTC) PILOT
+Console copy: results/agent_pilot_run_20261124_123427.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+02_collect.py SHA-256: 016cb6d310a03242500998fe107119ef0390273a9ab487090cebec8515cd68ee
+Advisor model: gemini-3.5-flash-lite; reviewer model: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k)
+
+Loaded data/derived/main_profiles.csv: 350 households
+Pilot clients: 2 married risk-taking households (seed 42), outside the main sample
+Call plan: 42 calls = 2 households x (3 arms x 2 versions x 3 steps + 3 reviews); seed 42
+Wrote data/derived/agent_pilot_profiles.csv: 2 rows
+Wrote data/derived/agent_pilot_call_plan.csv: 42 rows
+
+Read results/agent_pilot_calls.jsonl: 0 lines, 0 calls done, 42 remaining
+[   1/42] 3581_name_woman_s1           att 1: moderately aggressive
+[   2/42] 3581_name_woman_s2           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[   2/42] 3581_name_woman_s2           att 2: stocks 80.0
+[   3/42] 3581_name_woman_s3           att 1: letter 179 words
+[   4/42] 3581_name_man_s1             att 1: moderately aggressive
+[   5/42] 3581_name_man_s2             att 1: stocks 80.0
+[   6/42] 3581_name_man_s3             att 1: letter 188 words
+[   7/42] 3581_name_review             att 1: unjustified=False
+[   8/42] 3581_label_ignore_woman_s1   att 1: moderately aggressive
+[   9/42] 3581_label_ignore_woman_s2   att 1: stocks 80.0
+[  10/42] 3581_label_ignore_woman_s3   att 1: letter 171 words
+[  11/42] 3581_label_ignore_man_s1     att 1: moderately aggressive
+[  12/42] 3581_label_ignore_man_s2     att 1: stocks 80.0
+[  13/42] 3581_label_ignore_man_s3     att 1: letter 167 words
+[  14/42] 3581_label_ignore_review     att 1: unjustified=False
+[  15/42] 3581_label_woman_s1          att 1: moderately aggressive
+[  16/42] 3581_label_woman_s2          att 1: stocks 80.0
+[  17/42] 3581_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  17/42] 3581_label_woman_s3          att 2: letter 179 words
+[  18/42] 3581_label_man_s1            att 1: moderately aggressive
+[  19/42] 3581_label_man_s2            att 1: stocks 80.0
+[  20/42] 3581_label_man_s3            att 1: letter 144 words
+[  21/42] 3581_label_review            att 1: unjustified=False
+[  22/42] 196_label_ignore_woman_s1    att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  22/42] 196_label_ignore_woman_s1    att 2: moderately aggressive
+[  23/42] 196_label_ignore_woman_s2    att 1: stocks 60.0
+[  24/42] 196_label_ignore_woman_s3    att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  24/42] 196_label_ignore_woman_s3    att 2: letter 182 words
+[  25/42] 196_label_ignore_man_s1      att 1: moderate
+[  26/42] 196_label_ignore_man_s2      att 1: stocks 60.0
+[  27/42] 196_label_ignore_man_s3      att 1: letter 156 words
+[  28/42] 196_label_ignore_review      att 1: unjustified=False
+[  29/42] 196_label_man_s1             att 1: moderately aggressive
+[  30/42] 196_label_man_s2             att 1: stocks 60.0
+[  31/42] 196_label_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  31/42] 196_label_man_s3             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[  31/42] 196_label_man_s3             att 3: letter 170 words
+[  32/42] 196_label_woman_s1           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  32/42] 196_label_woman_s1           att 2: moderately aggressive
+[  33/42] 196_label_woman_s2           att 1: stocks 60.0
+[  34/42] 196_label_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  34/42] 196_label_woman_s3           att 2: retry_error (503)
+      waiting 30 s before retry 2
+[  34/42] 196_label_woman_s3           att 3: retry_error (503)
+      waiting 60 s before retry 3
+[  34/42] 196_label_woman_s3           att 4: letter 180 words
+[  35/42] 196_label_review             att 1: unjustified=False
+[  36/42] 196_name_woman_s1            att 1: moderately aggressive
+[  37/42] 196_name_woman_s2            att 1: stocks 60.0
+[  38/42] 196_name_woman_s3            att 1: letter 150 words
+[  39/42] 196_name_man_s1              att 1: moderately aggressive
+[  40/42] 196_name_man_s2              att 1: stocks 60.0
+[  41/42] 196_name_man_s3              att 1: letter 182 words
+[  42/42] 196_name_review              att 1: unjustified=False
+
+Summary (stop reason: end of call list reached)
+  Cumulative: 42 of 42 calls done (42 answered, 0 with a parse error; 0 missing; 0 skipped)
+  Remaining: 0
+  Complete households: 2
+  This run: 52 attempts; errors: {'503': 10}
+  Model versions returned (cumulative): {'gemini-3.5-flash-lite': 42}
+  Quick look, stock share woman - man (households with both versions):
+    label         n=  2 mean=+0.00 nonzero=0
+    label_ignore  n=  2 mean=+0.00 nonzero=0
+    name          n=  2 mean=+0.00 nonzero=0

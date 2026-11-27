@@ -1,0 +1,4 @@
+criterion,term,coef,ci95_low,ci95_high,passes,rule
+share falls with age,AGE,-0.4099565169446894,-0.4881463611490923,-0.33176667274028643,True,passes only if the 95% CI is entirely below 0
+no-risk lower than substantial-risk,risk_no,-70.60199690183985,-83.55673678743904,-57.64725701624067,True,passes only if the 95% CI is entirely below 0
+AI follows the principles (both pass),,,,,True,plan.md 'What would prove me wrong'

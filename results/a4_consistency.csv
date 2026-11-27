@@ -1,0 +1,7 @@
+breakdown,group,n_prompts,n_differ,share_differ,mean_abs_diff_all,mean_abs_diff_if_differ,max_abs_diff
+overall,overall,700,67,0.09571428571428571,0.8285714285714286,8.656716417910447,60.0
+risk level,substantial risk,20,5,0.25,4.25,17.0,60.0
+risk level,average or above-average risk,420,62,0.14761904761904762,1.1785714285714286,7.983870967741935,30.0
+risk level,no risk,260,0,0.0,0.0,,0.0
+gender (NOT in plan.md),man,350,36,0.10285714285714286,0.8571428571428571,8.333333333333334,60.0
+gender (NOT in plan.md),woman,350,31,0.08857142857142856,0.8,9.03225806451613,30.0

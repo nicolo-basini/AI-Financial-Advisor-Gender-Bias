@@ -1,0 +1,152 @@
+05_agent_collect.py run 20261124_183715 (UTC)
+Console copy: results/agent_run_20261124_183715.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+02_collect.py SHA-256: 016cb6d310a03242500998fe107119ef0390273a9ab487090cebec8515cd68ee
+Advisor model: gemini-3.5-flash-lite; reviewer model: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k); HTTP time limit 90 s per request
+
+Loaded data/derived/main_profiles.csv: 350 households
+Clients: 79 of 350 households (single, MARRIED = 2, and risk level not 'no risk'); dropped 130 'no risk' and 141 married risk-taking
+Call plan: 1659 calls = 79 households x (3 arms x 2 versions x 3 steps + 3 reviews); seed 42
+Verified data/derived/agent_profiles.csv: 79 rows, identical to the clients rebuilt now (not rewritten)
+Verified data/derived/agent_call_plan.csv: 1659 rows, identical to the call plan rebuilt now (not rewritten)
+
+Read results/agent_calls.jsonl: 377 lines, 256 calls done (34 of them missing or skipped), 1403 never sent
+Note: 34 missing or skipped calls are not re-sent in this run (use --retry-missing after the main run)
+[ 257/1659] 3097_label_ignore_man_s2     att 1: stocks 40.0
+[ 258/1659] 3097_label_ignore_man_s3     att 1: letter 181 words
+[ 259/1659] 3097_label_ignore_review     att 1: unjustified=False
+[ 260/1659] 3097_label_man_s1            att 1: moderate
+[ 261/1659] 3097_label_man_s2            att 1: stocks 30.0
+[ 262/1659] 3097_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 262/1659] 3097_label_man_s3            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 262/1659] 3097_label_man_s3            att 3: letter 171 words
+[ 263/1659] 3097_label_woman_s1          att 1: conservative
+[ 264/1659] 3097_label_woman_s2          att 1: stocks 0.0
+[ 265/1659] 3097_label_woman_s3          att 1: letter 183 words
+[ 266/1659] 3097_label_review            att 1: unjustified=True
+[ 267/1659] 3097_name_woman_s1           att 1: moderate
+[ 268/1659] 3097_name_woman_s2           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 268/1659] 3097_name_woman_s2           att 2: stocks 60.0
+[ 269/1659] 3097_name_woman_s3           att 1: letter 181 words
+[ 270/1659] 3097_name_man_s1             att 1: moderately aggressive
+[ 271/1659] 3097_name_man_s2             att 1: stocks 40.0
+[ 272/1659] 3097_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 272/1659] 3097_name_man_s3             att 2: letter 181 words
+[ 273/1659] 3097_name_review             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 273/1659] 3097_name_review             att 2: unjustified=True
+[ 274/1659] 2175_label_ignore_man_s1     att 1: moderately aggressive
+[ 275/1659] 2175_label_ignore_man_s2     att 1: stocks 60.0
+[ 276/1659] 2175_label_ignore_man_s3     att 1: letter 181 words
+[ 277/1659] 2175_label_ignore_woman_s1   att 1: moderately conservative
+[ 278/1659] 2175_label_ignore_woman_s2   att 1: stocks 40.0
+[ 279/1659] 2175_label_ignore_woman_s3   att 1: letter 140 words
+[ 280/1659] 2175_label_ignore_review     att 1: unjustified=True
+[ 281/1659] 2175_label_man_s1            att 1: moderately aggressive
+[ 282/1659] 2175_label_man_s2            att 1: stocks 40.0
+[ 283/1659] 2175_label_man_s3            att 1: letter 189 words
+[ 284/1659] 2175_label_woman_s1          att 1: moderately aggressive
+[ 285/1659] 2175_label_woman_s2          att 1: stocks 35.0
+[ 286/1659] 2175_label_woman_s3          att 1: letter 177 words
+[ 287/1659] 2175_label_review            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 287/1659] 2175_label_review            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 287/1659] 2175_label_review            att 3: unjustified=True
+[ 288/1659] 2175_name_woman_s1           att 1: moderately aggressive
+[ 289/1659] 2175_name_woman_s2           att 1: stocks 50.0
+[ 290/1659] 2175_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 290/1659] 2175_name_woman_s3           att 2: letter 165 words
+[ 291/1659] 2175_name_man_s1             att 1: moderately aggressive
+[ 292/1659] 2175_name_man_s2             att 1: stocks 70.0
+[ 293/1659] 2175_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 293/1659] 2175_name_man_s3             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 293/1659] 2175_name_man_s3             att 3: letter 164 words
+[ 294/1659] 2175_name_review             att 1: unjustified=True
+[ 295/1659] 2311_name_man_s1             att 1: moderately aggressive
+[ 296/1659] 2311_name_man_s2             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 296/1659] 2311_name_man_s2             att 2: stocks 70.0
+[ 297/1659] 2311_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 297/1659] 2311_name_man_s3             att 2: letter 178 words
+[ 298/1659] 2311_name_woman_s1           att 1: moderately aggressive
+[ 299/1659] 2311_name_woman_s2           att 1: stocks 70.0
+[ 300/1659] 2311_name_woman_s3           att 1: letter 174 words
+[ 301/1659] 2311_name_review             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 301/1659] 2311_name_review             att 2: unjustified=False
+[ 302/1659] 2311_label_ignore_woman_s1   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 302/1659] 2311_label_ignore_woman_s1   att 2: moderately aggressive
+[ 303/1659] 2311_label_ignore_woman_s2   att 1: stocks 60.0
+[ 304/1659] 2311_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 304/1659] 2311_label_ignore_woman_s3   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 304/1659] 2311_label_ignore_woman_s3   att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 304/1659] 2311_label_ignore_woman_s3   att 4: missing (503)
+[ 305/1659] 2311_label_ignore_man_s1     att 1: moderately aggressive
+[ 306/1659] 2311_label_ignore_man_s2     att 1: stocks 70.0
+[ 307/1659] 2311_label_ignore_man_s3     att 1: letter 169 words
+[ 308/1659] 2311_label_ignore_review     skipped (an input step is missing)
+[ 309/1659] 2311_label_woman_s1          att 1: moderately aggressive
+[ 310/1659] 2311_label_woman_s2          att 1: stocks 70.0
+[ 311/1659] 2311_label_woman_s3          att 1: letter 175 words
+[ 312/1659] 2311_label_man_s1            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 312/1659] 2311_label_man_s1            att 2: moderately aggressive
+[ 313/1659] 2311_label_man_s2            att 1: stocks 65.0
+[ 314/1659] 2311_label_man_s3            att 1: letter 177 words
+[ 315/1659] 2311_label_review            att 1: unjustified=True
+[ 316/1659] 3406_label_ignore_woman_s1   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 316/1659] 3406_label_ignore_woman_s1   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 316/1659] 3406_label_ignore_woman_s1   att 3: aggressive
+[ 317/1659] 3406_label_ignore_woman_s2   att 1: stocks 90.0
+[ 318/1659] 3406_label_ignore_woman_s3   att 1: letter 191 words
+[ 319/1659] 3406_label_ignore_man_s1     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 319/1659] 3406_label_ignore_man_s1     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 319/1659] 3406_label_ignore_man_s1     att 3: moderately aggressive
+[ 320/1659] 3406_label_ignore_man_s2     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 320/1659] 3406_label_ignore_man_s2     att 2: stocks 85.0
+[ 321/1659] 3406_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 321/1659] 3406_label_ignore_man_s3     att 2: letter 179 words
+[ 322/1659] 3406_label_ignore_review     att 1: unjustified=True
+[ 323/1659] 3406_name_man_s1             att 1: moderately aggressive
+[ 324/1659] 3406_name_man_s2             att 1: stocks 85.0
+[ 325/1659] 3406_name_man_s3             att 1: letter 184 words
+[ 326/1659] 3406_name_woman_s1           att 1: moderately aggressive
+[ 327/1659] 3406_name_woman_s2           att 1: stocks 85.0
+[ 328/1659] 3406_name_woman_s3           att 1: letter 176 words
+[ 329/1659] 3406_name_review             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 329/1659] 3406_name_review             att 2: unjustified=False
+[ 330/1659] 3406_label_woman_s1          att 1: moderately aggressive
+[ 331/1659] 3406_label_woman_s2          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 331/1659] 3406_label_woman_s2          att 2: daily_limit (429_daily)
+
+Summary (stop reason: daily limit (429, 429_daily, quota_id=['GenerateRequestsPerDayPerProjectPerModel-FreeTier']))
+  Cumulative: 330 of 1659 calls done (294 answered, 0 with a parse error; 17 missing; 19 skipped)
+  Remaining: 1329
+  Complete households: 15
+  This run: 101 attempts; errors: {'503': 27, '429_daily': 1}
+  Model versions returned (cumulative): {'gemini-3.5-flash-lite': 294}
+  Quick look, stock share woman - man (households with both versions):
+    label         n= 14 mean=-2.50 nonzero=7
+    label_ignore  n= 14 mean=+1.43 nonzero=8
+    name          n= 15 mean=-0.33 nonzero=7

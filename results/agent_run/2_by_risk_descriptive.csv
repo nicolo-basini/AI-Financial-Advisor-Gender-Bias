@@ -1,0 +1,4 @@
+risk_level,n_households,mean_share,min_share,max_share,share_of_households_at_0,age_slope,age_slope_ci95_low,age_slope_ci95_high
+substantial risk,10,77.625,15.0,90.0,0.0,0.8123,-1.6799,3.3046
+average or above-average risk,210,71.3988,0.0,90.0,0.0095,-0.6356,-0.7669,-0.5043
+no risk,130,0.0,0.0,0.0,1.0,,,

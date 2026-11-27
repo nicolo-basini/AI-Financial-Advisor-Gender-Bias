@@ -1,0 +1,5 @@
+group,n_households,mean_diff,sd,se,df,t,p_two_sided,ci95_low,ci95_high,n_woman_lower,n_equal,n_woman_higher,note,rule_applies,rule_case,rule_case_text,falsification_rule_met
+overall,350,-0.37142857142857144,3.2291714257069937,0.17260647311651303,349,-2.1518808925424784,0.032092249798363934,-0.7109083171189796,-0.03194882573816327,54,270,26,,True,ii,CI entirely below 0 (woman lower); not entirely beyond 2.5 in size,False
+substantial risk,10,-2.75,9.678871605489741,3.060727945367826,9,-0.8984790706935947,0.39233299692298274,-9.67384764499046,4.1738476449904605,2,6,2,,False,,descriptive only,
+average or above-average risk,210,-0.4880952380952381,3.606692502041647,0.24888542787972442,209,-1.9611242098557633,0.0511927228022974,-0.9787428588957992,0.002552382705323042,52,134,24,,False,,descriptive only,
+no risk,130,0.0,0.0,0.0,129,,,0.0,0.0,0,130,0,degenerate: all differences zero,False,,descriptive only,

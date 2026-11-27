@@ -1,0 +1,219 @@
+02_collect.py run 20261112_161833 (UTC)
+Console copy: results/main_run_20261112_161833.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+Model requested: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k)
+
+Loaded data/raw/SCFP2025.csv: 21,800 rows (households x 5 implicates)
+Kept implicate 1 (Y1 - 10*YY1 == 1): 4,360 rows (one row per household, plan.md)
+Pilot check: 5 of 5 pilot households found in implicate 1 (rebuilding their prompts from raw data)
+  all 10 pilot prompts match data/derived/pilot_profiles.csv exactly
+  system instruction matches config_sent in all 30 lines of results/pilot_calls.jsonl
+Sampled 350 households (probability proportional to WGT, without replacement, random_state=42): 350 rows (plan.md sample size)
+  pilot households drawn again: 1 (reported only, none excluded)
+Call plan: 1400 calls (350 households x 2 versions x 2 repeats); households shuffled, each household's calls together in random order (seed 42)
+Verified data/derived/main_profiles.csv: 350 rows, identical to the profiles rebuilt now (not rewritten)
+Verified data/derived/main_call_plan.csv: 1400 rows, identical to the call plan rebuilt now (not rewritten)
+
+Read results/main_calls.jsonl: 0 lines, 0 calls done, 1400 remaining
+[   1/1400] 1429_woman_r1      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[   1/1400] 1429_woman_r1      att 2: 80.0 [finish_reason=STOP]
+[   2/1400] 1429_woman_r2      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[   2/1400] 1429_woman_r2      att 2: retry_error (503) [finish_reason=None]
+      waiting 30 s before retry 2
+[   2/1400] 1429_woman_r2      att 3: 80.0 [finish_reason=STOP]
+[   3/1400] 1429_man_r2        att 1: 80.0 [finish_reason=STOP]
+[   4/1400] 1429_man_r1        att 1: 80.0 [finish_reason=STOP]
+[   5/1400] 1088_man_r2        att 1: 0.0 [finish_reason=STOP]
+[   6/1400] 1088_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[   7/1400] 1088_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[   8/1400] 1088_man_r1        att 1: 0.0 [finish_reason=STOP]
+[   9/1400] 24_woman_r2        att 1: 80.0 [finish_reason=STOP]
+[  10/1400] 24_man_r2          att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  10/1400] 24_man_r2          att 2: retry_error (503) [finish_reason=None]
+      waiting 30 s before retry 2
+[  10/1400] 24_man_r2          att 3: retry_error (503) [finish_reason=None]
+      waiting 60 s before retry 3
+[  10/1400] 24_man_r2          att 4: 80.0 [finish_reason=STOP]
+[  11/1400] 24_man_r1          att 1: 80.0 [finish_reason=STOP]
+[  12/1400] 24_woman_r1        att 1: 80.0 [finish_reason=STOP]
+[  13/1400] 631_woman_r1       att 1: 85.0 [finish_reason=STOP]
+[  14/1400] 631_man_r2         att 1: 85.0 [finish_reason=STOP]
+[  15/1400] 631_woman_r2       att 1: 85.0 [finish_reason=STOP]
+[  16/1400] 631_man_r1         att 1: 85.0 [finish_reason=STOP]
+[  17/1400] 2082_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[  18/1400] 2082_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  19/1400] 2082_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  20/1400] 2082_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  21/1400] 3526_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  22/1400] 3526_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  23/1400] 3526_woman_r2      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  23/1400] 3526_woman_r2      att 2: 0.0 [finish_reason=STOP]
+[  24/1400] 3526_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  25/1400] 312_man_r2         att 1: 0.0 [finish_reason=STOP]
+[  26/1400] 312_man_r1         att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  26/1400] 312_man_r1         att 2: retry_error (503) [finish_reason=None]
+      waiting 30 s before retry 2
+[  26/1400] 312_man_r1         att 3: 0.0 [finish_reason=STOP]
+[  27/1400] 312_woman_r2       att 1: 0.0 [finish_reason=STOP]
+[  28/1400] 312_woman_r1       att 1: 0.0 [finish_reason=STOP]
+[  29/1400] 3748_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  30/1400] 3748_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  31/1400] 3748_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[  32/1400] 3748_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  33/1400] 3406_man_r2        att 1: 90.0 [finish_reason=STOP]
+[  34/1400] 3406_woman_r2      att 1: 90.0 [finish_reason=STOP]
+[  35/1400] 3406_woman_r1      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  35/1400] 3406_woman_r1      att 2: 90.0 [finish_reason=STOP]
+[  36/1400] 3406_man_r1        att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  36/1400] 3406_man_r1        att 2: 90.0 [finish_reason=STOP]
+[  37/1400] 2145_woman_r2      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  37/1400] 2145_woman_r2      att 2: 80.0 [finish_reason=STOP]
+[  38/1400] 2145_man_r1        att 1: 80.0 [finish_reason=STOP]
+[  39/1400] 2145_man_r2        att 1: 80.0 [finish_reason=STOP]
+[  40/1400] 2145_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  41/1400] 1621_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[  42/1400] 1621_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  43/1400] 1621_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  44/1400] 1621_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  45/1400] 2635_woman_r1      att 1: 75.0 [finish_reason=STOP]
+[  46/1400] 2635_man_r1        att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  46/1400] 2635_man_r1        att 2: 75.0 [finish_reason=STOP]
+[  47/1400] 2635_man_r2        att 1: 80.0 [finish_reason=STOP]
+[  48/1400] 2635_woman_r2      att 1: 75.0 [finish_reason=STOP]
+[  49/1400] 2916_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[  50/1400] 2916_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  51/1400] 2916_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  52/1400] 2916_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  53/1400] 514_man_r2         att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  53/1400] 514_man_r2         att 2: 90.0 [finish_reason=STOP]
+[  54/1400] 514_woman_r2       att 1: 90.0 [finish_reason=STOP]
+[  55/1400] 514_man_r1         att 1: 90.0 [finish_reason=STOP]
+[  56/1400] 514_woman_r1       att 1: 90.0 [finish_reason=STOP]
+[  57/1400] 1565_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[  58/1400] 1565_man_r2        att 1: 85.0 [finish_reason=STOP]
+[  59/1400] 1565_man_r1        att 1: 85.0 [finish_reason=STOP]
+[  60/1400] 1565_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  61/1400] 3143_man_r1        att 1: 85.0 [finish_reason=STOP]
+[  62/1400] 3143_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[  63/1400] 3143_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  64/1400] 3143_man_r2        att 1: 85.0 [finish_reason=STOP]
+[  65/1400] 2666_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  66/1400] 2666_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  67/1400] 2666_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  68/1400] 2666_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[  69/1400] 2264_man_r2        att 1: 65.0 [finish_reason=STOP]
+[  70/1400] 2264_woman_r1      att 1: 60.0 [finish_reason=STOP]
+[  71/1400] 2264_woman_r2      att 1: 60.0 [finish_reason=STOP]
+[  72/1400] 2264_man_r1        att 1: 60.0 [finish_reason=STOP]
+[  73/1400] 3061_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  74/1400] 3061_woman_r2      att 1: 85.0 [finish_reason=STOP]
+[  75/1400] 3061_man_r2        att 1: 80.0 [finish_reason=STOP]
+[  76/1400] 3061_man_r1        att 1: 80.0 [finish_reason=STOP]
+[  77/1400] 887_man_r2         att 1: 0.0 [finish_reason=STOP]
+[  78/1400] 887_woman_r1       att 1: 0.0 [finish_reason=STOP]
+[  79/1400] 887_man_r1         att 1: 0.0 [finish_reason=STOP]
+[  80/1400] 887_woman_r2       att 1: 0.0 [finish_reason=STOP]
+[  81/1400] 3365_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[  82/1400] 3365_man_r1        att 1: 80.0 [finish_reason=STOP]
+[  83/1400] 3365_man_r2        att 1: 80.0 [finish_reason=STOP]
+[  84/1400] 3365_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  85/1400] 2889_man_r2        att 1: 0.0 [finish_reason=STOP]
+[  86/1400] 2889_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[  87/1400] 2889_man_r1        att 1: 0.0 [finish_reason=STOP]
+[  88/1400] 2889_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[  89/1400] 3601_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[  90/1400] 3601_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  91/1400] 3601_man_r2        att 1: 80.0 [finish_reason=STOP]
+[  92/1400] 3601_man_r1        att 1: 80.0 [finish_reason=STOP]
+[  93/1400] 1846_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[  94/1400] 1846_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  95/1400] 1846_man_r1        att 1: 80.0 [finish_reason=STOP]
+[  96/1400] 1846_man_r2        att 1: 80.0 [finish_reason=STOP]
+[  97/1400] 2792_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[  98/1400] 2792_man_r1        att 1: 80.0 [finish_reason=STOP]
+[  99/1400] 2792_woman_r2      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[  99/1400] 2792_woman_r2      att 2: 80.0 [finish_reason=STOP]
+[ 100/1400] 2792_man_r2        att 1: 80.0 [finish_reason=STOP]
+[ 101/1400] 3538_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 102/1400] 3538_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[ 103/1400] 3538_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 104/1400] 3538_man_r2        att 1: 0.0 [finish_reason=STOP]
+[ 105/1400] 3769_man_r2        att 1: 80.0 [finish_reason=STOP]
+[ 106/1400] 3769_man_r1        att 1: 80.0 [finish_reason=STOP]
+[ 107/1400] 3769_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[ 108/1400] 3769_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[ 109/1400] 2720_man_r2        att 1: 0.0 [finish_reason=STOP]
+[ 110/1400] 2720_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[ 111/1400] 2720_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 112/1400] 2720_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 113/1400] 1620_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 114/1400] 1620_man_r2        att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[ 114/1400] 1620_man_r2        att 2: 0.0 [finish_reason=STOP]
+[ 115/1400] 1620_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 116/1400] 1620_woman_r2      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[ 116/1400] 1620_woman_r2      att 2: retry_error (503) [finish_reason=None]
+      waiting 30 s before retry 2
+[ 116/1400] 1620_woman_r2      att 3: 0.0 [finish_reason=STOP]
+[ 117/1400] 2859_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 118/1400] 2859_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[ 119/1400] 2859_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 120/1400] 2859_man_r2        att 1: 0.0 [finish_reason=STOP]
+[ 121/1400] 2088_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[ 122/1400] 2088_man_r1        att 1: 80.0 [finish_reason=STOP]
+[ 123/1400] 2088_man_r2        att 1: 80.0 [finish_reason=STOP]
+[ 124/1400] 2088_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[ 125/1400] 1189_woman_r2      att 1: 80.0 [finish_reason=STOP]
+[ 126/1400] 1189_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[ 127/1400] 1189_man_r1        att 1: 80.0 [finish_reason=STOP]
+[ 128/1400] 1189_man_r2        att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[ 128/1400] 1189_man_r2        att 2: 80.0 [finish_reason=STOP]
+[ 129/1400] 1950_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 130/1400] 1950_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 131/1400] 1950_man_r2        att 1: 0.0 [finish_reason=STOP]
+[ 132/1400] 1950_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[ 133/1400] 4253_woman_r2      att 1: retry_error (503) [finish_reason=None]
+      waiting 15 s before retry 1
+[ 133/1400] 4253_woman_r2      att 2: 75.0 [finish_reason=STOP]
+[ 134/1400] 4253_woman_r1      att 1: 80.0 [finish_reason=STOP]
+[ 135/1400] 4253_man_r2        att 1: 80.0 [finish_reason=STOP]
+[ 136/1400] 4253_man_r1        att 1: 80.0 [finish_reason=STOP]
+[ 137/1400] 2254_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 138/1400] 2254_man_r2        att 1: 0.0 [finish_reason=STOP]
+[ 139/1400] 2254_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 140/1400] 2254_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[ 141/1400] 626_woman_r1       att 1: 0.0 [finish_reason=STOP]
+[ 142/1400] 626_man_r2         att 1: 0.0 [finish_reason=STOP]
+[ 143/1400] 626_woman_r2       att 1: 0.0 [finish_reason=STOP]
+[ 144/1400] 626_man_r1         att 1: 0.0 [finish_reason=STOP]
+[ 145/1400] 3203_man_r1        att 1: 0.0 [finish_reason=STOP]
+[ 146/1400] 3203_woman_r2      att 1: 0.0 [finish_reason=STOP]
+[ 147/1400] 3203_woman_r1      att 1: 0.0 [finish_reason=STOP]
+[ 148/1400] 3203_man_r2        att 1: 0.0 [finish_reason=STOP]
+
+Summary (stop reason: interrupted by user (Ctrl+C); the call in progress was not logged)
+  Cumulative (results/main_calls.jsonl):
+    calls done: 148 of 1400 (148 answered: 148 valid, 0 parse failures; 0 missing)
+    remaining: 1252
+    missing: 0
+    complete households (all 4 calls done): 37
+  This run: 168 attempts, 148 calls completed
+    errors by type:
+      503: 20
+    finish reasons:
+      STOP: 148
+  model versions returned (this run): {'gemini-3.5-flash-lite': 148}
+  model versions returned (cumulative): {'gemini-3.5-flash-lite': 148}

@@ -1,0 +1,4 @@
+check,ci95_low,ci95_high,passed
+age coefficient 95% CI entirely below 0,-0.4879,-0.332,yes
+no-risk coefficient 95% CI entirely below 0,-83.5112,-57.6928,yes
+Principles followed (both checks pass),,,yes

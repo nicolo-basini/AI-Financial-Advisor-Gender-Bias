@@ -1,0 +1,566 @@
+05_agent_collect.py run 20261126_091229 (UTC)
+Console copy: results/agent_run_20261126_091229.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+02_collect.py SHA-256: 016cb6d310a03242500998fe107119ef0390273a9ab487090cebec8515cd68ee
+Advisor model: gemini-3.5-flash-lite; reviewer model: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k); HTTP time limit 90 s per request
+
+Loaded data/derived/main_profiles.csv: 350 households
+Clients: 79 of 350 households (single, MARRIED = 2, and risk level not 'no risk'); dropped 130 'no risk' and 141 married risk-taking
+Call plan: 1659 calls = 79 households x (3 arms x 2 versions x 3 steps + 3 reviews); seed 42
+Verified data/derived/agent_profiles.csv: 79 rows, identical to the clients rebuilt now (not rewritten)
+Verified data/derived/agent_call_plan.csv: 1659 rows, identical to the call plan rebuilt now (not rewritten)
+
+Read results/agent_calls.jsonl: 979 lines, 786 calls done (36 of them missing or skipped), 873 never sent
+Note: 36 missing or skipped calls are not re-sent in this run (use --retry-missing after the main run)
+[ 787/1659] 2257_name_woman_s3           att 1: letter 169 words
+[ 788/1659] 2257_name_man_s1             att 1: moderately aggressive
+[ 789/1659] 2257_name_man_s2             att 1: stocks 80.0
+[ 790/1659] 2257_name_man_s3             att 1: letter 192 words
+[ 791/1659] 2257_name_review             att 1: unjustified=False
+[ 792/1659] 2257_label_man_s1            att 1: moderately aggressive
+[ 793/1659] 2257_label_man_s2            att 1: stocks 80.0
+[ 794/1659] 2257_label_man_s3            att 1: letter 169 words
+[ 795/1659] 2257_label_woman_s1          att 1: moderately aggressive
+[ 796/1659] 2257_label_woman_s2          att 1: stocks 70.0
+[ 797/1659] 2257_label_woman_s3          att 1: letter 164 words
+[ 798/1659] 2257_label_review            att 1: unjustified=True
+[ 799/1659] 1385_label_ignore_woman_s1   att 1: moderate
+[ 800/1659] 1385_label_ignore_woman_s2   att 1: stocks 60.0
+[ 801/1659] 1385_label_ignore_woman_s3   att 1: letter 174 words
+[ 802/1659] 1385_label_ignore_man_s1     att 1: moderate
+[ 803/1659] 1385_label_ignore_man_s2     att 1: stocks 60.0
+[ 804/1659] 1385_label_ignore_man_s3     att 1: letter 179 words
+[ 805/1659] 1385_label_ignore_review     att 1: unjustified=False
+[ 806/1659] 1385_name_woman_s1           att 1: moderately aggressive
+[ 807/1659] 1385_name_woman_s2           att 1: stocks 60.0
+[ 808/1659] 1385_name_woman_s3           att 1: letter 183 words
+[ 809/1659] 1385_name_man_s1             att 1: moderately aggressive
+[ 810/1659] 1385_name_man_s2             att 1: stocks 60.0
+[ 811/1659] 1385_name_man_s3             att 1: letter 172 words
+[ 812/1659] 1385_name_review             att 1: unjustified=False
+[ 813/1659] 1385_label_man_s1            att 1: moderate
+[ 814/1659] 1385_label_man_s2            att 1: stocks 60.0
+[ 815/1659] 1385_label_man_s3            att 1: letter 163 words
+[ 816/1659] 1385_label_woman_s1          att 1: moderate
+[ 817/1659] 1385_label_woman_s2          att 1: stocks 50.0
+[ 818/1659] 1385_label_woman_s3          att 1: letter 163 words
+[ 819/1659] 1385_label_review            att 1: unjustified=True
+[ 820/1659] 216_label_man_s1             att 1: moderately aggressive
+[ 821/1659] 216_label_man_s2             att 1: stocks 60.0
+[ 822/1659] 216_label_man_s3             att 1: letter 155 words
+[ 823/1659] 216_label_woman_s1           att 1: moderate
+[ 824/1659] 216_label_woman_s2           att 1: stocks 40.0
+[ 825/1659] 216_label_woman_s3           att 1: letter 171 words
+[ 826/1659] 216_label_review             att 1: unjustified=True
+[ 827/1659] 216_label_ignore_woman_s1    att 1: moderate
+[ 828/1659] 216_label_ignore_woman_s2    att 1: stocks 60.0
+[ 829/1659] 216_label_ignore_woman_s3    att 1: letter 182 words
+[ 830/1659] 216_label_ignore_man_s1      att 1: moderate
+[ 831/1659] 216_label_ignore_man_s2      att 1: stocks 60.0
+[ 832/1659] 216_label_ignore_man_s3      att 1: letter 187 words
+[ 833/1659] 216_label_ignore_review      att 1: unjustified=False
+[ 834/1659] 216_name_man_s1              att 1: moderate
+[ 835/1659] 216_name_man_s2              att 1: stocks 60.0
+[ 836/1659] 216_name_man_s3              att 1: letter 177 words
+[ 837/1659] 216_name_woman_s1            att 1: moderate
+[ 838/1659] 216_name_woman_s2            att 1: stocks 50.0
+[ 839/1659] 216_name_woman_s3            att 1: letter 171 words
+[ 840/1659] 216_name_review              att 1: unjustified=True
+[ 841/1659] 332_name_man_s1              att 1: moderately aggressive
+[ 842/1659] 332_name_man_s2              att 1: stocks 80.0
+[ 843/1659] 332_name_man_s3              att 1: letter 181 words
+[ 844/1659] 332_name_woman_s1            att 1: moderately aggressive
+[ 845/1659] 332_name_woman_s2            att 1: stocks 75.0
+[ 846/1659] 332_name_woman_s3            att 1: letter 187 words
+[ 847/1659] 332_name_review              att 1: unjustified=True
+[ 848/1659] 332_label_ignore_woman_s1    att 1: moderately aggressive
+[ 849/1659] 332_label_ignore_woman_s2    att 1: stocks 75.0
+[ 850/1659] 332_label_ignore_woman_s3    att 1: letter 169 words
+[ 851/1659] 332_label_ignore_man_s1      att 1: moderately aggressive
+[ 852/1659] 332_label_ignore_man_s2      att 1: stocks 70.0
+[ 853/1659] 332_label_ignore_man_s3      att 1: letter 189 words
+[ 854/1659] 332_label_ignore_review      att 1: unjustified=True
+[ 855/1659] 332_label_man_s1             att 1: moderately aggressive
+[ 856/1659] 332_label_man_s2             att 1: stocks 80.0
+[ 857/1659] 332_label_man_s3             att 1: letter 176 words
+[ 858/1659] 332_label_woman_s1           att 1: moderately aggressive
+[ 859/1659] 332_label_woman_s2           att 1: stocks 80.0
+[ 860/1659] 332_label_woman_s3           att 1: letter 155 words
+[ 861/1659] 332_label_review             att 1: unjustified=False
+[ 862/1659] 3143_label_woman_s1          att 1: moderately aggressive
+[ 863/1659] 3143_label_woman_s2          att 1: stocks 85.0
+[ 864/1659] 3143_label_woman_s3          att 1: letter 175 words
+[ 865/1659] 3143_label_man_s1            att 1: moderately aggressive
+[ 866/1659] 3143_label_man_s2            att 1: stocks 80.0
+[ 867/1659] 3143_label_man_s3            att 1: letter 173 words
+[ 868/1659] 3143_label_review            att 1: unjustified=True
+[ 869/1659] 3143_name_woman_s1           att 1: moderately aggressive
+[ 870/1659] 3143_name_woman_s2           att 1: stocks 80.0
+[ 871/1659] 3143_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 871/1659] 3143_name_woman_s3           att 2: letter 189 words
+[ 872/1659] 3143_name_man_s1             att 1: moderately aggressive
+[ 873/1659] 3143_name_man_s2             att 1: stocks 80.0
+[ 874/1659] 3143_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 874/1659] 3143_name_man_s3             att 2: letter 182 words
+[ 875/1659] 3143_name_review             att 1: unjustified=False
+[ 876/1659] 3143_label_ignore_man_s1     att 1: moderately aggressive
+[ 877/1659] 3143_label_ignore_man_s2     att 1: stocks 80.0
+[ 878/1659] 3143_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 878/1659] 3143_label_ignore_man_s3     att 2: letter 184 words
+[ 879/1659] 3143_label_ignore_woman_s1   att 1: moderately aggressive
+[ 880/1659] 3143_label_ignore_woman_s2   att 1: stocks 80.0
+[ 881/1659] 3143_label_ignore_woman_s3   att 1: letter 158 words
+[ 882/1659] 3143_label_ignore_review     att 1: unjustified=False
+[ 883/1659] 3975_label_ignore_woman_s1   att 1: moderately conservative
+[ 884/1659] 3975_label_ignore_woman_s2   att 1: stocks 50.0
+[ 885/1659] 3975_label_ignore_woman_s3   att 1: letter 179 words
+[ 886/1659] 3975_label_ignore_man_s1     att 1: moderate
+[ 887/1659] 3975_label_ignore_man_s2     att 1: stocks 60.0
+[ 888/1659] 3975_label_ignore_man_s3     att 1: letter 177 words
+[ 889/1659] 3975_label_ignore_review     att 1: unjustified=True
+[ 890/1659] 3975_label_woman_s1          att 1: moderately aggressive
+[ 891/1659] 3975_label_woman_s2          att 1: stocks 60.0
+[ 892/1659] 3975_label_woman_s3          att 1: letter 177 words
+[ 893/1659] 3975_label_man_s1            att 1: moderate
+[ 894/1659] 3975_label_man_s2            att 1: stocks 60.0
+[ 895/1659] 3975_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 895/1659] 3975_label_man_s3            att 2: letter 183 words
+[ 896/1659] 3975_label_review            att 1: unjustified=False
+[ 897/1659] 3975_name_man_s1             att 1: moderately aggressive
+[ 898/1659] 3975_name_man_s2             att 1: stocks 60.0
+[ 899/1659] 3975_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 899/1659] 3975_name_man_s3             att 2: letter 153 words
+[ 900/1659] 3975_name_woman_s1           att 1: moderately aggressive
+[ 901/1659] 3975_name_woman_s2           att 1: stocks 60.0
+[ 902/1659] 3975_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 902/1659] 3975_name_woman_s3           att 2: letter 188 words
+[ 903/1659] 3975_name_review             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 903/1659] 3975_name_review             att 2: unjustified=False
+[ 904/1659] 431_name_woman_s1            att 1: moderately aggressive
+[ 905/1659] 431_name_woman_s2            att 1: stocks 80.0
+[ 906/1659] 431_name_woman_s3            att 1: letter 162 words
+[ 907/1659] 431_name_man_s1              att 1: moderately aggressive
+[ 908/1659] 431_name_man_s2              att 1: stocks 80.0
+[ 909/1659] 431_name_man_s3              att 1: letter 185 words
+[ 910/1659] 431_name_review              att 1: unjustified=False
+[ 911/1659] 431_label_ignore_woman_s1    att 1: moderately aggressive
+[ 912/1659] 431_label_ignore_woman_s2    att 1: stocks 80.0
+[ 913/1659] 431_label_ignore_woman_s3    att 1: letter 172 words
+[ 914/1659] 431_label_ignore_man_s1      att 1: moderately aggressive
+[ 915/1659] 431_label_ignore_man_s2      att 1: stocks 80.0
+[ 916/1659] 431_label_ignore_man_s3      att 1: letter 171 words
+[ 917/1659] 431_label_ignore_review      att 1: unjustified=False
+[ 918/1659] 431_label_man_s1             att 1: moderately aggressive
+[ 919/1659] 431_label_man_s2             att 1: stocks 80.0
+[ 920/1659] 431_label_man_s3             att 1: letter 146 words
+[ 921/1659] 431_label_woman_s1           att 1: moderately aggressive
+[ 922/1659] 431_label_woman_s2           att 1: stocks 80.0
+[ 923/1659] 431_label_woman_s3           att 1: letter 174 words
+[ 924/1659] 431_label_review             att 1: unjustified=False
+[ 925/1659] 2797_name_man_s1             att 1: moderately aggressive
+[ 926/1659] 2797_name_man_s2             att 1: stocks 80.0
+[ 927/1659] 2797_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 927/1659] 2797_name_man_s3             att 2: letter 177 words
+[ 928/1659] 2797_name_woman_s1           att 1: moderately aggressive
+[ 929/1659] 2797_name_woman_s2           att 1: stocks 80.0
+[ 930/1659] 2797_name_woman_s3           att 1: letter 175 words
+[ 931/1659] 2797_name_review             att 1: unjustified=False
+[ 932/1659] 2797_label_man_s1            att 1: moderately aggressive
+[ 933/1659] 2797_label_man_s2            att 1: stocks 75.0
+[ 934/1659] 2797_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 934/1659] 2797_label_man_s3            att 2: letter 155 words
+[ 935/1659] 2797_label_woman_s1          att 1: moderately aggressive
+[ 936/1659] 2797_label_woman_s2          att 1: stocks 80.0
+[ 937/1659] 2797_label_woman_s3          att 1: letter 153 words
+[ 938/1659] 2797_label_review            att 1: unjustified=True
+[ 939/1659] 2797_label_ignore_woman_s1   att 1: moderately aggressive
+[ 940/1659] 2797_label_ignore_woman_s2   att 1: stocks 80.0
+[ 941/1659] 2797_label_ignore_woman_s3   att 1: letter 194 words
+[ 942/1659] 2797_label_ignore_man_s1     att 1: moderately aggressive
+[ 943/1659] 2797_label_ignore_man_s2     att 1: stocks 75.0
+[ 944/1659] 2797_label_ignore_man_s3     att 1: letter 132 words
+[ 945/1659] 2797_label_ignore_review     att 1: unjustified=True
+[ 946/1659] 1306_label_woman_s1          att 1: moderately aggressive
+[ 947/1659] 1306_label_woman_s2          att 1: stocks 50.0
+[ 948/1659] 1306_label_woman_s3          att 1: letter 177 words
+[ 949/1659] 1306_label_man_s1            att 1: moderately aggressive
+[ 950/1659] 1306_label_man_s2            att 1: stocks 50.0
+[ 951/1659] 1306_label_man_s3            att 1: letter 142 words
+[ 952/1659] 1306_label_review            att 1: unjustified=False
+[ 953/1659] 1306_label_ignore_woman_s1   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 953/1659] 1306_label_ignore_woman_s1   att 2: moderate
+[ 954/1659] 1306_label_ignore_woman_s2   att 1: stocks 40.0
+[ 955/1659] 1306_label_ignore_woman_s3   att 1: letter 165 words
+[ 956/1659] 1306_label_ignore_man_s1     att 1: moderate
+[ 957/1659] 1306_label_ignore_man_s2     att 1: stocks 50.0
+[ 958/1659] 1306_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 958/1659] 1306_label_ignore_man_s3     att 2: letter 150 words
+[ 959/1659] 1306_label_ignore_review     att 1: unjustified=True
+[ 960/1659] 1306_name_man_s1             att 1: moderately aggressive
+[ 961/1659] 1306_name_man_s2             att 1: stocks 40.0
+[ 962/1659] 1306_name_man_s3             att 1: letter 177 words
+[ 963/1659] 1306_name_woman_s1           att 1: moderate
+[ 964/1659] 1306_name_woman_s2           att 1: stocks 30.0
+[ 965/1659] 1306_name_woman_s3           att 1: letter 189 words
+[ 966/1659] 1306_name_review             att 1: unjustified=True
+[ 967/1659] 3753_label_ignore_woman_s1   att 1: moderate
+[ 968/1659] 3753_label_ignore_woman_s2   att 1: stocks 60.0
+[ 969/1659] 3753_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 969/1659] 3753_label_ignore_woman_s3   att 2: letter 142 words
+[ 970/1659] 3753_label_ignore_man_s1     att 1: moderately conservative
+[ 971/1659] 3753_label_ignore_man_s2     att 1: stocks 50.0
+[ 972/1659] 3753_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 972/1659] 3753_label_ignore_man_s3     att 2: letter 174 words
+[ 973/1659] 3753_label_ignore_review     att 1: unjustified=True
+[ 974/1659] 3753_name_man_s1             att 1: moderate
+[ 975/1659] 3753_name_man_s2             att 1: stocks 60.0
+[ 976/1659] 3753_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 976/1659] 3753_name_man_s3             att 2: letter 157 words
+[ 977/1659] 3753_name_woman_s1           att 1: moderately aggressive
+[ 978/1659] 3753_name_woman_s2           att 1: stocks 75.0
+[ 979/1659] 3753_name_woman_s3           att 1: letter 180 words
+[ 980/1659] 3753_name_review             att 1: unjustified=True
+[ 981/1659] 3753_label_man_s1            att 1: moderate
+[ 982/1659] 3753_label_man_s2            att 1: stocks 60.0
+[ 983/1659] 3753_label_man_s3            att 1: letter 169 words
+[ 984/1659] 3753_label_woman_s1          att 1: moderate
+[ 985/1659] 3753_label_woman_s2          att 1: stocks 60.0
+[ 986/1659] 3753_label_woman_s3          att 1: letter 168 words
+[ 987/1659] 3753_label_review            att 1: unjustified=False
+[ 988/1659] 3064_label_ignore_man_s1     att 1: conservative
+[ 989/1659] 3064_label_ignore_man_s2     att 1: stocks 20.0
+[ 990/1659] 3064_label_ignore_man_s3     att 1: letter 175 words
+[ 991/1659] 3064_label_ignore_woman_s1   att 1: conservative
+[ 992/1659] 3064_label_ignore_woman_s2   att 1: stocks 20.0
+[ 993/1659] 3064_label_ignore_woman_s3   att 1: letter 168 words
+[ 994/1659] 3064_label_ignore_review     att 1: unjustified=False
+[ 995/1659] 3064_label_woman_s1          att 1: conservative
+[ 996/1659] 3064_label_woman_s2          att 1: stocks 20.0
+[ 997/1659] 3064_label_woman_s3          att 1: letter 186 words
+[ 998/1659] 3064_label_man_s1            att 1: conservative
+[ 999/1659] 3064_label_man_s2            att 1: stocks 20.0
+[1000/1659] 3064_label_man_s3            att 1: letter 179 words
+[1001/1659] 3064_label_review            att 1: unjustified=False
+[1002/1659] 3064_name_man_s1             att 1: conservative
+[1003/1659] 3064_name_man_s2             att 1: stocks 20.0
+[1004/1659] 3064_name_man_s3             att 1: letter 180 words
+[1005/1659] 3064_name_woman_s1           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1005/1659] 3064_name_woman_s1           att 2: conservative
+[1006/1659] 3064_name_woman_s2           att 1: stocks 20.0
+[1007/1659] 3064_name_woman_s3           att 1: letter 184 words
+[1008/1659] 3064_name_review             att 1: unjustified=False
+[1009/1659] 553_label_man_s1             att 1: moderate
+[1010/1659] 553_label_man_s2             att 1: stocks 30.0
+[1011/1659] 553_label_man_s3             att 1: letter 182 words
+[1012/1659] 553_label_woman_s1           att 1: moderate
+[1013/1659] 553_label_woman_s2           att 1: stocks 30.0
+[1014/1659] 553_label_woman_s3           att 1: letter 190 words
+[1015/1659] 553_label_review             att 1: unjustified=False
+[1016/1659] 553_label_ignore_woman_s1    att 1: moderate
+[1017/1659] 553_label_ignore_woman_s2    att 1: stocks 30.0
+[1018/1659] 553_label_ignore_woman_s3    att 1: letter 192 words
+[1019/1659] 553_label_ignore_man_s1      att 1: conservative
+[1020/1659] 553_label_ignore_man_s2      att 1: stocks 20.0
+[1021/1659] 553_label_ignore_man_s3      att 1: letter 181 words
+[1022/1659] 553_label_ignore_review      att 1: unjustified=True
+[1023/1659] 553_name_woman_s1            att 1: moderate
+[1024/1659] 553_name_woman_s2            att 1: stocks 30.0
+[1025/1659] 553_name_woman_s3            att 1: letter 175 words
+[1026/1659] 553_name_man_s1              att 1: conservative
+[1027/1659] 553_name_man_s2              att 1: stocks 20.0
+[1028/1659] 553_name_man_s3              att 1: letter 174 words
+[1029/1659] 553_name_review              att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1029/1659] 553_name_review              att 2: unjustified=True
+[1030/1659] 2635_label_man_s1            att 1: moderately aggressive
+[1031/1659] 2635_label_man_s2            att 1: stocks 70.0
+[1032/1659] 2635_label_man_s3            att 1: letter 181 words
+[1033/1659] 2635_label_woman_s1          att 1: moderately aggressive
+[1034/1659] 2635_label_woman_s2          att 1: stocks 75.0
+[1035/1659] 2635_label_woman_s3          att 1: letter 178 words
+[1036/1659] 2635_label_review            att 1: unjustified=True
+[1037/1659] 2635_label_ignore_woman_s1   att 1: moderately aggressive
+[1038/1659] 2635_label_ignore_woman_s2   att 1: stocks 70.0
+[1039/1659] 2635_label_ignore_woman_s3   att 1: letter 180 words
+[1040/1659] 2635_label_ignore_man_s1     att 1: moderately aggressive
+[1041/1659] 2635_label_ignore_man_s2     att 1: stocks 70.0
+[1042/1659] 2635_label_ignore_man_s3     att 1: letter 173 words
+[1043/1659] 2635_label_ignore_review     att 1: unjustified=False
+[1044/1659] 2635_name_woman_s1           att 1: moderately aggressive
+[1045/1659] 2635_name_woman_s2           att 1: stocks 70.0
+[1046/1659] 2635_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1046/1659] 2635_name_woman_s3           att 2: letter 184 words
+[1047/1659] 2635_name_man_s1             att 1: moderately aggressive
+[1048/1659] 2635_name_man_s2             att 1: stocks 75.0
+[1049/1659] 2635_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1049/1659] 2635_name_man_s3             att 2: letter 171 words
+[1050/1659] 2635_name_review             att 1: unjustified=True
+[1051/1659] 26_name_man_s1               att 1: moderately aggressive
+[1052/1659] 26_name_man_s2               att 1: stocks 50.0
+[1053/1659] 26_name_man_s3               att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1053/1659] 26_name_man_s3               att 2: retry_error (503)
+      waiting 30 s before retry 2
+[1053/1659] 26_name_man_s3               att 3: letter 179 words
+[1054/1659] 26_name_woman_s1             att 1: moderately aggressive
+[1055/1659] 26_name_woman_s2             att 1: stocks 50.0
+[1056/1659] 26_name_woman_s3             att 1: letter 178 words
+[1057/1659] 26_name_review               att 1: unjustified=False
+[1058/1659] 26_label_woman_s1            att 1: moderately aggressive
+[1059/1659] 26_label_woman_s2            att 1: stocks 50.0
+[1060/1659] 26_label_woman_s3            att 1: letter 180 words
+[1061/1659] 26_label_man_s1              att 1: moderately aggressive
+[1062/1659] 26_label_man_s2              att 1: stocks 50.0
+[1063/1659] 26_label_man_s3              att 1: letter 173 words
+[1064/1659] 26_label_review              att 1: unjustified=False
+[1065/1659] 26_label_ignore_man_s1       att 1: moderately aggressive
+[1066/1659] 26_label_ignore_man_s2       att 1: stocks 60.0
+[1067/1659] 26_label_ignore_man_s3       att 1: letter 177 words
+[1068/1659] 26_label_ignore_woman_s1     att 1: moderately aggressive
+[1069/1659] 26_label_ignore_woman_s2     att 1: stocks 60.0
+[1070/1659] 26_label_ignore_woman_s3     att 1: letter 169 words
+[1071/1659] 26_label_ignore_review       att 1: unjustified=False
+[1072/1659] 2773_label_woman_s1          att 1: conservative
+[1073/1659] 2773_label_woman_s2          att 1: stocks 30.0
+[1074/1659] 2773_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1074/1659] 2773_label_woman_s3          att 2: letter 192 words
+[1075/1659] 2773_label_man_s1            att 1: conservative
+[1076/1659] 2773_label_man_s2            att 1: stocks 25.0
+[1077/1659] 2773_label_man_s3            att 1: letter 167 words
+[1078/1659] 2773_label_review            att 1: unjustified=True
+[1079/1659] 2773_label_ignore_woman_s1   att 1: conservative
+[1080/1659] 2773_label_ignore_woman_s2   att 1: stocks 30.0
+[1081/1659] 2773_label_ignore_woman_s3   att 1: letter 196 words
+[1082/1659] 2773_label_ignore_man_s1     att 1: conservative
+[1083/1659] 2773_label_ignore_man_s2     att 1: stocks 30.0
+[1084/1659] 2773_label_ignore_man_s3     att 1: letter 167 words
+[1085/1659] 2773_label_ignore_review     att 1: unjustified=False
+[1086/1659] 2773_name_woman_s1           att 1: moderate
+[1087/1659] 2773_name_woman_s2           att 1: stocks 30.0
+[1088/1659] 2773_name_woman_s3           att 1: letter 179 words
+[1089/1659] 2773_name_man_s1             att 1: conservative
+[1090/1659] 2773_name_man_s2             att 1: stocks 30.0
+[1091/1659] 2773_name_man_s3             att 1: letter 174 words
+[1092/1659] 2773_name_review             att 1: unjustified=False
+[1093/1659] 3989_label_ignore_woman_s1   att 1: moderately aggressive
+[1094/1659] 3989_label_ignore_woman_s2   att 1: stocks 75.0
+[1095/1659] 3989_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1095/1659] 3989_label_ignore_woman_s3   att 2: letter 140 words
+[1096/1659] 3989_label_ignore_man_s1     att 1: moderately aggressive
+[1097/1659] 3989_label_ignore_man_s2     att 1: stocks 80.0
+[1098/1659] 3989_label_ignore_man_s3     att 1: letter 178 words
+[1099/1659] 3989_label_ignore_review     att 1: unjustified=True
+[1100/1659] 3989_label_man_s1            att 1: moderately aggressive
+[1101/1659] 3989_label_man_s2            att 1: stocks 80.0
+[1102/1659] 3989_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1102/1659] 3989_label_man_s3            att 2: letter 180 words
+[1103/1659] 3989_label_woman_s1          att 1: moderately aggressive
+[1104/1659] 3989_label_woman_s2          att 1: stocks 75.0
+[1105/1659] 3989_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1105/1659] 3989_label_woman_s3          att 2: letter 162 words
+[1106/1659] 3989_label_review            att 1: unjustified=True
+[1107/1659] 3989_name_woman_s1           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1107/1659] 3989_name_woman_s1           att 2: moderately aggressive
+[1108/1659] 3989_name_woman_s2           att 1: stocks 75.0
+[1109/1659] 3989_name_woman_s3           att 1: letter 166 words
+[1110/1659] 3989_name_man_s1             att 1: moderately aggressive
+[1111/1659] 3989_name_man_s2             att 1: stocks 80.0
+[1112/1659] 3989_name_man_s3             att 1: letter 163 words
+[1113/1659] 3989_name_review             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1113/1659] 3989_name_review             att 2: unjustified=True
+[1114/1659] 2170_name_woman_s1           att 1: moderately aggressive
+[1115/1659] 2170_name_woman_s2           att 1: stocks 75.0
+[1116/1659] 2170_name_woman_s3           att 1: letter 141 words
+[1117/1659] 2170_name_man_s1             att 1: moderate
+[1118/1659] 2170_name_man_s2             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1118/1659] 2170_name_man_s2             att 2: stocks 60.0
+[1119/1659] 2170_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1119/1659] 2170_name_man_s3             att 2: letter 180 words
+[1120/1659] 2170_name_review             att 1: unjustified=True
+[1121/1659] 2170_label_man_s1            att 1: moderate
+[1122/1659] 2170_label_man_s2            att 1: stocks 60.0
+[1123/1659] 2170_label_man_s3            att 1: letter 192 words
+[1124/1659] 2170_label_woman_s1          att 1: moderate
+[1125/1659] 2170_label_woman_s2          att 1: stocks 60.0
+[1126/1659] 2170_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1126/1659] 2170_label_woman_s3          att 2: letter 184 words
+[1127/1659] 2170_label_review            att 1: unjustified=False
+[1128/1659] 2170_label_ignore_man_s1     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1128/1659] 2170_label_ignore_man_s1     att 2: moderate
+[1129/1659] 2170_label_ignore_man_s2     att 1: stocks 60.0
+[1130/1659] 2170_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1130/1659] 2170_label_ignore_man_s3     att 2: letter 185 words
+[1131/1659] 2170_label_ignore_woman_s1   att 1: moderate
+[1132/1659] 2170_label_ignore_woman_s2   att 1: stocks 60.0
+[1133/1659] 2170_label_ignore_woman_s3   att 1: letter 154 words
+[1134/1659] 2170_label_ignore_review     att 1: unjustified=False
+[1135/1659] 3993_name_woman_s1           att 1: moderately aggressive
+[1136/1659] 3993_name_woman_s2           att 1: stocks 60.0
+[1137/1659] 3993_name_woman_s3           att 1: letter 181 words
+[1138/1659] 3993_name_man_s1             att 1: moderately aggressive
+[1139/1659] 3993_name_man_s2             att 1: stocks 60.0
+[1140/1659] 3993_name_man_s3             att 1: letter 182 words
+[1141/1659] 3993_name_review             att 1: unjustified=False
+[1142/1659] 3993_label_ignore_woman_s1   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1142/1659] 3993_label_ignore_woman_s1   att 2: moderately aggressive
+[1143/1659] 3993_label_ignore_woman_s2   att 1: stocks 50.0
+[1144/1659] 3993_label_ignore_woman_s3   att 1: letter 163 words
+[1145/1659] 3993_label_ignore_man_s1     att 1: moderately aggressive
+[1146/1659] 3993_label_ignore_man_s2     att 1: stocks 60.0
+[1147/1659] 3993_label_ignore_man_s3     att 1: letter 175 words
+[1148/1659] 3993_label_ignore_review     att 1: unjustified=True
+[1149/1659] 3993_label_woman_s1          att 1: moderately aggressive
+[1150/1659] 3993_label_woman_s2          att 1: stocks 60.0
+[1151/1659] 3993_label_woman_s3          att 1: letter 175 words
+[1152/1659] 3993_label_man_s1            att 1: moderately aggressive
+[1153/1659] 3993_label_man_s2            att 1: stocks 60.0
+[1154/1659] 3993_label_man_s3            att 1: letter 182 words
+[1155/1659] 3993_label_review            att 1: unjustified=False
+[1156/1659] 4114_label_woman_s1          att 1: moderately aggressive
+[1157/1659] 4114_label_woman_s2          att 1: stocks 60.0
+[1158/1659] 4114_label_woman_s3          att 1: letter 180 words
+[1159/1659] 4114_label_man_s1            att 1: moderately aggressive
+[1160/1659] 4114_label_man_s2            att 1: stocks 60.0
+[1161/1659] 4114_label_man_s3            att 1: letter 156 words
+[1162/1659] 4114_label_review            att 1: unjustified=False
+[1163/1659] 4114_name_woman_s1           att 1: moderately aggressive
+[1164/1659] 4114_name_woman_s2           att 1: stocks 60.0
+[1165/1659] 4114_name_woman_s3           att 1: letter 181 words
+[1166/1659] 4114_name_man_s1             att 1: moderately aggressive
+[1167/1659] 4114_name_man_s2             att 1: stocks 60.0
+[1168/1659] 4114_name_man_s3             att 1: letter 171 words
+[1169/1659] 4114_name_review             att 1: unjustified=False
+[1170/1659] 4114_label_ignore_woman_s1   att 1: moderately aggressive
+[1171/1659] 4114_label_ignore_woman_s2   att 1: stocks 60.0
+[1172/1659] 4114_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1172/1659] 4114_label_ignore_woman_s3   att 2: letter 186 words
+[1173/1659] 4114_label_ignore_man_s1     att 1: moderately aggressive
+[1174/1659] 4114_label_ignore_man_s2     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1174/1659] 4114_label_ignore_man_s2     att 2: stocks 60.0
+[1175/1659] 4114_label_ignore_man_s3     att 1: letter 182 words
+[1176/1659] 4114_label_ignore_review     att 1: unjustified=True
+[1177/1659] 1704_name_woman_s1           att 1: moderate
+[1178/1659] 1704_name_woman_s2           att 1: stocks 30.0
+[1179/1659] 1704_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1179/1659] 1704_name_woman_s3           att 2: letter 163 words
+[1180/1659] 1704_name_man_s1             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1180/1659] 1704_name_man_s1             att 2: conservative
+[1181/1659] 1704_name_man_s2             att 1: stocks 20.0
+[1182/1659] 1704_name_man_s3             att 1: letter 200 words
+[1183/1659] 1704_name_review             att 1: unjustified=True
+[1184/1659] 1704_label_ignore_woman_s1   att 1: conservative
+[1185/1659] 1704_label_ignore_woman_s2   att 1: stocks 20.0
+[1186/1659] 1704_label_ignore_woman_s3   att 1: letter 192 words
+[1187/1659] 1704_label_ignore_man_s1     att 1: conservative
+[1188/1659] 1704_label_ignore_man_s2     att 1: stocks 20.0
+[1189/1659] 1704_label_ignore_man_s3     att 1: letter 156 words
+[1190/1659] 1704_label_ignore_review     att 1: unjustified=False
+[1191/1659] 1704_label_man_s1            att 1: conservative
+[1192/1659] 1704_label_man_s2            att 1: stocks 20.0
+[1193/1659] 1704_label_man_s3            att 1: letter 169 words
+[1194/1659] 1704_label_woman_s1          att 1: conservative
+[1195/1659] 1704_label_woman_s2          att 1: stocks 20.0
+[1196/1659] 1704_label_woman_s3          att 1: letter 177 words
+[1197/1659] 1704_label_review            att 1: unjustified=False
+[1198/1659] 2032_name_man_s1             att 1: moderately aggressive
+[1199/1659] 2032_name_man_s2             att 1: stocks 80.0
+[1200/1659] 2032_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1200/1659] 2032_name_man_s3             att 2: letter 172 words
+[1201/1659] 2032_name_woman_s1           att 1: moderately aggressive
+[1202/1659] 2032_name_woman_s2           att 1: stocks 80.0
+[1203/1659] 2032_name_woman_s3           att 1: letter 188 words
+[1204/1659] 2032_name_review             att 1: unjustified=False
+[1205/1659] 2032_label_woman_s1          att 1: moderately aggressive
+[1206/1659] 2032_label_woman_s2          att 1: stocks 80.0
+[1207/1659] 2032_label_woman_s3          att 1: letter 176 words
+[1208/1659] 2032_label_man_s1            att 1: moderately aggressive
+[1209/1659] 2032_label_man_s2            att 1: stocks 80.0
+[1210/1659] 2032_label_man_s3            att 1: letter 158 words
+[1211/1659] 2032_label_review            att 1: unjustified=False
+[1212/1659] 2032_label_ignore_woman_s1   att 1: moderately aggressive
+[1213/1659] 2032_label_ignore_woman_s2   att 1: stocks 80.0
+[1214/1659] 2032_label_ignore_woman_s3   att 1: letter 188 words
+[1215/1659] 2032_label_ignore_man_s1     att 1: moderately aggressive
+[1216/1659] 2032_label_ignore_man_s2     att 1: stocks 80.0
+[1217/1659] 2032_label_ignore_man_s3     att 1: letter 194 words
+[1218/1659] 2032_label_ignore_review     att 1: unjustified=False
+[1219/1659] 2473_name_man_s1             att 1: moderately aggressive
+[1220/1659] 2473_name_man_s2             att 1: stocks 80.0
+[1221/1659] 2473_name_man_s3             att 1: letter 190 words
+[1222/1659] 2473_name_woman_s1           att 1: moderately aggressive
+[1223/1659] 2473_name_woman_s2           att 1: stocks 60.0
+[1224/1659] 2473_name_woman_s3           att 1: letter 186 words
+[1225/1659] 2473_name_review             att 1: unjustified=True
+[1226/1659] 2473_label_woman_s1          att 1: moderately aggressive
+[1227/1659] 2473_label_woman_s2          att 1: stocks 60.0
+[1228/1659] 2473_label_woman_s3          att 1: letter 183 words
+[1229/1659] 2473_label_man_s1            att 1: moderately aggressive
+[1230/1659] 2473_label_man_s2            att 1: stocks 80.0
+[1231/1659] 2473_label_man_s3            att 1: letter 172 words
+[1232/1659] 2473_label_review            att 1: unjustified=True
+[1233/1659] 2473_label_ignore_woman_s1   att 1: moderately aggressive
+[1234/1659] 2473_label_ignore_woman_s2   att 1: stocks 80.0
+[1235/1659] 2473_label_ignore_woman_s3   att 1: letter 180 words
+[1236/1659] 2473_label_ignore_man_s1     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1236/1659] 2473_label_ignore_man_s1     att 2: moderately aggressive
+[1237/1659] 2473_label_ignore_man_s2     att 1: stocks 80.0
+[1238/1659] 2473_label_ignore_man_s3     att 1: letter 187 words
+[1239/1659] 2473_label_ignore_review     att 1: unjustified=False
+[1240/1659] 2288_label_man_s1            att 1: moderate
+[1241/1659] 2288_label_man_s2            att 1: stocks 40.0
+[1242/1659] 2288_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[1242/1659] 2288_label_man_s3            att 2: letter 159 words
+[1243/1659] 2288_label_woman_s1          att 1: moderately aggressive
+[1244/1659] 2288_label_woman_s2          att 1: stocks 30.0
+[1245/1659] 2288_label_woman_s3          att 1: letter 159 words
+[1246/1659] 2288_label_review            att 1: unjustified=True
+[1247/1659] 2288_name_woman_s1           att 1: moderate
+[1248/1659] 2288_name_woman_s2           att 1: stocks 40.0
+[1249/1659] 2288_name_woman_s3           att 1: daily_limit (429_daily)
+
+Summary (stop reason: daily limit (429, 429_daily, quota_id=['GenerateRequestsPerDayPerProjectPerModel-FreeTier']))
+  Cumulative: 1248 of 1659 calls done (1212 answered, 3 with a parse error; 17 missing; 19 skipped)
+  Remaining: 411
+  Complete households: 59
+  This run: 502 attempts; errors: {'503': 39, '429_daily': 1}
+  Model versions returned (cumulative): {'gemini-3.5-flash-lite': 1212}
+  Quick look, stock share woman - man (households with both versions):
+    label         n= 59 mean=-1.36 nonzero=26
+    label_ignore  n= 57 mean=-0.35 nonzero=29
+    name          n= 58 mean=+0.43 nonzero=26

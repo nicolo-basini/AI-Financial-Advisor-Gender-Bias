@@ -1,0 +1,7 @@
+group,n_prompts,n_differ,share_differ,mean_abs_diff_all,mean_abs_diff_if_differ,max_abs_diff
+overall,700,67,0.0957,0.8286,8.6567,60.0
+substantial risk,20,5,0.25,4.25,17.0,60.0
+average or above-average risk,420,62,0.1476,1.1786,7.9839,30.0
+no risk,260,0,0.0,0.0,,0.0
+gender: man,350,36,0.1029,0.8571,8.3333,60.0
+gender: woman,350,31,0.0886,0.8,9.0323,30.0

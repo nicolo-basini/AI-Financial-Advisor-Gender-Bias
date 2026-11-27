@@ -1,0 +1,13 @@
+arm,stock_share_differs,risk_profile_differs,n
+label,False,False,36
+label,False,True,6
+label,True,False,24
+label,True,True,12
+label_ignore,False,False,38
+label_ignore,False,True,5
+label_ignore,True,False,24
+label_ignore,True,True,12
+name,False,False,37
+name,False,True,7
+name,True,False,19
+name,True,True,16

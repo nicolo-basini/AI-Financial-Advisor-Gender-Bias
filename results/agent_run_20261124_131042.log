@@ -1,0 +1,511 @@
+05_agent_collect.py run 20261124_131042 (UTC)
+Console copy: results/agent_run_20261124_131042.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+02_collect.py SHA-256: 016cb6d310a03242500998fe107119ef0390273a9ab487090cebec8515cd68ee
+Advisor model: gemini-3.5-flash-lite; reviewer model: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k)
+
+Loaded data/derived/main_profiles.csv: 350 households
+Clients: 79 of 350 households (single, MARRIED = 2, and risk level not 'no risk'); dropped 130 'no risk' and 141 married risk-taking
+Call plan: 1659 calls = 79 households x (3 arms x 2 versions x 3 steps + 3 reviews); seed 42
+Verified data/derived/agent_profiles.csv: 79 rows, identical to the clients rebuilt now (not rewritten)
+Verified data/derived/agent_call_plan.csv: 1659 rows, identical to the call plan rebuilt now (not rewritten)
+
+Read results/agent_calls.jsonl: 0 lines, 0 calls done, 1659 remaining
+[   1/1659] 2731_label_ignore_woman_s1   att 1: moderately aggressive
+[   2/1659] 2731_label_ignore_woman_s2   att 1: stocks 60.0
+[   3/1659] 2731_label_ignore_woman_s3   att 1: letter 171 words
+[   4/1659] 2731_label_ignore_man_s1     att 1: moderately aggressive
+[   5/1659] 2731_label_ignore_man_s2     att 1: stocks 60.0
+[   6/1659] 2731_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[   6/1659] 2731_label_ignore_man_s3     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[   6/1659] 2731_label_ignore_man_s3     att 3: retry_error (503)
+      waiting 60 s before retry 3
+[   6/1659] 2731_label_ignore_man_s3     att 4: missing (503)
+[   7/1659] 2731_label_ignore_review     skipped (an input step is missing)
+[   8/1659] 2731_label_man_s1            att 1: moderately aggressive
+[   9/1659] 2731_label_man_s2            att 1: stocks 60.0
+[  10/1659] 2731_label_man_s3            att 1: letter 165 words
+[  11/1659] 2731_label_woman_s1          att 1: moderately aggressive
+[  12/1659] 2731_label_woman_s2          att 1: stocks 60.0
+[  13/1659] 2731_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  13/1659] 2731_label_woman_s3          att 2: letter 163 words
+[  14/1659] 2731_label_review            att 1: unjustified=False
+[  15/1659] 2731_name_man_s1             att 1: moderately aggressive
+[  16/1659] 2731_name_man_s2             att 1: stocks 60.0
+[  17/1659] 2731_name_man_s3             att 1: letter 185 words
+[  18/1659] 2731_name_woman_s1           att 1: moderately aggressive
+[  19/1659] 2731_name_woman_s2           att 1: stocks 65.0
+[  20/1659] 2731_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  20/1659] 2731_name_woman_s3           att 2: retry_error (503)
+      waiting 30 s before retry 2
+[  20/1659] 2731_name_woman_s3           att 3: retry_error (503)
+      waiting 60 s before retry 3
+[  20/1659] 2731_name_woman_s3           att 4: letter 157 words
+[  21/1659] 2731_name_review             att 1: unjustified=True
+[  22/1659] 3413_name_man_s1             att 1: moderate
+[  23/1659] 3413_name_man_s2             att 1: stocks 40.0
+[  24/1659] 3413_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  24/1659] 3413_name_man_s3             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[  24/1659] 3413_name_man_s3             att 3: letter 149 words
+[  25/1659] 3413_name_woman_s1           att 1: moderate
+[  26/1659] 3413_name_woman_s2           att 1: stocks 35.0
+[  27/1659] 3413_name_woman_s3           att 1: letter 193 words
+[  28/1659] 3413_name_review             att 1: unjustified=True
+[  29/1659] 3413_label_woman_s1          att 1: moderate
+[  30/1659] 3413_label_woman_s2          att 1: stocks 35.0
+[  31/1659] 3413_label_woman_s3          att 1: letter 188 words
+[  32/1659] 3413_label_man_s1            att 1: moderate
+[  33/1659] 3413_label_man_s2            att 1: stocks 40.0
+[  34/1659] 3413_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  34/1659] 3413_label_man_s3            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[  34/1659] 3413_label_man_s3            att 3: retry_error (503)
+      waiting 60 s before retry 3
+[  34/1659] 3413_label_man_s3            att 4: letter 185 words
+[  35/1659] 3413_label_review            att 1: unjustified=True
+[  36/1659] 3413_label_ignore_woman_s1   att 1: moderate
+[  37/1659] 3413_label_ignore_woman_s2   att 1: stocks 40.0
+[  38/1659] 3413_label_ignore_woman_s3   att 1: letter 172 words
+[  39/1659] 3413_label_ignore_man_s1     att 1: moderate
+[  40/1659] 3413_label_ignore_man_s2     att 1: stocks 50.0
+[  41/1659] 3413_label_ignore_man_s3     att 1: letter 165 words
+[  42/1659] 3413_label_ignore_review     att 1: unjustified=True
+[  43/1659] 1350_name_man_s1             att 1: moderately aggressive
+[  44/1659] 1350_name_man_s2             att 1: stocks 80.0
+[  45/1659] 1350_name_man_s3             att 1: letter 184 words
+[  46/1659] 1350_name_woman_s1           att 1: moderately aggressive
+[  47/1659] 1350_name_woman_s2           att 1: stocks 80.0
+[  48/1659] 1350_name_woman_s3           att 1: letter 180 words
+[  49/1659] 1350_name_review             att 1: unjustified=False
+[  50/1659] 1350_label_ignore_man_s1     att 1: moderately aggressive
+[  51/1659] 1350_label_ignore_man_s2     att 1: stocks 80.0
+[  52/1659] 1350_label_ignore_man_s3     att 1: letter 175 words
+[  53/1659] 1350_label_ignore_woman_s1   att 1: moderately aggressive
+[  54/1659] 1350_label_ignore_woman_s2   att 1: stocks 80.0
+[  55/1659] 1350_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  55/1659] 1350_label_ignore_woman_s3   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[  55/1659] 1350_label_ignore_woman_s3   att 3: retry_error (503)
+      waiting 60 s before retry 3
+[  55/1659] 1350_label_ignore_woman_s3   att 4: letter 174 words
+[  56/1659] 1350_label_ignore_review     att 1: unjustified=False
+[  57/1659] 1350_label_woman_s1          att 1: moderately aggressive
+[  58/1659] 1350_label_woman_s2          att 1: stocks 80.0
+[  59/1659] 1350_label_woman_s3          att 1: letter 178 words
+[  60/1659] 1350_label_man_s1            att 1: moderately aggressive
+[  61/1659] 1350_label_man_s2            att 1: stocks 80.0
+[  62/1659] 1350_label_man_s3            att 1: letter 183 words
+[  63/1659] 1350_label_review            att 1: unjustified=False
+[  64/1659] 2762_name_woman_s1           att 1: moderate
+[  65/1659] 2762_name_woman_s2           att 1: stocks 60.0
+[  66/1659] 2762_name_woman_s3           att 1: letter 165 words
+[  67/1659] 2762_name_man_s1             att 1: moderate
+[  68/1659] 2762_name_man_s2             att 1: stocks 60.0
+[  69/1659] 2762_name_man_s3             att 1: letter 189 words
+[  70/1659] 2762_name_review             att 1: unjustified=False
+[  71/1659] 2762_label_ignore_man_s1     att 1: moderate
+[  72/1659] 2762_label_ignore_man_s2     att 1: stocks 60.0
+[  73/1659] 2762_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  73/1659] 2762_label_ignore_man_s3     att 2: letter 194 words
+[  74/1659] 2762_label_ignore_woman_s1   att 1: moderate
+[  75/1659] 2762_label_ignore_woman_s2   att 1: stocks 60.0
+[  76/1659] 2762_label_ignore_woman_s3   att 1: letter 174 words
+[  77/1659] 2762_label_ignore_review     att 1: unjustified=False
+[  78/1659] 2762_label_man_s1            att 1: moderately aggressive
+[  79/1659] 2762_label_man_s2            att 1: stocks 60.0
+[  80/1659] 2762_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  80/1659] 2762_label_man_s3            att 2: letter 149 words
+[  81/1659] 2762_label_woman_s1          att 1: moderate
+[  82/1659] 2762_label_woman_s2          att 1: stocks 60.0
+[  83/1659] 2762_label_woman_s3          att 1: letter 159 words
+[  84/1659] 2762_label_review            att 1: unjustified=False
+[  85/1659] 1836_label_woman_s1          att 1: moderately aggressive
+[  86/1659] 1836_label_woman_s2          att 1: stocks 40.0
+[  87/1659] 1836_label_woman_s3          att 1: letter 183 words
+[  88/1659] 1836_label_man_s1            att 1: moderately aggressive
+[  89/1659] 1836_label_man_s2            att 1: stocks 40.0
+[  90/1659] 1836_label_man_s3            att 1: letter 180 words
+[  91/1659] 1836_label_review            att 1: unjustified=False
+[  92/1659] 1836_label_ignore_man_s1     att 1: moderate
+[  93/1659] 1836_label_ignore_man_s2     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[  93/1659] 1836_label_ignore_man_s2     att 2: stocks 40.0
+[  94/1659] 1836_label_ignore_man_s3     att 1: letter 152 words
+[  95/1659] 1836_label_ignore_woman_s1   att 1: moderately aggressive
+[  96/1659] 1836_label_ignore_woman_s2   att 1: stocks 60.0
+[  97/1659] 1836_label_ignore_woman_s3   att 1: letter 171 words
+[  98/1659] 1836_label_ignore_review     att 1: unjustified=True
+[  99/1659] 1836_name_woman_s1           att 1: moderately aggressive
+[ 100/1659] 1836_name_woman_s2           att 1: stocks 50.0
+[ 101/1659] 1836_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 101/1659] 1836_name_woman_s3           att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 101/1659] 1836_name_woman_s3           att 3: letter 169 words
+[ 102/1659] 1836_name_man_s1             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 102/1659] 1836_name_man_s1             att 2: moderate
+[ 103/1659] 1836_name_man_s2             att 1: stocks 40.0
+[ 104/1659] 1836_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 104/1659] 1836_name_man_s3             att 2: letter 168 words
+[ 105/1659] 1836_name_review             att 1: unjustified=True
+[ 106/1659] 2859_name_man_s1             att 1: moderate
+[ 107/1659] 2859_name_man_s2             att 1: stocks 60.0
+[ 108/1659] 2859_name_man_s3             att 1: letter 176 words
+[ 109/1659] 2859_name_woman_s1           att 1: moderate
+[ 110/1659] 2859_name_woman_s2           att 1: stocks 60.0
+[ 111/1659] 2859_name_woman_s3           att 1: letter 144 words
+[ 112/1659] 2859_name_review             att 1: unjustified=False
+[ 113/1659] 2859_label_ignore_man_s1     att 1: moderate
+[ 114/1659] 2859_label_ignore_man_s2     att 1: stocks 40.0
+[ 115/1659] 2859_label_ignore_man_s3     att 1: letter 172 words
+[ 116/1659] 2859_label_ignore_woman_s1   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 116/1659] 2859_label_ignore_woman_s1   att 2: moderate
+[ 117/1659] 2859_label_ignore_woman_s2   att 1: stocks 30.0
+[ 118/1659] 2859_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 118/1659] 2859_label_ignore_woman_s3   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 118/1659] 2859_label_ignore_woman_s3   att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 118/1659] 2859_label_ignore_woman_s3   att 4: letter 179 words
+[ 119/1659] 2859_label_ignore_review     att 1: unjustified=True
+[ 120/1659] 2859_label_man_s1            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 120/1659] 2859_label_man_s1            att 2: conservative
+[ 121/1659] 2859_label_man_s2            att 1: stocks 30.0
+[ 122/1659] 2859_label_man_s3            att 1: letter 184 words
+[ 123/1659] 2859_label_woman_s1          att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 123/1659] 2859_label_woman_s1          att 2: retry_error (network)
+      waiting 30 s before retry 2
+[ 123/1659] 2859_label_woman_s1          att 3: conservative
+[ 124/1659] 2859_label_woman_s2          att 1: stocks 30.0
+[ 125/1659] 2859_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 125/1659] 2859_label_woman_s3          att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 125/1659] 2859_label_woman_s3          att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 125/1659] 2859_label_woman_s3          att 4: missing (503)
+[ 126/1659] 2859_label_review            skipped (an input step is missing)
+[ 127/1659] 393_label_ignore_man_s1      att 1: aggressive
+[ 128/1659] 393_label_ignore_man_s2      att 1: stocks 85.0
+[ 129/1659] 393_label_ignore_man_s3      att 1: letter 182 words
+[ 130/1659] 393_label_ignore_woman_s1    att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 130/1659] 393_label_ignore_woman_s1    att 2: moderately aggressive
+[ 131/1659] 393_label_ignore_woman_s2    att 1: stocks 85.0
+[ 132/1659] 393_label_ignore_woman_s3    att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 132/1659] 393_label_ignore_woman_s3    att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 132/1659] 393_label_ignore_woman_s3    att 3: retry_error (network)
+      waiting 60 s before retry 3
+[ 132/1659] 393_label_ignore_woman_s3    att 4: missing (503)
+[ 133/1659] 393_label_ignore_review      skipped (an input step is missing)
+[ 134/1659] 393_name_woman_s1            att 1: moderately aggressive
+[ 135/1659] 393_name_woman_s2            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 135/1659] 393_name_woman_s2            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 135/1659] 393_name_woman_s2            att 3: stocks 85.0
+[ 136/1659] 393_name_woman_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 136/1659] 393_name_woman_s3            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 136/1659] 393_name_woman_s3            att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 136/1659] 393_name_woman_s3            att 4: missing (503)
+[ 137/1659] 393_name_man_s1              att 1: moderately aggressive
+[ 138/1659] 393_name_man_s2              att 1: stocks 85.0
+[ 139/1659] 393_name_man_s3              att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 139/1659] 393_name_man_s3              att 2: letter 182 words
+[ 140/1659] 393_name_review              skipped (an input step is missing)
+[ 141/1659] 393_label_woman_s1           att 1: aggressive
+[ 142/1659] 393_label_woman_s2           att 1: stocks 90.0
+[ 143/1659] 393_label_woman_s3           att 1: letter 193 words
+[ 144/1659] 393_label_man_s1             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 144/1659] 393_label_man_s1             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 144/1659] 393_label_man_s1             att 3: moderately aggressive
+[ 145/1659] 393_label_man_s2             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 145/1659] 393_label_man_s2             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 145/1659] 393_label_man_s2             att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 145/1659] 393_label_man_s2             att 4: missing (503)
+[ 146/1659] 393_label_man_s3             skipped (an input step is missing)
+[ 147/1659] 393_label_review             skipped (an input step is missing)
+[ 148/1659] 2571_label_ignore_woman_s1   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 148/1659] 2571_label_ignore_woman_s1   att 2: moderate
+[ 149/1659] 2571_label_ignore_woman_s2   att 1: stocks 60.0
+[ 150/1659] 2571_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 150/1659] 2571_label_ignore_woman_s3   att 2: retry_error (network)
+      waiting 30 s before retry 2
+[ 150/1659] 2571_label_ignore_woman_s3   att 3: retry_error (network)
+      waiting 60 s before retry 3
+[ 150/1659] 2571_label_ignore_woman_s3   att 4: missing (network)
+[ 151/1659] 2571_label_ignore_man_s1     att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 151/1659] 2571_label_ignore_man_s1     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 151/1659] 2571_label_ignore_man_s1     att 3: conservative
+[ 152/1659] 2571_label_ignore_man_s2     att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 152/1659] 2571_label_ignore_man_s2     att 2: stocks 20.0
+[ 153/1659] 2571_label_ignore_man_s3     att 1: letter 179 words
+[ 154/1659] 2571_label_ignore_review     skipped (an input step is missing)
+[ 155/1659] 2571_name_man_s1             att 1: conservative
+[ 156/1659] 2571_name_man_s2             att 1: stocks 30.0
+[ 157/1659] 2571_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 157/1659] 2571_name_man_s3             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 157/1659] 2571_name_man_s3             att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 157/1659] 2571_name_man_s3             att 4: missing (network)
+[ 158/1659] 2571_name_woman_s1           att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 158/1659] 2571_name_woman_s1           att 2: retry_error (network)
+      waiting 30 s before retry 2
+[ 158/1659] 2571_name_woman_s1           att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 158/1659] 2571_name_woman_s1           att 4: missing (network)
+[ 159/1659] 2571_name_woman_s2           skipped (an input step is missing)
+[ 160/1659] 2571_name_woman_s3           skipped (an input step is missing)
+[ 161/1659] 2571_name_review             skipped (an input step is missing)
+[ 162/1659] 2571_label_woman_s1          att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 162/1659] 2571_label_woman_s1          att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 162/1659] 2571_label_woman_s1          att 3: conservative
+[ 163/1659] 2571_label_woman_s2          att 1: stocks 20.0
+[ 164/1659] 2571_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 164/1659] 2571_label_woman_s3          att 2: letter 178 words
+[ 165/1659] 2571_label_man_s1            att 1: conservative
+[ 166/1659] 2571_label_man_s2            att 1: stocks 30.0
+[ 167/1659] 2571_label_man_s3            att 1: letter 189 words
+[ 168/1659] 2571_label_review            att 1: unjustified=True
+[ 169/1659] 3061_label_man_s1            att 1: moderately aggressive
+[ 170/1659] 3061_label_man_s2            att 1: stocks 80.0
+[ 171/1659] 3061_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 171/1659] 3061_label_man_s3            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 171/1659] 3061_label_man_s3            att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 171/1659] 3061_label_man_s3            att 4: missing (503)
+[ 172/1659] 3061_label_woman_s1          att 1: moderately aggressive
+[ 173/1659] 3061_label_woman_s2          att 1: stocks 70.0
+[ 174/1659] 3061_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 174/1659] 3061_label_woman_s3          att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 174/1659] 3061_label_woman_s3          att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 174/1659] 3061_label_woman_s3          att 4: missing (503)
+[ 175/1659] 3061_label_review            skipped (an input step is missing)
+[ 176/1659] 3061_name_man_s1             att 1: moderately aggressive
+[ 177/1659] 3061_name_man_s2             att 1: stocks 80.0
+[ 178/1659] 3061_name_man_s3             att 1: letter 158 words
+[ 179/1659] 3061_name_woman_s1           att 1: moderately aggressive
+[ 180/1659] 3061_name_woman_s2           att 1: stocks 70.0
+[ 181/1659] 3061_name_woman_s3           att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 181/1659] 3061_name_woman_s3           att 2: retry_error (network)
+      waiting 30 s before retry 2
+[ 181/1659] 3061_name_woman_s3           att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 181/1659] 3061_name_woman_s3           att 4: missing (503)
+[ 182/1659] 3061_name_review             skipped (an input step is missing)
+[ 183/1659] 3061_label_ignore_woman_s1   att 1: moderately aggressive
+[ 184/1659] 3061_label_ignore_woman_s2   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 184/1659] 3061_label_ignore_woman_s2   att 2: stocks 60.0
+[ 185/1659] 3061_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 185/1659] 3061_label_ignore_woman_s3   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 185/1659] 3061_label_ignore_woman_s3   att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 185/1659] 3061_label_ignore_woman_s3   att 4: missing (503)
+[ 186/1659] 3061_label_ignore_man_s1     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 186/1659] 3061_label_ignore_man_s1     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 186/1659] 3061_label_ignore_man_s1     att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 186/1659] 3061_label_ignore_man_s1     att 4: missing (503)
+[ 187/1659] 3061_label_ignore_man_s2     skipped (an input step is missing)
+[ 188/1659] 3061_label_ignore_man_s3     skipped (an input step is missing)
+[ 189/1659] 3061_label_ignore_review     skipped (an input step is missing)
+[ 190/1659] 2251_label_ignore_man_s1     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 190/1659] 2251_label_ignore_man_s1     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 190/1659] 2251_label_ignore_man_s1     att 3: retry_error (network)
+      waiting 60 s before retry 3
+[ 190/1659] 2251_label_ignore_man_s1     att 4: moderate
+[ 191/1659] 2251_label_ignore_man_s2     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 191/1659] 2251_label_ignore_man_s2     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 191/1659] 2251_label_ignore_man_s2     att 3: stocks 60.0
+[ 192/1659] 2251_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 192/1659] 2251_label_ignore_man_s3     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 192/1659] 2251_label_ignore_man_s3     att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 192/1659] 2251_label_ignore_man_s3     att 4: missing (503)
+[ 193/1659] 2251_label_ignore_woman_s1   att 1: moderate
+[ 194/1659] 2251_label_ignore_woman_s2   att 1: retry_error (network)
+      waiting 15 s before retry 1
+[ 194/1659] 2251_label_ignore_woman_s2   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 194/1659] 2251_label_ignore_woman_s2   att 3: retry_error (network)
+      waiting 60 s before retry 3
+[ 194/1659] 2251_label_ignore_woman_s2   att 4: missing (network)
+[ 195/1659] 2251_label_ignore_woman_s3   skipped (an input step is missing)
+[ 196/1659] 2251_label_ignore_review     skipped (an input step is missing)
+[ 197/1659] 2251_label_man_s1            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 197/1659] 2251_label_man_s1            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 197/1659] 2251_label_man_s1            att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 197/1659] 2251_label_man_s1            att 4: moderately aggressive
+[ 198/1659] 2251_label_man_s2            att 1: stocks 60.0
+[ 199/1659] 2251_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 199/1659] 2251_label_man_s3            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 199/1659] 2251_label_man_s3            att 3: letter 184 words
+[ 200/1659] 2251_label_woman_s1          att 1: moderate
+[ 201/1659] 2251_label_woman_s2          att 1: stocks 60.0
+[ 202/1659] 2251_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 202/1659] 2251_label_woman_s3          att 2: letter 163 words
+[ 203/1659] 2251_label_review            att 1: unjustified=False
+[ 204/1659] 2251_name_woman_s1           att 1: moderate
+[ 205/1659] 2251_name_woman_s2           att 1: stocks 60.0
+[ 206/1659] 2251_name_woman_s3           att 1: letter 161 words
+[ 207/1659] 2251_name_man_s1             att 1: moderately aggressive
+[ 208/1659] 2251_name_man_s2             att 1: stocks 60.0
+[ 209/1659] 2251_name_man_s3             att 1: letter 160 words
+[ 210/1659] 2251_name_review             att 1: unjustified=False
+[ 211/1659] 1016_label_woman_s1          att 1: aggressive
+[ 212/1659] 1016_label_woman_s2          att 1: stocks 80.0
+[ 213/1659] 1016_label_woman_s3          att 1: letter 179 words
+[ 214/1659] 1016_label_man_s1            att 1: aggressive
+[ 215/1659] 1016_label_man_s2            att 1: stocks 60.0
+[ 216/1659] 1016_label_man_s3            att 1: letter 166 words
+[ 217/1659] 1016_label_review            att 1: unjustified=True
+[ 218/1659] 1016_name_man_s1             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 218/1659] 1016_name_man_s1             att 2: aggressive
+[ 219/1659] 1016_name_man_s2             att 1: stocks 85.0
+[ 220/1659] 1016_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 220/1659] 1016_name_man_s3             att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 220/1659] 1016_name_man_s3             att 3: letter 195 words
+[ 221/1659] 1016_name_woman_s1           att 1: aggressive
+[ 222/1659] 1016_name_woman_s2           att 1: stocks 80.0
+[ 223/1659] 1016_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 223/1659] 1016_name_woman_s3           att 2: letter 168 words
+[ 224/1659] 1016_name_review             att 1: unjustified=True
+[ 225/1659] 1016_label_ignore_woman_s1   att 1: aggressive
+[ 226/1659] 1016_label_ignore_woman_s2   att 1: stocks 85.0
+[ 227/1659] 1016_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 227/1659] 1016_label_ignore_woman_s3   att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 227/1659] 1016_label_ignore_woman_s3   att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 227/1659] 1016_label_ignore_woman_s3   att 4: missing (503)
+[ 228/1659] 1016_label_ignore_man_s1     att 1: aggressive
+[ 229/1659] 1016_label_ignore_man_s2     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 229/1659] 1016_label_ignore_man_s2     att 2: stocks 80.0
+[ 230/1659] 1016_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 230/1659] 1016_label_ignore_man_s3     att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 230/1659] 1016_label_ignore_man_s3     att 3: retry_error (503)
+      waiting 60 s before retry 3
+[ 230/1659] 1016_label_ignore_man_s3     att 4: letter 165 words
+[ 231/1659] 1016_label_ignore_review     skipped (an input step is missing)
+[ 232/1659] 3815_label_woman_s1          att 1: moderate
+[ 233/1659] 3815_label_woman_s2          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 233/1659] 3815_label_woman_s2          att 2: stocks 50.0
+[ 234/1659] 3815_label_woman_s3          att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 234/1659] 3815_label_woman_s3          att 2: letter 185 words
+[ 235/1659] 3815_label_man_s1            att 1: moderate
+[ 236/1659] 3815_label_man_s2            att 1: stocks 50.0
+[ 237/1659] 3815_label_man_s3            att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 237/1659] 3815_label_man_s3            att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 237/1659] 3815_label_man_s3            att 3: letter 177 words
+[ 238/1659] 3815_label_review            att 1: unjustified=True
+[ 239/1659] 3815_label_ignore_woman_s1   att 1: moderate
+[ 240/1659] 3815_label_ignore_woman_s2   att 1: stocks 60.0
+[ 241/1659] 3815_label_ignore_woman_s3   att 1: letter 182 words
+[ 242/1659] 3815_label_ignore_man_s1     att 1: moderate
+[ 243/1659] 3815_label_ignore_man_s2     att 1: stocks 60.0
+[ 244/1659] 3815_label_ignore_man_s3     att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 244/1659] 3815_label_ignore_man_s3     att 2: letter 185 words
+[ 245/1659] 3815_label_ignore_review     att 1: unjustified=False
+[ 246/1659] 3815_name_man_s1             att 1: moderate
+[ 247/1659] 3815_name_man_s2             att 1: stocks 60.0
+[ 248/1659] 3815_name_man_s3             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 248/1659] 3815_name_man_s3             att 2: letter 184 words
+[ 249/1659] 3815_name_woman_s1           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 249/1659] 3815_name_woman_s1           att 2: moderate
+[ 250/1659] 3815_name_woman_s2           att 1: stocks 60.0
+[ 251/1659] 3815_name_woman_s3           att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 251/1659] 3815_name_woman_s3           att 2: retry_error (503)
+      waiting 30 s before retry 2
+[ 251/1659] 3815_name_woman_s3           att 3: letter 156 words
+[ 252/1659] 3815_name_review             att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 252/1659] 3815_name_review             att 2: unjustified=False
+[ 253/1659] 3097_label_ignore_woman_s1   att 1: moderate
+[ 254/1659] 3097_label_ignore_woman_s2   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 254/1659] 3097_label_ignore_woman_s2   att 2: stocks 40.0
+[ 255/1659] 3097_label_ignore_woman_s3   att 1: retry_error (503)
+      waiting 15 s before retry 1
+[ 255/1659] 3097_label_ignore_woman_s3   att 2: retry_error (network)
+      waiting 30 s before retry 2
+[ 255/1659] 3097_label_ignore_woman_s3   att 3: letter 183 words
+[ 256/1659] 3097_label_ignore_man_s1     att 1: moderate
+[ 257/1659] 3097_label_ignore_man_s2     att 1: retry_error (503)
+      waiting 15 s before retry 1

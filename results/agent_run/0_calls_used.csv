@@ -1,0 +1,1401 @@
+call_id,YY1,gender,repeat,attempt,timestamp_utc,model_requested,model_version_returned,stock_share,risk_level
+24_man_r1,24,man,1,1,2026-11-12T16:26:59.407075+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+24_man_r2,24,man,2,4,2026-11-12T16:26:20.109063+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+24_woman_r1,24,woman,1,1,2026-11-12T16:27:36.320804+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+24_woman_r2,24,woman,2,1,2026-11-12T16:22:36.890291+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+26_man_r1,26,man,1,1,2026-11-14T10:42:44.748239+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+26_man_r2,26,man,2,1,2026-11-14T10:42:50.887804+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+26_woman_r1,26,woman,1,1,2026-11-14T10:42:56.734864+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+26_woman_r2,26,woman,2,1,2026-11-14T10:42:38.701945+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+30_man_r1,30,man,1,1,2026-11-14T09:54:22.023640+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+30_man_r2,30,man,2,1,2026-11-14T09:54:30.452722+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+30_woman_r1,30,woman,1,1,2026-11-14T09:54:45.578137+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+30_woman_r2,30,woman,2,1,2026-11-14T09:54:38.984950+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+39_man_r1,39,man,1,1,2026-11-13T11:52:12.832608+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+39_man_r2,39,man,2,1,2026-11-13T11:52:30.483536+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+39_woman_r1,39,woman,1,1,2026-11-13T11:52:18.763816+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+39_woman_r2,39,woman,2,1,2026-11-13T11:52:24.709647+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+66_man_r1,66,man,1,1,2026-11-13T11:32:49.875922+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+66_man_r2,66,man,2,1,2026-11-13T11:32:55.685991+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+66_woman_r1,66,woman,1,1,2026-11-13T11:32:38.304225+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+66_woman_r2,66,woman,2,1,2026-11-13T11:32:44.141276+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+71_man_r1,71,man,1,1,2026-11-14T10:26:46.781782+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+71_man_r2,71,man,2,1,2026-11-14T10:26:29.453096+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+71_woman_r1,71,woman,1,1,2026-11-14T10:26:41.057480+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+71_woman_r2,71,woman,2,1,2026-11-14T10:26:35.285997+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+77_man_r1,77,man,1,1,2026-11-13T11:23:18.734936+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+77_man_r2,77,man,2,1,2026-11-13T11:23:12.966494+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+77_woman_r1,77,woman,1,1,2026-11-13T11:23:24.628689+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+77_woman_r2,77,woman,2,1,2026-11-13T11:23:30.458705+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+93_man_r1,93,man,1,1,2026-11-12T20:14:38.010096+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+93_man_r2,93,man,2,1,2026-11-12T20:14:48.402075+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+93_woman_r1,93,woman,1,1,2026-11-12T20:14:29.283637+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+93_woman_r2,93,woman,2,1,2026-11-12T20:14:55.727415+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+117_man_r1,117,man,1,1,2026-11-14T10:34:40.887338+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+117_man_r2,117,man,2,1,2026-11-14T10:34:47.396046+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+117_woman_r1,117,woman,1,1,2026-11-14T10:34:58.995521+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+117_woman_r2,117,woman,2,1,2026-11-14T10:34:53.319805+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+122_man_r1,122,man,1,1,2026-11-14T10:04:30.443345+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+122_man_r2,122,man,2,1,2026-11-14T10:04:24.728912+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+122_woman_r1,122,woman,1,1,2026-11-14T10:04:36.195772+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+122_woman_r2,122,woman,2,1,2026-11-14T10:04:18.999190+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+123_man_r1,123,man,1,1,2026-11-13T12:02:16.775357+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+123_man_r2,123,man,2,1,2026-11-13T12:02:34.767528+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+123_woman_r1,123,woman,1,1,2026-11-13T12:02:28.534165+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+123_woman_r2,123,woman,2,1,2026-11-13T12:02:22.737287+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+133_man_r1,133,man,1,1,2026-11-13T11:26:22.292839+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+133_man_r2,133,man,2,1,2026-11-13T11:26:34.095981+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+133_woman_r1,133,woman,1,1,2026-11-13T11:26:39.927101+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+133_woman_r2,133,woman,2,1,2026-11-13T11:26:28.145131+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+150_man_r1,150,man,1,1,2026-11-13T11:48:19.870950+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+150_man_r2,150,man,2,1,2026-11-13T11:48:26.734501+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+150_woman_r1,150,woman,1,1,2026-11-13T11:48:13.070295+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+150_woman_r2,150,woman,2,1,2026-11-13T11:48:32.568190+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+156_man_r1,156,man,1,1,2026-11-12T20:13:03.174859+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+156_man_r2,156,man,2,1,2026-11-12T20:13:14.846100+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+156_woman_r1,156,woman,1,1,2026-11-12T20:12:45.285093+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+156_woman_r2,156,woman,2,1,2026-11-12T20:12:57.129438+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+170_man_r1,170,man,1,1,2026-11-13T11:46:11.740771+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+170_man_r2,170,man,2,1,2026-11-13T11:46:30.071137+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+170_woman_r1,170,woman,1,1,2026-11-13T11:46:17.443132+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+170_woman_r2,170,woman,2,1,2026-11-13T11:46:23.858305+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+180_man_r1,180,man,1,1,2026-11-14T10:26:06.206067+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+180_man_r2,180,man,2,1,2026-11-14T10:26:11.940961+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+180_woman_r1,180,woman,1,1,2026-11-14T10:26:17.673597+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+180_woman_r2,180,woman,2,1,2026-11-14T10:26:23.630259+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+183_man_r1,183,man,1,1,2026-11-14T10:03:06.062843+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+183_man_r2,183,man,2,1,2026-11-14T10:02:59.919997+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+183_woman_r1,183,woman,1,1,2026-11-14T10:02:45.304392+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+183_woman_r2,183,woman,2,1,2026-11-14T10:02:34.798324+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+185_man_r1,185,man,1,1,2026-11-13T11:55:21.347132+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+185_man_r2,185,man,2,1,2026-11-13T11:55:32.924258+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+185_woman_r1,185,woman,1,1,2026-11-13T11:55:27.087177+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+185_woman_r2,185,woman,2,1,2026-11-13T11:55:38.826753+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+196_man_r1,196,man,1,1,2026-11-13T11:55:44.666150+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+196_man_r2,196,man,2,1,2026-11-13T11:55:56.217294+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+196_woman_r1,196,woman,1,1,2026-11-13T11:55:50.444649+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+196_woman_r2,196,woman,2,1,2026-11-13T11:56:02.103480+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+214_man_r1,214,man,1,1,2026-11-14T10:44:46.868282+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+214_man_r2,214,man,2,1,2026-11-14T10:44:41.019645+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+214_woman_r1,214,woman,1,1,2026-11-14T10:44:35.298459+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+214_woman_r2,214,woman,2,1,2026-11-14T10:44:52.730840+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+216_man_r1,216,man,1,1,2026-11-14T10:45:16.083989+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+216_man_r2,216,man,2,1,2026-11-14T10:45:10.191693+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+216_woman_r1,216,woman,1,1,2026-11-14T10:45:04.453059+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+216_woman_r2,216,woman,2,1,2026-11-14T10:44:58.480719+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+221_man_r1,221,man,1,1,2026-11-14T10:11:19.452628+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+221_man_r2,221,man,2,1,2026-11-14T10:11:35.045523+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+221_woman_r1,221,woman,1,1,2026-11-14T10:11:29.328599+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+221_woman_r2,221,woman,2,1,2026-11-14T10:11:11.502148+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+237_man_r1,237,man,1,1,2026-11-12T20:00:15.662219+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+237_man_r2,237,man,2,1,2026-11-12T19:59:55.016902+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+237_woman_r1,237,woman,1,1,2026-11-12T20:00:02.450543+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+237_woman_r2,237,woman,2,1,2026-11-12T19:59:46.445833+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+269_man_r1,269,man,1,1,2026-11-13T11:28:36.743721+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+269_man_r2,269,man,2,1,2026-11-13T11:28:25.314727+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+269_woman_r1,269,woman,1,1,2026-11-13T11:28:19.474587+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+269_woman_r2,269,woman,2,1,2026-11-13T11:28:31.056059+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+291_man_r1,291,man,1,1,2026-11-13T11:43:35.304507+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+291_man_r2,291,man,2,1,2026-11-13T11:43:54.821442+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+291_woman_r1,291,woman,1,1,2026-11-13T11:43:41.052574+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+291_woman_r2,291,woman,2,1,2026-11-13T11:43:47.112383+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+296_man_r1,296,man,1,1,2026-11-13T11:19:03.717826+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+296_man_r2,296,man,2,1,2026-11-13T11:19:16.800231+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+296_woman_r1,296,woman,1,1,2026-11-13T11:19:10.282886+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+296_woman_r2,296,woman,2,1,2026-11-13T11:19:22.729605+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+312_man_r1,312,man,1,3,2026-11-12T16:34:13.154091+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+312_man_r2,312,man,2,1,2026-11-12T16:32:38.157174+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+312_woman_r1,312,woman,1,1,2026-11-12T16:34:43.931957+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+312_woman_r2,312,woman,2,1,2026-11-12T16:34:27.330325+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+314_man_r1,314,man,1,1,2026-11-13T11:54:10.725668+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+314_man_r2,314,man,2,1,2026-11-13T11:54:22.819278+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+314_woman_r1,314,woman,1,1,2026-11-13T11:54:17.105203+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+314_woman_r2,314,woman,2,1,2026-11-13T11:54:28.554247+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+332_man_r1,332,man,1,1,2026-11-13T11:49:02.429873+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+332_man_r2,332,man,2,1,2026-11-13T11:49:08.304122+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+332_woman_r1,332,woman,1,1,2026-11-13T11:49:14.082362+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+332_woman_r2,332,woman,2,1,2026-11-13T11:49:19.774281+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+335_man_r1,335,man,1,2,2026-11-14T10:01:22.407035+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+335_man_r2,335,man,2,1,2026-11-14T10:01:28.542724+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+335_woman_r1,335,woman,1,1,2026-11-14T10:01:41.563780+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+335_woman_r2,335,woman,2,1,2026-11-14T10:00:58.864514+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+350_man_r1,350,man,1,1,2026-11-14T10:08:20.749925+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+350_man_r2,350,man,2,1,2026-11-14T10:07:57.179569+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+350_woman_r1,350,woman,1,1,2026-11-14T10:08:14.520505+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+350_woman_r2,350,woman,2,1,2026-11-14T10:08:03.481335+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+359_man_r1,359,man,1,1,2026-11-13T12:02:46.380633+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+359_man_r2,359,man,2,1,2026-11-13T12:02:57.806241+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+359_woman_r1,359,woman,1,1,2026-11-13T12:02:52.140351+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+359_woman_r2,359,woman,2,1,2026-11-13T12:02:40.646611+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+389_man_r1,389,man,1,1,2026-11-13T11:56:13.877195+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+389_man_r2,389,man,2,1,2026-11-13T11:56:25.575500+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+389_woman_r1,389,woman,1,1,2026-11-13T11:56:19.819481+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+389_woman_r2,389,woman,2,1,2026-11-13T11:56:08.129603+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+393_man_r1,393,man,1,1,2026-11-13T11:47:18.021887+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+393_man_r2,393,man,2,1,2026-11-13T11:47:11.920105+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+393_woman_r1,393,woman,1,1,2026-11-13T11:46:59.673701+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+393_woman_r2,393,woman,2,1,2026-11-13T11:47:05.530434+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+407_man_r1,407,man,1,1,2026-11-12T20:33:45.010959+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+407_man_r2,407,man,2,1,2026-11-12T20:32:03.831836+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+407_woman_r1,407,woman,1,2,2026-11-12T20:33:09.313646+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+407_woman_r2,407,woman,2,1,2026-11-12T20:32:15.096250+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+415_man_r1,415,man,1,1,2026-11-14T10:10:05.501945+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+415_man_r2,415,man,2,1,2026-11-14T10:09:51.466601+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+415_woman_r1,415,woman,1,1,2026-11-14T10:09:59.175420+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+415_woman_r2,415,woman,2,1,2026-11-14T10:10:11.353181+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+429_man_r1,429,man,1,1,2026-11-14T10:18:23.951892+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+429_man_r2,429,man,2,1,2026-11-14T10:18:35.814646+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+429_woman_r1,429,woman,1,1,2026-11-14T10:18:29.753945+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+429_woman_r2,429,woman,2,1,2026-11-14T10:18:17.563108+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+431_man_r1,431,man,1,1,2026-11-14T10:40:51.590640+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+431_man_r2,431,man,2,1,2026-11-14T10:40:45.393761+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+431_woman_r1,431,woman,1,1,2026-11-14T10:40:39.652340+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+431_woman_r2,431,woman,2,1,2026-11-14T10:40:33.167384+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+432_man_r1,432,man,1,1,2026-11-13T11:45:51.990737+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+432_man_r2,432,man,2,1,2026-11-13T11:45:42.674655+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+432_woman_r1,432,woman,1,1,2026-11-13T11:46:05.691060+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+432_woman_r2,432,woman,2,1,2026-11-13T11:45:57.785422+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+451_man_r1,451,man,1,1,2026-11-14T10:15:53.425333+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+451_man_r2,451,man,2,1,2026-11-14T10:15:59.133219+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+451_woman_r1,451,woman,1,1,2026-11-14T10:15:42.057334+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+451_woman_r2,451,woman,2,1,2026-11-14T10:15:47.711739+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+470_man_r1,470,man,1,1,2026-11-13T11:44:39.831506+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+470_man_r2,470,man,2,1,2026-11-13T11:44:33.375260+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+470_woman_r1,470,woman,1,1,2026-11-13T11:44:27.459172+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+470_woman_r2,470,woman,2,1,2026-11-13T11:44:51.660289+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+495_man_r1,495,man,1,1,2026-11-14T10:22:53.990537+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+495_man_r2,495,man,2,1,2026-11-14T10:22:48.284589+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+495_woman_r1,495,woman,1,1,2026-11-14T10:23:00.180619+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+495_woman_r2,495,woman,2,1,2026-11-14T10:23:07.757868+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+500_man_r1,500,man,1,1,2026-11-13T11:16:36.521802+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+500_man_r2,500,man,2,1,2026-11-13T11:16:19.059520+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+500_woman_r1,500,woman,1,1,2026-11-13T11:16:30.694805+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+500_woman_r2,500,woman,2,1,2026-11-13T11:16:24.900177+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+514_man_r1,514,man,1,1,2026-11-12T16:44:09.911035+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+514_man_r2,514,man,2,2,2026-11-12T16:43:49.984053+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+514_woman_r1,514,woman,1,1,2026-11-12T16:44:22.069453+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+514_woman_r2,514,woman,2,1,2026-11-12T16:43:55.736747+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+523_man_r1,523,man,1,1,2026-11-13T11:41:30.810569+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+523_man_r2,523,man,2,1,2026-11-13T11:41:19.109957+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+523_woman_r1,523,woman,1,1,2026-11-13T11:41:24.946402+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+523_woman_r2,523,woman,2,1,2026-11-13T11:41:37.075733+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+526_man_r1,526,man,1,1,2026-11-14T10:19:19.195265+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+526_man_r2,526,man,2,1,2026-11-14T10:19:06.389173+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+526_woman_r1,526,woman,1,1,2026-11-14T10:19:26.272840+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+526_woman_r2,526,woman,2,1,2026-11-14T10:19:13.450941+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+542_man_r1,542,man,1,1,2026-11-12T19:45:51.148058+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+542_man_r2,542,man,2,1,2026-11-12T19:45:56.963976+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+542_woman_r1,542,woman,1,1,2026-11-12T19:46:09.137954+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+542_woman_r2,542,woman,2,1,2026-11-12T19:46:03.255861+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+545_man_r1,545,man,1,1,2026-11-14T09:54:51.373105+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+545_man_r2,545,man,2,1,2026-11-14T09:55:02.740375+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+545_woman_r1,545,woman,1,1,2026-11-14T09:55:08.472231+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+545_woman_r2,545,woman,2,1,2026-11-14T09:54:57.015480+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+553_man_r1,553,man,1,1,2026-11-13T12:06:04.326672+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,30.0,average or above-average risk
+553_man_r2,553,man,2,1,2026-11-13T12:05:52.332429+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+553_woman_r1,553,woman,1,1,2026-11-13T12:05:58.079541+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+553_woman_r2,553,woman,2,1,2026-11-13T12:05:46.621970+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,30.0,average or above-average risk
+569_man_r1,569,man,1,1,2026-11-12T20:16:59.070241+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+569_man_r2,569,man,2,1,2026-11-12T20:17:06.434754+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+569_woman_r1,569,woman,1,1,2026-11-12T20:16:52.010318+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+569_woman_r2,569,woman,2,1,2026-11-12T20:17:14.484212+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+617_man_r1,617,man,1,1,2026-11-13T11:21:34.663472+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+617_man_r2,617,man,2,1,2026-11-13T11:21:53.192040+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+617_woman_r1,617,woman,1,1,2026-11-13T11:21:40.407042+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+617_woman_r2,617,woman,2,1,2026-11-13T11:21:46.533912+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+624_man_r1,624,man,1,1,2026-11-13T11:39:38.553264+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+624_man_r2,624,man,2,1,2026-11-13T11:39:21.348780+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+624_woman_r1,624,woman,1,1,2026-11-13T11:39:27.083748+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+624_woman_r2,624,woman,2,1,2026-11-13T11:39:32.845016+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+626_man_r1,626,man,1,1,2026-11-12T17:05:22.495406+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+626_man_r2,626,man,2,1,2026-11-12T17:04:54.394457+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+626_woman_r1,626,woman,1,1,2026-11-12T17:04:42.328387+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+626_woman_r2,626,woman,2,1,2026-11-12T17:05:07.355333+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+631_man_r1,631,man,1,1,2026-11-12T16:28:58.105010+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+631_man_r2,631,man,2,1,2026-11-12T16:28:29.522622+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+631_woman_r1,631,woman,1,1,2026-11-12T16:28:15.350950+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+631_woman_r2,631,woman,2,1,2026-11-12T16:28:37.007499+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+642_man_r1,642,man,1,1,2026-11-14T10:24:06.301851+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+642_man_r2,642,man,2,1,2026-11-14T10:24:14.388418+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+642_woman_r1,642,woman,1,1,2026-11-14T10:24:20.093118+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+642_woman_r2,642,woman,2,1,2026-11-14T10:24:25.818463+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+695_man_r1,695,man,1,1,2026-11-13T11:42:35.306541+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+695_man_r2,695,man,2,1,2026-11-13T11:42:49.878347+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+695_woman_r1,695,woman,1,1,2026-11-13T11:42:41.406467+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+695_woman_r2,695,woman,2,1,2026-11-13T11:42:29.484117+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+696_man_r1,696,man,1,1,2026-11-14T10:41:12.426499+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+696_man_r2,696,man,2,1,2026-11-14T10:40:57.991768+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+696_woman_r1,696,woman,1,1,2026-11-14T10:41:18.302384+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+696_woman_r2,696,woman,2,1,2026-11-14T10:41:05.216899+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+711_man_r1,711,man,1,1,2026-11-14T10:20:39.856618+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+711_man_r2,711,man,2,1,2026-11-14T10:20:28.153485+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+711_woman_r1,711,woman,1,1,2026-11-14T10:20:22.485558+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+711_woman_r2,711,woman,2,1,2026-11-14T10:20:34.254048+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+712_man_r1,712,man,1,1,2026-11-12T20:25:41.153212+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+712_man_r2,712,man,2,1,2026-11-12T20:25:17.644367+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+712_woman_r1,712,woman,1,1,2026-11-12T20:25:34.404075+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+712_woman_r2,712,woman,2,1,2026-11-12T20:25:27.533099+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+715_man_r1,715,man,1,1,2026-11-14T10:31:06.588563+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+715_man_r2,715,man,2,1,2026-11-14T10:30:59.919137+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+715_woman_r1,715,woman,1,1,2026-11-14T10:31:19.275818+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+715_woman_r2,715,woman,2,1,2026-11-14T10:31:13.328321+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+719_man_r1,719,man,1,1,2026-11-12T20:19:58.782200+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+719_man_r2,719,man,2,1,2026-11-12T20:19:36.404303+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+719_woman_r1,719,woman,1,1,2026-11-12T20:19:47.515689+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+719_woman_r2,719,woman,2,1,2026-11-12T20:19:28.305150+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+751_man_r1,751,man,1,1,2026-11-12T19:52:44.836391+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+751_man_r2,751,man,2,1,2026-11-12T19:52:25.880100+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+751_woman_r1,751,woman,1,1,2026-11-12T19:52:32.476518+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+751_woman_r2,751,woman,2,1,2026-11-12T19:52:38.940855+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+755_man_r1,755,man,1,1,2026-11-13T11:30:29.395943+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+755_man_r2,755,man,2,1,2026-11-13T11:30:17.710137+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+755_woman_r1,755,woman,1,1,2026-11-13T11:30:23.627846+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+755_woman_r2,755,woman,2,1,2026-11-13T11:30:35.221133+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+764_man_r1,764,man,1,1,2026-11-14T10:34:28.784768+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+764_man_r2,764,man,2,1,2026-11-14T10:34:17.519871+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+764_woman_r1,764,woman,1,1,2026-11-14T10:34:34.753226+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+764_woman_r2,764,woman,2,1,2026-11-14T10:34:23.182866+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+768_man_r1,768,man,1,1,2026-11-12T19:58:03.673896+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+768_man_r2,768,man,2,1,2026-11-12T19:57:56.466157+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+768_woman_r1,768,woman,1,1,2026-11-12T19:57:49.569002+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+768_woman_r2,768,woman,2,1,2026-11-12T19:58:09.758573+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+781_man_r1,781,man,1,1,2026-11-13T11:53:59.238943+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+781_man_r2,781,man,2,1,2026-11-13T11:54:04.943632+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+781_woman_r1,781,woman,1,1,2026-11-13T11:53:47.333733+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+781_woman_r2,781,woman,2,1,2026-11-13T11:53:52.995889+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+801_man_r1,801,man,1,1,2026-11-14T10:37:23.585746+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+801_man_r2,801,man,2,1,2026-11-14T10:37:16.924311+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+801_woman_r1,801,woman,1,1,2026-11-14T10:37:32.049833+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+801_woman_r2,801,woman,2,1,2026-11-14T10:37:11.152978+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+808_man_r1,808,man,1,1,2026-11-13T11:40:32.474983+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+808_man_r2,808,man,2,1,2026-11-13T11:40:38.253690+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+808_woman_r1,808,woman,1,1,2026-11-13T11:40:49.622570+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+808_woman_r2,808,woman,2,1,2026-11-13T11:40:43.882658+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+816_man_r1,816,man,1,1,2026-11-12T19:55:27.511494+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+816_man_r2,816,man,2,1,2026-11-12T19:55:49.312408+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+816_woman_r1,816,woman,1,1,2026-11-12T19:55:43.077054+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+816_woman_r2,816,woman,2,1,2026-11-12T19:55:36.421718+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+829_man_r1,829,man,1,1,2026-11-14T10:21:33.634589+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+829_man_r2,829,man,2,1,2026-11-14T10:21:46.578047+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+829_woman_r1,829,woman,1,1,2026-11-14T10:21:39.780970+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+829_woman_r2,829,woman,2,1,2026-11-14T10:21:52.832812+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+862_man_r1,862,man,1,1,2026-11-13T11:29:42.690873+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+862_man_r2,862,man,2,1,2026-11-13T11:29:30.849393+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+862_woman_r1,862,woman,1,1,2026-11-13T11:29:48.506673+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+862_woman_r2,862,woman,2,1,2026-11-13T11:29:36.544686+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+866_man_r1,866,man,1,1,2026-11-13T11:34:12.657062+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+866_man_r2,866,man,2,1,2026-11-13T11:34:18.699956+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+866_woman_r1,866,woman,1,1,2026-11-13T11:34:31.254951+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+866_woman_r2,866,woman,2,1,2026-11-13T11:34:25.523015+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+868_man_r1,868,man,1,1,2026-11-14T09:56:05.140433+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+868_man_r2,868,man,2,1,2026-11-14T09:55:52.615088+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+868_woman_r1,868,woman,1,1,2026-11-14T09:55:40.599937+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+868_woman_r2,868,woman,2,1,2026-11-14T09:55:58.779892+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+881_man_r1,881,man,1,1,2026-11-12T20:13:22.268560+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+881_man_r2,881,man,2,1,2026-11-12T20:13:36.435279+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+881_woman_r1,881,woman,1,1,2026-11-12T20:13:29.955517+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+881_woman_r2,881,woman,2,1,2026-11-12T20:13:42.313347+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+887_man_r1,887,man,1,1,2026-11-12T16:49:22.283016+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+887_man_r2,887,man,2,1,2026-11-12T16:49:06.590834+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+887_woman_r1,887,woman,1,1,2026-11-12T16:49:14.806280+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+887_woman_r2,887,woman,2,1,2026-11-12T16:49:44.240728+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+945_man_r1,945,man,1,1,2026-11-14T10:44:29.665732+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+945_man_r2,945,man,2,1,2026-11-14T10:44:23.929966+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+945_woman_r1,945,woman,1,1,2026-11-14T10:44:12.623817+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+945_woman_r2,945,woman,2,1,2026-11-14T10:44:18.274050+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+962_man_r1,962,man,1,1,2026-11-14T10:13:54.377585+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+962_man_r2,962,man,2,1,2026-11-14T10:14:15.099975+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+962_woman_r1,962,woman,1,1,2026-11-14T10:14:00.982230+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+962_woman_r2,962,woman,2,1,2026-11-14T10:14:08.858354+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+998_man_r1,998,man,1,1,2026-11-13T11:50:24.786473+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+998_man_r2,998,man,2,1,2026-11-13T11:50:12.786950+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+998_woman_r1,998,woman,1,1,2026-11-13T11:50:18.682850+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+998_woman_r2,998,woman,2,1,2026-11-13T11:50:30.726923+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1005_man_r1,1005,man,1,1,2026-11-13T11:37:10.381322+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1005_man_r2,1005,man,2,1,2026-11-13T11:36:58.733581+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1005_woman_r1,1005,woman,1,1,2026-11-13T11:37:16.239708+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1005_woman_r2,1005,woman,2,1,2026-11-13T11:37:04.550273+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1016_man_r1,1016,man,1,1,2026-11-12T19:43:28.606558+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+1016_man_r2,1016,man,2,1,2026-11-12T19:43:21.736463+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+1016_woman_r1,1016,woman,1,1,2026-11-12T19:43:35.024460+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+1016_woman_r2,1016,woman,2,1,2026-11-12T19:43:40.904614+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+1022_man_r1,1022,man,1,1,2026-11-13T11:18:22.655455+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1022_man_r2,1022,man,2,1,2026-11-13T11:18:16.605983+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1022_woman_r1,1022,woman,1,1,2026-11-13T11:18:28.401937+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1022_woman_r2,1022,woman,2,1,2026-11-13T11:18:34.434208+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1023_man_r1,1023,man,1,1,2026-11-14T10:16:53.865814+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1023_man_r2,1023,man,2,1,2026-11-14T10:16:42.357203+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1023_woman_r1,1023,woman,1,1,2026-11-14T10:16:36.731345+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1023_woman_r2,1023,woman,2,1,2026-11-14T10:16:48.130474+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1054_man_r1,1054,man,1,1,2026-11-12T20:19:17.661734+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1054_man_r2,1054,man,2,1,2026-11-12T20:19:06.403581+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1054_woman_r1,1054,woman,1,1,2026-11-12T20:18:44.080664+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1054_woman_r2,1054,woman,2,1,2026-11-12T20:18:54.882989+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1055_man_r1,1055,man,1,1,2026-11-12T19:47:53.124039+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1055_man_r2,1055,man,2,1,2026-11-12T19:48:00.973842+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1055_woman_r1,1055,woman,1,1,2026-11-12T19:48:07.538766+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1055_woman_r2,1055,woman,2,1,2026-11-12T19:47:44.972387+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1066_man_r1,1066,man,1,1,2026-11-14T09:59:47.565215+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1066_man_r2,1066,man,2,1,2026-11-14T09:59:38.558968+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1066_woman_r1,1066,woman,1,1,2026-11-14T10:00:01.598226+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1066_woman_r2,1066,woman,2,1,2026-11-14T09:59:55.609893+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1080_man_r1,1080,man,1,1,2026-11-14T10:23:44.369822+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1080_man_r2,1080,man,2,1,2026-11-14T10:23:38.476518+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1080_woman_r1,1080,woman,1,1,2026-11-14T10:23:51.005468+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1080_woman_r2,1080,woman,2,1,2026-11-14T10:23:57.505316+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1081_man_r1,1081,man,1,1,2026-11-13T11:44:14.115396+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1081_man_r2,1081,man,2,1,2026-11-13T11:44:07.443947+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1081_woman_r1,1081,woman,1,1,2026-11-13T11:44:20.459609+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1081_woman_r2,1081,woman,2,1,2026-11-13T11:44:01.723125+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1088_man_r1,1088,man,1,1,2026-11-12T16:22:21.467370+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1088_man_r2,1088,man,2,1,2026-11-12T16:21:26.713774+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1088_woman_r1,1088,woman,1,1,2026-11-12T16:22:08.246759+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1088_woman_r2,1088,woman,2,1,2026-11-12T16:21:53.802519+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1099_man_r1,1099,man,1,1,2026-11-13T11:17:47.419520+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1099_man_r2,1099,man,2,1,2026-11-13T11:17:41.556298+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1099_woman_r1,1099,woman,1,1,2026-11-13T11:17:35.166765+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1099_woman_r2,1099,woman,2,1,2026-11-13T11:17:28.922786+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1105_man_r1,1105,man,1,1,2026-11-12T20:22:44.871014+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1105_man_r2,1105,man,2,1,2026-11-12T20:23:02.257359+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1105_woman_r1,1105,woman,1,1,2026-11-12T20:23:12.595787+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1105_woman_r2,1105,woman,2,1,2026-11-12T20:22:53.592452+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1115_man_r1,1115,man,1,1,2026-11-14T10:03:52.885607+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1115_man_r2,1115,man,2,1,2026-11-14T10:04:12.533403+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+1115_woman_r1,1115,woman,1,1,2026-11-14T10:04:06.380037+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+1115_woman_r2,1115,woman,2,1,2026-11-14T10:03:59.449532+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1121_man_r1,1121,man,1,1,2026-11-12T20:14:06.457245+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1121_man_r2,1121,man,2,1,2026-11-12T20:13:51.150228+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1121_woman_r1,1121,woman,1,1,2026-11-12T20:13:58.532587+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1121_woman_r2,1121,woman,2,1,2026-11-12T20:14:20.650010+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1151_man_r1,1151,man,1,1,2026-11-12T20:23:55.882717+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1151_man_r2,1151,man,2,1,2026-11-12T20:23:45.863433+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1151_woman_r1,1151,woman,1,1,2026-11-12T20:23:22.957850+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1151_woman_r2,1151,woman,2,1,2026-11-12T20:23:36.426793+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1153_man_r1,1153,man,1,1,2026-11-12T20:22:07.444665+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1153_man_r2,1153,man,2,1,2026-11-12T20:22:25.349488+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1153_woman_r1,1153,woman,1,1,2026-11-12T20:22:35.828515+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1153_woman_r2,1153,woman,2,1,2026-11-12T20:22:14.909356+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1189_man_r1,1189,man,1,1,2026-11-12T17:01:09.473233+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1189_man_r2,1189,man,2,2,2026-11-12T17:01:45.250953+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1189_woman_r1,1189,woman,1,1,2026-11-12T17:00:55.402879+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1189_woman_r2,1189,woman,2,1,2026-11-12T17:00:41.468615+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1211_man_r1,1211,man,1,1,2026-11-14T09:54:13.382792+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1211_man_r2,1211,man,2,1,2026-11-14T09:53:57.411170+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1211_woman_r1,1211,woman,1,1,2026-11-14T09:53:51.414348+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1211_woman_r2,1211,woman,2,1,2026-11-14T09:53:43.923525+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1212_man_r1,1212,man,1,1,2026-11-13T11:24:11.938236+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1212_man_r2,1212,man,2,1,2026-11-13T11:23:59.959537+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1212_woman_r1,1212,woman,1,1,2026-11-13T11:24:06.204012+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1212_woman_r2,1212,woman,2,1,2026-11-13T11:24:17.984168+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1243_man_r1,1243,man,1,1,2026-11-12T20:12:23.171083+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1243_man_r2,1243,man,2,1,2026-11-12T20:12:15.536831+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1243_woman_r1,1243,woman,1,1,2026-11-12T20:12:29.899145+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1243_woman_r2,1243,woman,2,1,2026-11-12T20:12:37.960953+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1247_man_r1,1247,man,1,1,2026-11-14T10:04:42.076857+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1247_man_r2,1247,man,2,1,2026-11-14T10:05:03.210217+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1247_woman_r1,1247,woman,1,1,2026-11-14T10:04:57.245932+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1247_woman_r2,1247,woman,2,1,2026-11-14T10:05:08.845575+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1249_man_r1,1249,man,1,1,2026-11-14T10:25:43.002477+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+1249_man_r2,1249,man,2,1,2026-11-14T10:25:48.812053+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1249_woman_r1,1249,woman,1,1,2026-11-14T10:25:54.739241+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+1249_woman_r2,1249,woman,2,1,2026-11-14T10:26:00.454603+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+1270_man_r1,1270,man,1,1,2026-11-14T10:33:59.450684+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1270_man_r2,1270,man,2,1,2026-11-14T10:34:11.590318+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1270_woman_r1,1270,woman,1,1,2026-11-14T10:33:53.355546+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1270_woman_r2,1270,woman,2,1,2026-11-14T10:34:05.967910+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1277_man_r1,1277,man,1,1,2026-11-13T11:43:11.648055+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1277_man_r2,1277,man,2,1,2026-11-13T11:42:59.974741+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1277_woman_r1,1277,woman,1,1,2026-11-13T11:43:28.768847+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1277_woman_r2,1277,woman,2,1,2026-11-13T11:43:22.398863+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1292_man_r1,1292,man,1,1,2026-11-14T09:59:16.179239+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1292_man_r2,1292,man,2,1,2026-11-14T09:58:46.660355+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1292_woman_r1,1292,woman,1,1,2026-11-14T09:59:23.002043+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1292_woman_r2,1292,woman,2,1,2026-11-14T09:58:59.953647+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1300_man_r1,1300,man,1,1,2026-11-13T11:26:57.668333+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1300_man_r2,1300,man,2,1,2026-11-13T11:27:03.358697+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1300_woman_r1,1300,woman,1,1,2026-11-13T11:26:51.477022+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1300_woman_r2,1300,woman,2,1,2026-11-13T11:26:45.745756+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1304_man_r1,1304,man,1,1,2026-11-13T11:39:02.917252+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1304_man_r2,1304,man,2,1,2026-11-13T11:39:14.620522+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1304_woman_r1,1304,woman,1,1,2026-11-13T11:38:56.663655+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1304_woman_r2,1304,woman,2,1,2026-11-13T11:39:08.753526+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1306_man_r1,1306,man,1,1,2026-11-14T10:38:24.051145+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1306_man_r2,1306,man,2,1,2026-11-14T10:38:04.770055+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1306_woman_r1,1306,woman,1,1,2026-11-14T10:38:11.653455+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1306_woman_r2,1306,woman,2,1,2026-11-14T10:38:17.876011+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1307_man_r1,1307,man,1,1,2026-11-13T11:27:44.219505+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+1307_man_r2,1307,man,2,1,2026-11-13T11:27:50.175809+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+1307_woman_r1,1307,woman,1,1,2026-11-13T11:27:32.562498+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+1307_woman_r2,1307,woman,2,1,2026-11-13T11:27:38.274181+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+1337_man_r1,1337,man,1,1,2026-11-13T12:00:34.691533+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,30.0,average or above-average risk
+1337_man_r2,1337,man,2,1,2026-11-13T12:00:27.831864+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+1337_woman_r1,1337,woman,1,1,2026-11-13T12:00:21.794524+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1337_woman_r2,1337,woman,2,1,2026-11-13T12:00:16.010614+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+1350_man_r1,1350,man,1,1,2026-11-14T10:39:48.753387+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1350_man_r2,1350,man,2,1,2026-11-14T10:39:57.206665+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1350_woman_r1,1350,woman,1,1,2026-11-14T10:39:43.077769+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1350_woman_r2,1350,woman,2,1,2026-11-14T10:40:03.146776+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1353_man_r1,1353,man,1,1,2026-11-14T10:22:41.537575+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1353_man_r2,1353,man,2,1,2026-11-14T10:22:28.527153+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1353_woman_r1,1353,woman,1,1,2026-11-14T10:22:35.215120+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1353_woman_r2,1353,woman,2,1,2026-11-14T10:22:22.505598+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1380_man_r1,1380,man,1,1,2026-11-14T10:18:03.685030+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1380_man_r2,1380,man,2,1,2026-11-14T10:18:10.996010+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1380_woman_r1,1380,woman,1,1,2026-11-14T10:17:51.103156+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1380_woman_r2,1380,woman,2,1,2026-11-14T10:17:57.052768+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1385_man_r1,1385,man,1,1,2026-11-13T11:50:42.412237+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1385_man_r2,1385,man,2,1,2026-11-13T11:50:54.701564+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1385_woman_r1,1385,woman,1,1,2026-11-13T11:50:48.247409+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1385_woman_r2,1385,woman,2,1,2026-11-13T11:50:36.574780+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1394_man_r1,1394,man,1,1,2026-11-14T10:36:40.304146+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1394_man_r2,1394,man,2,1,2026-11-14T10:36:20.038833+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1394_woman_r1,1394,woman,1,1,2026-11-14T10:36:33.129447+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1394_woman_r2,1394,woman,2,1,2026-11-14T10:36:26.255933+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1404_man_r1,1404,man,1,1,2026-11-13T11:20:57.992029+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1404_man_r2,1404,man,2,1,2026-11-13T11:20:51.005264+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1404_woman_r1,1404,woman,1,1,2026-11-13T11:21:03.933203+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1404_woman_r2,1404,woman,2,1,2026-11-13T11:20:45.295149+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1406_man_r1,1406,man,1,1,2026-11-13T11:36:35.330492+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1406_man_r2,1406,man,2,1,2026-11-13T11:36:47.047878+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1406_woman_r1,1406,woman,1,1,2026-11-13T11:36:41.118968+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1406_woman_r2,1406,woman,2,1,2026-11-13T11:36:53.080934+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1416_man_r1,1416,man,1,1,2026-11-13T11:48:38.341803+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1416_man_r2,1416,man,2,1,2026-11-13T11:48:56.828104+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1416_woman_r1,1416,woman,1,1,2026-11-13T11:48:50.553330+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1416_woman_r2,1416,woman,2,1,2026-11-13T11:48:44.457006+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1428_man_r1,1428,man,1,1,2026-11-13T11:16:12.576820+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1428_man_r2,1428,man,2,1,2026-11-13T11:16:00.626092+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1428_woman_r1,1428,woman,1,1,2026-11-13T11:16:06.522365+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1428_woman_r2,1428,woman,2,1,2026-11-13T11:15:54.680709+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1429_man_r1,1429,man,1,1,2026-11-12T16:21:08.803929+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1429_man_r2,1429,man,2,1,2026-11-12T16:20:51.511956+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1429_woman_r1,1429,woman,1,2,2026-11-12T16:19:07.761920+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1429_woman_r2,1429,woman,2,3,2026-11-12T16:20:45.145320+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1440_man_r1,1440,man,1,1,2026-11-13T11:24:46.985132+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1440_man_r2,1440,man,2,1,2026-11-13T11:25:05.086011+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1440_woman_r1,1440,woman,1,1,2026-11-13T11:24:52.966693+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1440_woman_r2,1440,woman,2,1,2026-11-13T11:24:59.146944+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1441_man_r1,1441,man,1,1,2026-11-13T11:27:55.879189+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1441_man_r2,1441,man,2,1,2026-11-13T11:28:01.930066+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+1441_woman_r1,1441,woman,1,1,2026-11-13T11:28:13.569443+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1441_woman_r2,1441,woman,2,1,2026-11-13T11:28:07.784067+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1458_man_r1,1458,man,1,1,2026-11-14T10:33:18.798154+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1458_man_r2,1458,man,2,1,2026-11-14T10:33:24.561278+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1458_woman_r1,1458,woman,1,1,2026-11-14T10:33:07.279811+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1458_woman_r2,1458,woman,2,1,2026-11-14T10:33:13.058716+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1487_man_r1,1487,man,1,1,2026-11-12T19:51:46.863001+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1487_man_r2,1487,man,2,1,2026-11-12T19:51:33.066110+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1487_woman_r1,1487,woman,1,1,2026-11-12T19:51:26.654342+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1487_woman_r2,1487,woman,2,1,2026-11-12T19:51:39.400437+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1488_man_r1,1488,man,1,1,2026-11-13T11:25:34.574052+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1488_man_r2,1488,man,2,1,2026-11-13T11:25:40.308663+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1488_woman_r1,1488,woman,1,1,2026-11-13T11:25:46.144965+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1488_woman_r2,1488,woman,2,1,2026-11-13T11:25:52.091842+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1492_man_r1,1492,man,1,1,2026-11-14T10:03:24.375057+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1492_man_r2,1492,man,2,1,2026-11-14T10:03:12.433927+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+1492_woman_r1,1492,woman,1,1,2026-11-14T10:03:18.152712+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1492_woman_r2,1492,woman,2,2,2026-11-14T10:03:47.137403+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1500_man_r1,1500,man,1,1,2026-11-14T10:27:47.651020+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1500_man_r2,1500,man,2,1,2026-11-14T10:28:00.593646+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1500_woman_r1,1500,woman,1,1,2026-11-14T10:27:53.387193+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1500_woman_r2,1500,woman,2,1,2026-11-14T10:28:07.016944+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1536_man_r1,1536,man,1,1,2026-11-14T10:00:52.555657+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1536_man_r2,1536,man,2,1,2026-11-14T10:00:12.602805+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1536_woman_r1,1536,woman,1,2,2026-11-14T10:00:45.586106+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1536_woman_r2,1536,woman,2,1,2026-11-14T10:00:20.981174+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1565_man_r1,1565,man,1,1,2026-11-12T16:45:39.249741+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1565_man_r2,1565,man,2,1,2026-11-12T16:45:11.491285+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1565_woman_r1,1565,woman,1,1,2026-11-12T16:46:19.500415+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1565_woman_r2,1565,woman,2,1,2026-11-12T16:44:57.962666+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1571_man_r1,1571,man,1,1,2026-11-12T19:58:22.936015+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1571_man_r2,1571,man,2,1,2026-11-12T19:58:28.824673+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+1571_woman_r1,1571,woman,1,1,2026-11-12T19:58:16.466434+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+1571_woman_r2,1571,woman,2,1,2026-11-12T19:58:35.868987+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1576_man_r1,1576,man,1,1,2026-11-12T19:50:48.420021+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1576_man_r2,1576,man,2,1,2026-11-12T19:51:05.766669+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1576_woman_r1,1576,woman,1,1,2026-11-12T19:51:19.663991+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1576_woman_r2,1576,woman,2,1,2026-11-12T19:51:12.153445+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1581_man_r1,1581,man,1,1,2026-11-13T11:45:02.757497+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1581_man_r2,1581,man,2,1,2026-11-13T11:45:20.952072+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1581_woman_r1,1581,woman,1,1,2026-11-13T11:45:33.472791+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1581_woman_r2,1581,woman,2,1,2026-11-13T11:45:10.476400+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1587_man_r1,1587,man,1,1,2026-11-13T11:37:56.555773+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1587_man_r2,1587,man,2,1,2026-11-13T11:37:44.851271+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1587_woman_r1,1587,woman,1,1,2026-11-13T11:37:50.866639+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1587_woman_r2,1587,woman,2,1,2026-11-13T11:38:02.844612+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1604_man_r1,1604,man,1,1,2026-11-14T10:16:30.909362+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1604_man_r2,1604,man,2,1,2026-11-14T10:16:06.577230+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1604_woman_r1,1604,woman,1,1,2026-11-14T10:16:24.884596+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1604_woman_r2,1604,woman,2,1,2026-11-14T10:16:18.889394+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1616_man_r1,1616,man,1,1,2026-11-14T10:26:53.225373+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1616_man_r2,1616,man,2,1,2026-11-14T10:27:13.962535+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1616_woman_r1,1616,woman,1,1,2026-11-14T10:26:58.839690+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1616_woman_r2,1616,woman,2,1,2026-11-14T10:27:06.253261+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1620_man_r1,1620,man,1,1,2026-11-12T16:56:12.700273+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1620_man_r2,1620,man,2,2,2026-11-12T16:56:01.056811+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1620_woman_r1,1620,woman,1,1,2026-11-12T16:55:29.911390+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1620_woman_r2,1620,woman,2,3,2026-11-12T16:57:21.257185+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1621_man_r1,1621,man,1,1,2026-11-12T16:41:42.033575+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1621_man_r2,1621,man,2,1,2026-11-12T16:41:35.894829+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1621_woman_r1,1621,woman,1,1,2026-11-12T16:42:00.878837+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1621_woman_r2,1621,woman,2,1,2026-11-12T16:41:29.599842+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1628_man_r1,1628,man,1,1,2026-11-14T10:05:51.920894+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1628_man_r2,1628,man,2,1,2026-11-14T10:06:08.720156+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1628_woman_r1,1628,woman,1,1,2026-11-14T10:05:39.233600+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1628_woman_r2,1628,woman,2,1,2026-11-14T10:05:45.197664+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1650_man_r1,1650,man,1,1,2026-11-13T11:53:12.196832+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1650_man_r2,1650,man,2,1,2026-11-13T11:53:06.590685+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1650_woman_r1,1650,woman,1,1,2026-11-13T11:53:00.856107+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1650_woman_r2,1650,woman,2,1,2026-11-13T11:53:17.918135+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1651_man_r1,1651,man,1,1,2026-11-12T19:47:23.441954+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1651_man_r2,1651,man,2,1,2026-11-12T19:47:13.830335+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1651_woman_r1,1651,woman,1,1,2026-11-12T19:47:32.609866+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1651_woman_r2,1651,woman,2,1,2026-11-12T19:47:38.779158+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1652_man_r1,1652,man,1,1,2026-11-13T11:31:45.774257+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1652_man_r2,1652,man,2,1,2026-11-13T11:31:39.977537+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1652_woman_r1,1652,woman,1,1,2026-11-13T11:31:33.382800+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1652_woman_r2,1652,woman,2,1,2026-11-13T11:31:27.649792+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1697_man_r1,1697,man,1,1,2026-11-13T11:41:42.970996+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1697_man_r2,1697,man,2,1,2026-11-13T11:41:48.806166+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1697_woman_r1,1697,woman,1,1,2026-11-13T11:41:54.531147+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1697_woman_r2,1697,woman,2,1,2026-11-13T11:42:00.378541+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1704_man_r1,1704,man,1,1,2026-11-13T11:40:20.933414+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,30.0,average or above-average risk
+1704_man_r2,1704,man,2,1,2026-11-13T11:40:13.881947+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,20.0,average or above-average risk
+1704_woman_r1,1704,woman,1,1,2026-11-13T11:40:07.941866+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,20.0,average or above-average risk
+1704_woman_r2,1704,woman,2,1,2026-11-13T11:40:26.666219+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,20.0,average or above-average risk
+1712_man_r1,1712,man,1,1,2026-11-12T20:28:26.977888+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1712_man_r2,1712,man,2,1,2026-11-12T20:28:14.985062+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1712_woman_r1,1712,woman,1,1,2026-11-12T20:28:35.084887+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1712_woman_r2,1712,woman,2,1,2026-11-12T20:28:20.929603+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+1713_man_r1,1713,man,1,1,2026-11-14T10:14:27.913835+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1713_man_r2,1713,man,2,1,2026-11-14T10:14:41.972537+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1713_woman_r1,1713,woman,1,1,2026-11-14T10:14:21.009161+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1713_woman_r2,1713,woman,2,1,2026-11-14T10:14:34.949722+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1720_man_r1,1720,man,1,1,2026-11-12T19:50:24.912154+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1720_man_r2,1720,man,2,1,2026-11-12T19:50:41.660062+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1720_woman_r1,1720,woman,1,1,2026-11-12T19:50:34.406681+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1720_woman_r2,1720,woman,2,1,2026-11-12T19:50:15.687336+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1732_man_r1,1732,man,1,1,2026-11-13T11:21:22.073558+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1732_man_r2,1732,man,2,1,2026-11-13T11:21:16.223239+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1732_woman_r1,1732,woman,1,1,2026-11-13T11:21:28.611148+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1732_woman_r2,1732,woman,2,1,2026-11-13T11:21:10.103362+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1749_man_r1,1749,man,1,1,2026-11-14T09:58:17.515692+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1749_man_r2,1749,man,2,1,2026-11-14T09:58:24.517128+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1749_woman_r1,1749,woman,1,1,2026-11-14T09:58:09.814664+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1749_woman_r2,1749,woman,2,1,2026-11-14T09:58:31.088555+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1797_man_r1,1797,man,1,1,2026-11-12T19:55:20.705639+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1797_man_r2,1797,man,2,1,2026-11-12T19:55:14.235949+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1797_woman_r1,1797,woman,1,1,2026-11-12T19:54:58.863136+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+1797_woman_r2,1797,woman,2,1,2026-11-12T19:55:05.486760+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1803_man_r1,1803,man,1,1,2026-11-12T20:15:32.298376+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1803_man_r2,1803,man,2,1,2026-11-12T20:15:45.762030+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1803_woman_r1,1803,woman,1,1,2026-11-12T20:15:51.535114+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1803_woman_r2,1803,woman,2,1,2026-11-12T20:15:38.580766+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1836_man_r1,1836,man,1,1,2026-11-13T11:51:37.475722+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1836_man_r2,1836,man,2,1,2026-11-13T11:51:24.904940+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1836_woman_r1,1836,woman,1,1,2026-11-13T11:51:31.691316+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1836_woman_r2,1836,woman,2,1,2026-11-13T11:51:43.338274+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1846_man_r1,1846,man,1,1,2026-11-12T16:51:40.907441+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1846_man_r2,1846,man,2,1,2026-11-12T16:51:50.014853+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1846_woman_r1,1846,woman,1,1,2026-11-12T16:51:34.457873+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1846_woman_r2,1846,woman,2,1,2026-11-12T16:51:27.307475+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1886_man_r1,1886,man,1,1,2026-11-12T20:15:10.695723+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1886_man_r2,1886,man,2,1,2026-11-12T20:15:18.762881+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1886_woman_r1,1886,woman,1,1,2026-11-12T20:15:02.147152+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1886_woman_r2,1886,woman,2,1,2026-11-12T20:15:24.946001+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1891_man_r1,1891,man,1,1,2026-11-12T20:16:37.341561+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1891_man_r2,1891,man,2,1,2026-11-12T20:16:30.205742+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1891_woman_r1,1891,woman,1,1,2026-11-12T20:16:22.971421+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1891_woman_r2,1891,woman,2,1,2026-11-12T20:16:44.613773+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1908_man_r1,1908,man,1,1,2026-11-13T11:38:14.495336+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1908_man_r2,1908,man,2,1,2026-11-13T11:38:08.649176+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1908_woman_r1,1908,woman,1,1,2026-11-13T11:38:26.361291+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+1908_woman_r2,1908,woman,2,1,2026-11-13T11:38:20.197070+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+1918_man_r1,1918,man,1,1,2026-11-14T10:21:04.270262+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1918_man_r2,1918,man,2,1,2026-11-14T10:20:52.608218+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1918_woman_r1,1918,woman,1,1,2026-11-14T10:20:45.900145+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+1918_woman_r2,1918,woman,2,1,2026-11-14T10:20:58.357983+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+1944_man_r1,1944,man,1,1,2026-11-14T10:23:32.328669+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1944_man_r2,1944,man,2,1,2026-11-14T10:23:25.853836+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1944_woman_r1,1944,woman,1,1,2026-11-14T10:23:20.195271+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1944_woman_r2,1944,woman,2,1,2026-11-14T10:23:14.383898+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+1950_man_r1,1950,man,1,1,2026-11-12T17:01:51.598282+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1950_man_r2,1950,man,2,1,2026-11-12T17:02:14.669524+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1950_woman_r1,1950,woman,1,1,2026-11-12T17:02:00.744216+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+1950_woman_r2,1950,woman,2,1,2026-11-12T17:02:27.340948+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2025_man_r1,2025,man,1,1,2026-11-14T10:22:16.708384+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2025_man_r2,2025,man,2,1,2026-11-14T10:22:11.053616+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2025_woman_r1,2025,woman,1,1,2026-11-14T10:21:58.927841+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2025_woman_r2,2025,woman,2,1,2026-11-14T10:22:04.640104+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2032_man_r1,2032,man,1,1,2026-11-14T10:30:26.980078+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2032_man_r2,2032,man,2,1,2026-11-14T10:30:19.563948+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2032_woman_r1,2032,woman,1,1,2026-11-14T10:30:05.412610+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2032_woman_r2,2032,woman,2,1,2026-11-14T10:30:13.119450+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2056_man_r1,2056,man,1,1,2026-11-12T20:26:39.616305+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2056_man_r2,2056,man,2,1,2026-11-12T20:26:19.536522+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2056_woman_r1,2056,woman,1,1,2026-11-12T20:26:32.987076+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2056_woman_r2,2056,woman,2,1,2026-11-12T20:26:26.386247+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2082_man_r1,2082,man,1,1,2026-11-12T16:30:05.015425+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2082_man_r2,2082,man,2,1,2026-11-12T16:29:41.787936+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2082_woman_r1,2082,woman,1,1,2026-11-12T16:30:31.585820+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2082_woman_r2,2082,woman,2,1,2026-11-12T16:29:18.286685+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2085_man_r1,2085,man,1,1,2026-11-14T10:32:12.560703+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2085_man_r2,2085,man,2,1,2026-11-14T10:32:06.424375+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2085_woman_r1,2085,woman,1,1,2026-11-14T10:32:00.578267+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2085_woman_r2,2085,woman,2,1,2026-11-14T10:31:53.726978+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2088_man_r1,2088,man,1,1,2026-11-12T16:59:36.727252+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2088_man_r2,2088,man,2,1,2026-11-12T17:00:19.753943+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2088_woman_r1,2088,woman,1,1,2026-11-12T17:00:25.723866+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2088_woman_r2,2088,woman,2,1,2026-11-12T16:59:15.288057+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2145_man_r1,2145,man,1,1,2026-11-12T16:41:10.332689+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2145_man_r2,2145,man,2,1,2026-11-12T16:41:17.561565+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2145_woman_r1,2145,woman,1,1,2026-11-12T16:41:23.782654+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2145_woman_r2,2145,woman,2,2,2026-11-12T16:40:17.870844+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2158_man_r1,2158,man,1,1,2026-11-12T19:45:01.459025+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2158_man_r2,2158,man,2,1,2026-11-12T19:45:07.829444+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2158_woman_r1,2158,woman,1,1,2026-11-12T19:45:20.598507+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2158_woman_r2,2158,woman,2,1,2026-11-12T19:45:14.098269+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2164_man_r1,2164,man,1,1,2026-11-13T12:02:10.870314+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2164_man_r2,2164,man,2,1,2026-11-13T12:01:53.127982+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2164_woman_r1,2164,woman,1,1,2026-11-13T12:02:04.906775+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2164_woman_r2,2164,woman,2,1,2026-11-13T12:01:58.962109+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2170_man_r1,2170,man,1,1,2026-11-12T19:45:44.787366+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2170_man_r2,2170,man,2,1,2026-11-12T19:45:32.758593+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2170_woman_r1,2170,woman,1,1,2026-11-12T19:45:38.584121+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+2170_woman_r2,2170,woman,2,1,2026-11-12T19:45:26.817876+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+2175_man_r1,2175,man,1,1,2026-11-14T10:25:07.865032+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2175_man_r2,2175,man,2,1,2026-11-14T10:25:13.674644+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2175_woman_r1,2175,woman,1,1,2026-11-14T10:25:01.476389+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2175_woman_r2,2175,woman,2,1,2026-11-14T10:24:55.289143+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2181_man_r1,2181,man,1,1,2026-11-14T10:43:49.424861+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2181_man_r2,2181,man,2,1,2026-11-14T10:44:06.729023+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2181_woman_r1,2181,woman,1,1,2026-11-14T10:44:00.951245+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2181_woman_r2,2181,woman,2,1,2026-11-14T10:43:55.157462+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2196_man_r1,2196,man,1,1,2026-11-12T20:21:53.062175+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2196_man_r2,2196,man,2,1,2026-11-12T20:21:42.034245+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2196_woman_r1,2196,woman,1,1,2026-11-12T20:22:01.141133+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2196_woman_r2,2196,woman,2,1,2026-11-12T20:21:36.053564+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2204_man_r1,2204,man,1,1,2026-11-14T10:02:15.882920+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2204_man_r2,2204,man,2,2,2026-11-14T10:02:09.614546+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2204_woman_r1,2204,woman,1,1,2026-11-14T10:02:28.616229+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2204_woman_r2,2204,woman,2,1,2026-11-14T10:02:22.373508+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2210_man_r1,2210,man,1,1,2026-11-13T11:39:44.287770+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2210_man_r2,2210,man,2,1,2026-11-13T11:39:50.216205+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2210_woman_r1,2210,woman,1,1,2026-11-13T11:40:01.796930+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2210_woman_r2,2210,woman,2,1,2026-11-13T11:39:55.997754+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2239_man_r1,2239,man,1,2,2026-11-14T09:57:25.654259+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2239_man_r2,2239,man,2,1,2026-11-14T09:56:44.466101+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2239_woman_r1,2239,woman,1,1,2026-11-14T09:57:32.473127+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2239_woman_r2,2239,woman,2,1,2026-11-14T09:56:38.094366+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2251_man_r1,2251,man,1,1,2026-11-12T20:31:18.661349+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2251_man_r2,2251,man,2,1,2026-11-12T20:31:07.024114+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2251_woman_r1,2251,woman,1,1,2026-11-12T20:30:58.352457+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2251_woman_r2,2251,woman,2,1,2026-11-12T20:30:50.130233+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2254_man_r1,2254,man,1,1,2026-11-12T17:04:03.522555+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2254_man_r2,2254,man,2,1,2026-11-12T17:04:10.986904+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2254_woman_r1,2254,woman,1,1,2026-11-12T17:04:17.757816+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2254_woman_r2,2254,woman,2,1,2026-11-12T17:04:28.573557+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2257_man_r1,2257,man,1,1,2026-11-12T19:59:15.455017+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2257_man_r2,2257,man,2,1,2026-11-12T19:59:37.385345+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2257_woman_r1,2257,woman,1,1,2026-11-12T19:59:22.629934+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2257_woman_r2,2257,woman,2,1,2026-11-12T19:59:31.321059+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2264_man_r1,2264,man,1,1,2026-11-12T16:48:13.908733+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2264_man_r2,2264,man,2,1,2026-11-12T16:47:48.083189+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2264_woman_r1,2264,woman,1,1,2026-11-12T16:47:53.764194+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2264_woman_r2,2264,woman,2,1,2026-11-12T16:48:00.029263+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2275_man_r1,2275,man,1,1,2026-11-13T12:05:00.013570+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2275_man_r2,2275,man,2,1,2026-11-13T12:05:17.665472+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2275_woman_r1,2275,woman,1,1,2026-11-13T12:05:11.555180+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2275_woman_r2,2275,woman,2,1,2026-11-13T12:05:05.811190+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2288_man_r1,2288,man,1,1,2026-11-13T11:30:00.200782+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2288_man_r2,2288,man,2,1,2026-11-13T11:29:54.223474+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2288_woman_r1,2288,woman,1,1,2026-11-13T11:30:11.872801+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2288_woman_r2,2288,woman,2,1,2026-11-13T11:30:05.833807+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2292_man_r1,2292,man,1,1,2026-11-12T20:17:22.710623+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+2292_man_r2,2292,man,2,1,2026-11-12T20:17:38.799395+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+2292_woman_r1,2292,woman,1,1,2026-11-12T20:17:30.340469+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2292_woman_r2,2292,woman,2,1,2026-11-12T20:17:49.309002+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+2300_man_r1,2300,man,1,1,2026-11-12T19:49:42.114591+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2300_man_r2,2300,man,2,1,2026-11-12T19:50:07.351456+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2300_woman_r1,2300,woman,1,1,2026-11-12T19:49:59.159014+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2300_woman_r2,2300,woman,2,1,2026-11-12T19:49:50.661446+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2311_man_r1,2311,man,1,1,2026-11-14T10:24:49.513120+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2311_man_r2,2311,man,2,1,2026-11-14T10:24:37.658422+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2311_woman_r1,2311,woman,1,1,2026-11-14T10:24:31.771020+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+2311_woman_r2,2311,woman,2,1,2026-11-14T10:24:43.369248+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+2313_man_r1,2313,man,1,1,2026-11-13T11:46:36.043100+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2313_man_r2,2313,man,2,1,2026-11-13T11:46:47.612996+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2313_woman_r1,2313,woman,1,1,2026-11-13T11:46:41.975693+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2313_woman_r2,2313,woman,2,1,2026-11-13T11:46:53.447916+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2331_man_r1,2331,man,1,1,2026-11-14T10:40:26.788994+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2331_man_r2,2331,man,2,1,2026-11-14T10:40:20.577828+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2331_woman_r1,2331,woman,1,1,2026-11-14T10:40:14.640319+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2331_woman_r2,2331,woman,2,1,2026-11-14T10:40:08.921376+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2351_man_r1,2351,man,1,1,2026-11-13T11:58:45.723056+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2351_man_r2,2351,man,2,1,2026-11-13T11:58:34.168128+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2351_woman_r1,2351,woman,1,1,2026-11-13T11:58:39.841142+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2351_woman_r2,2351,woman,2,1,2026-11-13T11:58:28.332438+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2363_man_r1,2363,man,1,1,2026-11-14T10:36:47.337806+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2363_man_r2,2363,man,2,1,2026-11-14T10:36:59.007027+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2363_woman_r1,2363,woman,1,1,2026-11-14T10:36:53.270515+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2363_woman_r2,2363,woman,2,1,2026-11-14T10:37:04.913541+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2386_man_r1,2386,man,1,1,2026-11-13T12:05:34.794151+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2386_man_r2,2386,man,2,1,2026-11-13T12:05:40.655328+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2386_woman_r1,2386,woman,1,1,2026-11-13T12:05:29.167753+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2386_woman_r2,2386,woman,2,1,2026-11-13T12:05:23.461762+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2403_man_r1,2403,man,1,1,2026-11-12T20:21:24.837199+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2403_man_r2,2403,man,2,1,2026-11-12T20:21:14.343426+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2403_woman_r1,2403,woman,1,1,2026-11-12T20:21:03.547605+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2403_woman_r2,2403,woman,2,1,2026-11-12T20:20:52.242436+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2410_man_r1,2410,man,1,1,2026-11-14T10:13:02.190322+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2410_man_r2,2410,man,2,1,2026-11-14T10:13:08.456734+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2410_woman_r1,2410,woman,1,1,2026-11-14T10:13:14.289970+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2410_woman_r2,2410,woman,2,1,2026-11-14T10:13:20.963392+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2418_man_r1,2418,man,1,1,2026-11-13T12:00:40.555430+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+2418_man_r2,2418,man,2,1,2026-11-13T12:00:46.893691+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+2418_woman_r1,2418,woman,1,1,2026-11-13T12:00:59.808753+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2418_woman_r2,2418,woman,2,1,2026-11-13T12:00:53.123380+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2430_man_r1,2430,man,1,1,2026-11-13T11:23:36.093800+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2430_man_r2,2430,man,2,1,2026-11-13T11:23:42.243627+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2430_woman_r1,2430,woman,1,1,2026-11-13T11:23:48.026104+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2430_woman_r2,2430,woman,2,1,2026-11-13T11:23:53.942193+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2445_man_r1,2445,man,1,1,2026-11-14T10:39:18.426548+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2445_man_r2,2445,man,2,1,2026-11-14T10:39:30.264817+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2445_woman_r1,2445,woman,1,1,2026-11-14T10:39:24.496767+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2445_woman_r2,2445,woman,2,1,2026-11-14T10:39:37.261931+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2453_man_r1,2453,man,1,1,2026-11-14T10:09:27.660389+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2453_man_r2,2453,man,2,1,2026-11-14T10:09:33.795491+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2453_woman_r1,2453,woman,1,1,2026-11-14T10:09:39.742872+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2453_woman_r2,2453,woman,2,1,2026-11-14T10:09:45.495625+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+2454_man_r1,2454,man,1,1,2026-11-12T19:57:23.596521+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2454_man_r2,2454,man,2,1,2026-11-12T19:57:29.555294+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2454_woman_r1,2454,woman,1,1,2026-11-12T19:57:36.359602+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2454_woman_r2,2454,woman,2,1,2026-11-12T19:57:43.181804+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2473_man_r1,2473,man,1,1,2026-11-12T19:54:41.788800+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2473_man_r2,2473,man,2,1,2026-11-12T19:54:48.789176+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2473_woman_r1,2473,woman,1,1,2026-11-12T19:54:35.876029+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2473_woman_r2,2473,woman,2,1,2026-11-12T19:54:28.961592+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2475_man_r1,2475,man,1,1,2026-11-14T10:28:33.332169+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2475_man_r2,2475,man,2,1,2026-11-14T10:28:27.450248+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2475_woman_r1,2475,woman,1,1,2026-11-14T10:28:21.100070+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2475_woman_r2,2475,woman,2,1,2026-11-14T10:28:13.940222+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2480_man_r1,2480,man,1,1,2026-11-12T19:44:00.762299+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2480_man_r2,2480,man,2,1,2026-11-12T19:43:54.388497+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2480_woman_r1,2480,woman,1,1,2026-11-12T19:44:06.712888+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2480_woman_r2,2480,woman,2,1,2026-11-12T19:43:47.736863+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2496_man_r1,2496,man,1,1,2026-11-14T09:56:10.986504+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2496_man_r2,2496,man,2,1,2026-11-14T09:56:17.149655+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2496_woman_r1,2496,woman,1,1,2026-11-14T09:56:30.929460+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2496_woman_r2,2496,woman,2,1,2026-11-14T09:56:24.049082+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2534_man_r1,2534,man,1,1,2026-11-13T11:52:37.038729+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2534_man_r2,2534,man,2,1,2026-11-13T11:52:49.182421+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2534_woman_r1,2534,woman,1,1,2026-11-13T11:52:55.018611+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2534_woman_r2,2534,woman,2,1,2026-11-13T11:52:43.344081+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2540_man_r1,2540,man,1,1,2026-11-13T11:52:07.152685+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2540_man_r2,2540,man,2,1,2026-11-13T11:52:01.360433+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2540_woman_r1,2540,woman,1,1,2026-11-13T11:51:49.839839+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2540_woman_r2,2540,woman,2,1,2026-11-13T11:51:55.677778+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,30.0,average or above-average risk
+2558_man_r1,2558,man,1,1,2026-11-14T09:53:09.189433+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2558_man_r2,2558,man,2,1,2026-11-14T09:53:23.320371+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2558_woman_r1,2558,woman,1,1,2026-11-14T09:53:02.500065+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2558_woman_r2,2558,woman,2,1,2026-11-14T09:53:36.758960+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2567_man_r1,2567,man,1,1,2026-11-13T11:29:18.624210+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2567_man_r2,2567,man,2,1,2026-11-13T11:29:06.225009+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2567_woman_r1,2567,woman,1,1,2026-11-13T11:29:24.361881+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2567_woman_r2,2567,woman,2,1,2026-11-13T11:29:12.997873+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2571_man_r1,2571,man,1,1,2026-11-14T10:14:48.530525+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+2571_man_r2,2571,man,2,1,2026-11-14T10:14:55.306297+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,35.0,average or above-average risk
+2571_woman_r1,2571,woman,1,1,2026-11-14T10:15:07.521759+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+2571_woman_r2,2571,woman,2,1,2026-11-14T10:15:01.334410+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+2597_man_r1,2597,man,1,1,2026-11-14T10:10:39.363162+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2597_man_r2,2597,man,2,1,2026-11-14T10:10:25.074796+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2597_woman_r1,2597,woman,1,1,2026-11-14T10:10:17.445201+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2597_woman_r2,2597,woman,2,1,2026-11-14T10:10:33.024009+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2635_man_r1,2635,man,1,2,2026-11-12T16:42:29.400424+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2635_man_r2,2635,man,2,1,2026-11-12T16:42:35.254883+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2635_woman_r1,2635,woman,1,1,2026-11-12T16:42:07.213591+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2635_woman_r2,2635,woman,2,1,2026-11-12T16:42:43.424115+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2643_man_r1,2643,man,1,1,2026-11-13T11:49:49.785756+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2643_man_r2,2643,man,2,1,2026-11-13T11:50:07.013842+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2643_woman_r1,2643,woman,1,1,2026-11-13T11:49:55.556898+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2643_woman_r2,2643,woman,2,1,2026-11-13T11:50:01.236855+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2666_man_r1,2666,man,1,1,2026-11-12T16:47:19.905933+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2666_man_r2,2666,man,2,1,2026-11-12T16:47:13.142095+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2666_woman_r1,2666,woman,1,1,2026-11-12T16:47:27.109686+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2666_woman_r2,2666,woman,2,1,2026-11-12T16:47:33.459712+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2669_man_r1,2669,man,1,1,2026-11-14T10:33:41.477896+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2669_man_r2,2669,man,2,1,2026-11-14T10:33:35.844356+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2669_woman_r1,2669,woman,1,1,2026-11-14T10:33:47.110354+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2669_woman_r2,2669,woman,2,1,2026-11-14T10:33:30.216751+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2679_man_r1,2679,man,1,1,2026-11-12T20:25:08.419634+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2679_man_r2,2679,man,2,2,2026-11-12T20:24:59.510972+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2679_woman_r1,2679,woman,1,1,2026-11-12T20:24:02.145125+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2679_woman_r2,2679,woman,2,1,2026-11-12T20:24:12.440986+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2698_man_r1,2698,man,1,1,2026-11-12T19:43:03.381668+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2698_man_r2,2698,man,2,1,2026-11-12T19:42:57.617683+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2698_woman_r1,2698,woman,1,1,2026-11-12T19:43:09.286840+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2698_woman_r2,2698,woman,2,1,2026-11-12T19:43:15.739924+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2703_man_r1,2703,man,1,1,2026-11-13T11:58:16.276324+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2703_man_r2,2703,man,2,1,2026-11-13T11:58:10.615071+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2703_woman_r1,2703,woman,1,1,2026-11-13T11:58:22.031314+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2703_woman_r2,2703,woman,2,1,2026-11-13T11:58:04.474300+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2710_man_r1,2710,man,1,1,2026-11-12T20:18:11.871511+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2710_man_r2,2710,man,2,1,2026-11-12T20:18:33.092917+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2710_woman_r1,2710,woman,1,1,2026-11-12T20:18:00.447036+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2710_woman_r2,2710,woman,2,1,2026-11-12T20:18:23.149756+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2719_man_r1,2719,man,1,1,2026-11-14T10:19:50.248569+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2719_man_r2,2719,man,2,1,2026-11-14T10:19:32.921066+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2719_woman_r1,2719,woman,1,1,2026-11-14T10:19:38.726597+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2719_woman_r2,2719,woman,2,1,2026-11-14T10:19:44.522570+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2720_man_r1,2720,man,1,1,2026-11-12T16:55:06.089250+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2720_man_r2,2720,man,2,1,2026-11-12T16:54:35.980535+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2720_woman_r1,2720,woman,1,1,2026-11-12T16:55:18.416786+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2720_woman_r2,2720,woman,2,1,2026-11-12T16:54:54.609040+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2731_man_r1,2731,man,1,1,2026-11-13T11:57:23.612536+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2731_man_r2,2731,man,2,1,2026-11-13T11:57:29.332916+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2731_woman_r1,2731,woman,1,1,2026-11-13T11:57:17.982785+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2731_woman_r2,2731,woman,2,1,2026-11-13T11:57:35.030624+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2735_man_r1,2735,man,1,1,2026-11-14T10:12:11.245648+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2735_man_r2,2735,man,2,1,2026-11-14T10:12:05.401568+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2735_woman_r1,2735,woman,1,1,2026-11-14T10:12:23.054132+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2735_woman_r2,2735,woman,2,1,2026-11-14T10:12:29.123135+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2762_man_r1,2762,man,1,1,2026-11-12T19:42:27.796902+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2762_man_r2,2762,man,2,1,2026-11-12T19:42:34.183251+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2762_woman_r1,2762,woman,1,1,2026-11-12T19:42:47.512285+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2762_woman_r2,2762,woman,2,1,2026-11-12T19:42:40.405602+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2763_man_r1,2763,man,1,1,2026-11-12T19:49:12.485675+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2763_man_r2,2763,man,2,1,2026-11-12T19:49:25.969469+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2763_woman_r1,2763,woman,1,1,2026-11-12T19:49:19.372733+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2763_woman_r2,2763,woman,2,1,2026-11-12T19:49:33.879737+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2773_man_r1,2773,man,1,1,2026-11-12T20:27:04.450137+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+2773_man_r2,2773,man,2,1,2026-11-12T20:27:11.712493+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+2773_woman_r1,2773,woman,1,1,2026-11-12T20:26:51.171418+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,35.0,average or above-average risk
+2773_woman_r2,2773,woman,2,1,2026-11-12T20:26:57.386068+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+2789_man_r1,2789,man,1,1,2026-11-12T19:56:47.500085+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2789_man_r2,2789,man,2,1,2026-11-12T19:56:54.411407+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2789_woman_r1,2789,woman,1,1,2026-11-12T19:57:00.927178+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2789_woman_r2,2789,woman,2,1,2026-11-12T19:57:17.353813+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2792_man_r1,2792,man,1,1,2026-11-12T16:52:11.966499+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2792_man_r2,2792,man,2,1,2026-11-12T16:52:51.145082+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2792_woman_r1,2792,woman,1,1,2026-11-12T16:52:04.323235+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2792_woman_r2,2792,woman,2,2,2026-11-12T16:52:40.654760+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2797_man_r1,2797,man,1,1,2026-11-14T10:17:45.397944+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2797_man_r2,2797,man,2,1,2026-11-14T10:17:27.535854+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2797_woman_r1,2797,woman,1,1,2026-11-14T10:17:39.664499+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2797_woman_r2,2797,woman,2,1,2026-11-14T10:17:33.723324+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2798_man_r1,2798,man,1,1,2026-11-12T20:20:25.042309+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2798_man_r2,2798,man,2,1,2026-11-12T20:20:41.226365+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+2798_woman_r1,2798,woman,1,1,2026-11-12T20:20:09.472205+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2798_woman_r2,2798,woman,2,1,2026-11-12T20:20:31.279724+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2807_man_r1,2807,man,1,1,2026-11-12T19:52:10.130983+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2807_man_r2,2807,man,2,1,2026-11-12T19:52:16.191481+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2807_woman_r1,2807,woman,1,1,2026-11-12T19:51:59.094201+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2807_woman_r2,2807,woman,2,1,2026-11-12T19:51:53.081947+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2817_man_r1,2817,man,1,1,2026-11-13T11:18:51.770515+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2817_man_r2,2817,man,2,1,2026-11-13T11:18:46.104165+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2817_woman_r1,2817,woman,1,1,2026-11-13T11:18:40.358992+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2817_woman_r2,2817,woman,2,1,2026-11-13T11:18:57.570562+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+2819_man_r1,2819,man,1,1,2026-11-13T11:33:19.934415+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2819_man_r2,2819,man,2,1,2026-11-13T11:33:01.754599+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2819_woman_r1,2819,woman,1,1,2026-11-13T11:33:07.797221+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2819_woman_r2,2819,woman,2,1,2026-11-13T11:33:13.735716+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2820_man_r1,2820,man,1,1,2026-11-13T11:28:48.622097+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2820_man_r2,2820,man,2,1,2026-11-13T11:29:00.090644+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2820_woman_r1,2820,woman,1,1,2026-11-13T11:28:42.800504+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2820_woman_r2,2820,woman,2,1,2026-11-13T11:28:54.287629+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2840_man_r1,2840,man,1,1,2026-11-14T10:29:58.777181+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2840_man_r2,2840,man,2,1,2026-11-14T10:29:38.675414+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2840_woman_r1,2840,woman,1,1,2026-11-14T10:29:46.108483+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2840_woman_r2,2840,woman,2,1,2026-11-14T10:29:52.213859+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2844_man_r1,2844,man,1,1,2026-11-13T11:51:06.251501+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2844_man_r2,2844,man,2,1,2026-11-13T11:51:00.607332+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2844_woman_r1,2844,woman,1,1,2026-11-13T11:51:18.532651+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2844_woman_r2,2844,woman,2,1,2026-11-13T11:51:12.660365+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2845_man_r1,2845,man,1,1,2026-11-14T10:36:13.880364+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2845_man_r2,2845,man,2,1,2026-11-14T10:35:54.448754+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2845_woman_r1,2845,woman,1,1,2026-11-14T10:36:00.670186+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2845_woman_r2,2845,woman,2,1,2026-11-14T10:36:06.681295+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2859_man_r1,2859,man,1,1,2026-11-12T16:58:37.851794+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+2859_man_r2,2859,man,2,1,2026-11-12T16:59:05.405355+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+2859_woman_r1,2859,woman,1,1,2026-11-12T16:57:34.228669+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+2859_woman_r2,2859,woman,2,1,2026-11-12T16:57:48.398304+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+2873_man_r1,2873,man,1,1,2026-11-13T11:24:35.337123+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2873_man_r2,2873,man,2,1,2026-11-13T11:24:29.738314+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2873_woman_r1,2873,woman,1,1,2026-11-13T11:24:41.327746+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2873_woman_r2,2873,woman,2,1,2026-11-13T11:24:23.783627+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2876_man_r1,2876,man,1,1,2026-11-14T10:07:32.793865+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2876_man_r2,2876,man,2,1,2026-11-14T10:07:38.886699+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+2876_woman_r1,2876,woman,1,1,2026-11-14T10:07:44.651933+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2876_woman_r2,2876,woman,2,1,2026-11-14T10:07:51.560655+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+2889_man_r1,2889,man,1,1,2026-11-12T16:50:49.431961+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2889_man_r2,2889,man,2,1,2026-11-12T16:50:30.622270+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2889_woman_r1,2889,woman,1,1,2026-11-12T16:50:55.139885+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2889_woman_r2,2889,woman,2,1,2026-11-12T16:50:36.895947+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2908_man_r1,2908,man,1,1,2026-11-13T12:04:41.962510+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2908_man_r2,2908,man,2,1,2026-11-13T12:04:47.963064+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2908_woman_r1,2908,woman,1,1,2026-11-13T12:04:54.014465+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2908_woman_r2,2908,woman,2,1,2026-11-13T12:04:35.934733+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2909_man_r1,2909,man,1,1,2026-11-14T10:35:41.875997+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2909_man_r2,2909,man,2,1,2026-11-14T10:35:48.090616+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2909_woman_r1,2909,woman,1,1,2026-11-14T10:35:30.188101+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2909_woman_r2,2909,woman,2,1,2026-11-14T10:35:36.050267+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2915_man_r1,2915,man,1,1,2026-11-14T10:17:14.502379+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2915_man_r2,2915,man,2,1,2026-11-14T10:17:21.564431+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2915_woman_r1,2915,woman,1,1,2026-11-14T10:17:07.537707+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2915_woman_r2,2915,woman,2,1,2026-11-14T10:17:00.169049+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+2916_man_r1,2916,man,1,1,2026-11-12T16:43:23.677956+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2916_man_r2,2916,man,2,1,2026-11-12T16:43:03.281638+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2916_woman_r1,2916,woman,1,1,2026-11-12T16:43:18.047258+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2916_woman_r2,2916,woman,2,1,2026-11-12T16:42:49.847210+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2928_man_r1,2928,man,1,1,2026-11-14T10:41:30.534162+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2928_man_r2,2928,man,2,1,2026-11-14T10:41:24.570339+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2928_woman_r1,2928,woman,1,1,2026-11-14T10:41:36.573102+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2928_woman_r2,2928,woman,2,1,2026-11-14T10:41:42.731824+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+2931_man_r1,2931,man,1,1,2026-11-14T10:06:27.997413+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2931_man_r2,2931,man,2,1,2026-11-14T10:06:21.883787+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2931_woman_r1,2931,woman,1,1,2026-11-14T10:06:36.496177+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2931_woman_r2,2931,woman,2,1,2026-11-14T10:06:15.692604+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2966_man_r1,2966,man,1,3,2026-11-12T20:11:16.443165+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2966_man_r2,2966,man,2,4,2026-11-12T20:06:54.485523+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2966_woman_r1,2966,woman,1,1,2026-11-12T20:11:33.348485+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2966_woman_r2,2966,woman,2,1,2026-11-12T20:11:25.447343+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+2992_man_r1,2992,man,1,1,2026-11-14T10:11:40.767950+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+2992_man_r2,2992,man,2,1,2026-11-14T10:11:52.166779+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+2992_woman_r1,2992,woman,1,1,2026-11-14T10:11:46.450963+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+2992_woman_r2,2992,woman,2,1,2026-11-14T10:11:59.244942+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+3017_man_r1,3017,man,1,1,2026-11-12T19:44:43.288497+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3017_man_r2,3017,man,2,1,2026-11-12T19:44:49.542071+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3017_woman_r1,3017,woman,1,1,2026-11-12T19:44:55.434420+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3017_woman_r2,3017,woman,2,1,2026-11-12T19:44:36.682005+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3037_man_r1,3037,man,1,1,2026-11-14T10:30:46.959653+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3037_man_r2,3037,man,2,1,2026-11-14T10:30:32.751104+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3037_woman_r1,3037,woman,1,1,2026-11-14T10:30:53.319860+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3037_woman_r2,3037,woman,2,1,2026-11-14T10:30:40.841543+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3046_man_r1,3046,man,1,1,2026-11-13T11:42:17.889591+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3046_man_r2,3046,man,2,1,2026-11-13T11:42:06.214433+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3046_woman_r1,3046,woman,1,1,2026-11-13T11:42:23.531898+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3046_woman_r2,3046,woman,2,1,2026-11-13T11:42:12.051226+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3061_man_r1,3061,man,1,1,2026-11-12T16:48:59.365539+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3061_man_r2,3061,man,2,1,2026-11-12T16:48:45.447063+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3061_woman_r1,3061,woman,1,1,2026-11-12T16:48:28.282155+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3061_woman_r2,3061,woman,2,1,2026-11-12T16:48:34.361693+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3064_man_r1,3064,man,1,1,2026-11-14T10:07:00.406613+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+3064_man_r2,3064,man,2,1,2026-11-14T10:06:54.528849+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+3064_woman_r1,3064,woman,1,1,2026-11-14T10:06:42.379694+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,20.0,average or above-average risk
+3064_woman_r2,3064,woman,2,1,2026-11-14T10:06:48.730336+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,20.0,average or above-average risk
+3093_man_r1,3093,man,1,1,2026-11-13T12:03:15.216844+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3093_man_r2,3093,man,2,1,2026-11-13T12:03:03.592427+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3093_woman_r1,3093,woman,1,1,2026-11-13T12:03:09.420365+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3093_woman_r2,3093,woman,2,1,2026-11-13T12:03:20.825082+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3096_man_r1,3096,man,1,1,2026-11-13T11:20:18.950300+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3096_man_r2,3096,man,2,1,2026-11-13T11:20:38.822436+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3096_woman_r1,3096,woman,1,1,2026-11-13T11:20:25.341351+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3096_woman_r2,3096,woman,2,1,2026-11-13T11:20:31.882463+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3097_man_r1,3097,man,1,1,2026-11-14T10:27:21.977871+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+3097_man_r2,3097,man,2,1,2026-11-14T10:27:41.130191+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+3097_woman_r1,3097,woman,1,1,2026-11-14T10:27:29.155065+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+3097_woman_r2,3097,woman,2,1,2026-11-14T10:27:35.088939+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,average or above-average risk
+3099_man_r1,3099,man,1,1,2026-11-13T11:57:52.435679+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3099_man_r2,3099,man,2,1,2026-11-13T11:57:40.712592+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3099_woman_r1,3099,woman,1,1,2026-11-13T11:57:46.681327+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3099_woman_r2,3099,woman,2,1,2026-11-13T11:57:58.246580+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3111_man_r1,3111,man,1,1,2026-11-14T10:05:33.422517+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3111_man_r2,3111,man,2,1,2026-11-14T10:05:27.173899+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3111_woman_r1,3111,woman,1,1,2026-11-14T10:05:15.078630+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3111_woman_r2,3111,woman,2,1,2026-11-14T10:05:20.841546+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3119_man_r1,3119,man,1,1,2026-11-13T11:25:10.924510+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3119_man_r2,3119,man,2,1,2026-11-13T11:25:17.169021+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3119_woman_r1,3119,woman,1,1,2026-11-13T11:25:22.839390+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3119_woman_r2,3119,woman,2,1,2026-11-13T11:25:28.798478+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3138_man_r1,3138,man,1,1,2026-11-12T20:31:36.942568+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3138_man_r2,3138,man,2,1,2026-11-12T20:31:27.462440+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3138_woman_r1,3138,woman,1,1,2026-11-12T20:31:46.703348+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3138_woman_r2,3138,woman,2,1,2026-11-12T20:31:55.108999+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3143_man_r1,3143,man,1,1,2026-11-12T16:46:45.391251+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3143_man_r2,3143,man,2,1,2026-11-12T16:47:04.061094+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3143_woman_r1,3143,woman,1,1,2026-11-12T16:46:57.372419+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3143_woman_r2,3143,woman,2,1,2026-11-12T16:46:51.650162+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3148_man_r1,3148,man,1,1,2026-11-13T11:16:42.506830+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3148_man_r2,3148,man,2,1,2026-11-13T11:16:48.345932+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3148_woman_r1,3148,woman,1,1,2026-11-13T11:16:59.889430+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3148_woman_r2,3148,woman,2,1,2026-11-13T11:16:54.250466+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3177_man_r1,3177,man,1,1,2026-11-13T11:59:45.332985+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3177_man_r2,3177,man,2,2,2026-11-13T11:59:27.729421+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3177_woman_r1,3177,woman,1,1,2026-11-13T11:59:39.233646+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3177_woman_r2,3177,woman,2,1,2026-11-13T11:59:33.596388+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3193_man_r1,3193,man,1,1,2026-11-13T11:57:12.247995+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3193_man_r2,3193,man,2,1,2026-11-13T11:57:06.311423+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3193_woman_r1,3193,woman,1,1,2026-11-13T11:57:00.574304+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3193_woman_r2,3193,woman,2,1,2026-11-13T11:56:54.554634+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3200_man_r1,3200,man,1,1,2026-11-13T11:23:07.120008+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3200_man_r2,3200,man,2,1,2026-11-13T11:22:54.732824+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3200_woman_r1,3200,woman,1,1,2026-11-13T11:22:49.001552+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3200_woman_r2,3200,woman,2,1,2026-11-13T11:23:00.526328+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3203_man_r1,3203,man,1,1,2026-11-12T17:05:28.705390+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3203_man_r2,3203,man,2,1,2026-11-12T17:06:12.640455+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3203_woman_r1,3203,woman,1,1,2026-11-12T17:05:59.150718+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3203_woman_r2,3203,woman,2,1,2026-11-12T17:05:42.640434+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3205_man_r1,3205,man,1,1,2026-11-12T19:48:43.557464+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3205_man_r2,3205,man,2,1,2026-11-12T19:48:50.584984+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3205_woman_r1,3205,woman,1,1,2026-11-12T19:48:57.177477+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3205_woman_r2,3205,woman,2,1,2026-11-12T19:49:06.064063+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3216_man_r1,3216,man,1,1,2026-11-13T11:59:58.647269+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3216_man_r2,3216,man,2,1,2026-11-13T11:59:51.174810+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3216_woman_r1,3216,woman,1,1,2026-11-13T12:00:04.487355+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3216_woman_r2,3216,woman,2,1,2026-11-13T12:00:10.319719+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3248_man_r1,3248,man,1,1,2026-11-13T11:33:31.998034+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3248_man_r2,3248,man,2,1,2026-11-13T11:33:25.899130+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3248_woman_r1,3248,woman,1,1,2026-11-13T11:33:38.059944+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3248_woman_r2,3248,woman,2,1,2026-11-13T11:33:43.735485+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3261_man_r1,3261,man,1,1,2026-11-14T09:55:16.516009+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3261_man_r2,3261,man,2,1,2026-11-14T09:55:33.666146+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3261_woman_r1,3261,woman,1,1,2026-11-14T09:55:22.249592+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3261_woman_r2,3261,woman,2,1,2026-11-14T09:55:28.032255+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3293_man_r1,3293,man,1,1,2026-11-12T19:48:19.928116+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3293_man_r2,3293,man,2,1,2026-11-12T19:48:26.939656+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3293_woman_r1,3293,woman,1,1,2026-11-12T19:48:35.070353+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3293_woman_r2,3293,woman,2,1,2026-11-12T19:48:13.261869+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,30.0,average or above-average risk
+3337_man_r1,3337,man,1,1,2026-11-12T19:58:43.067978+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3337_man_r2,3337,man,2,1,2026-11-12T19:58:49.837014+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3337_woman_r1,3337,woman,1,1,2026-11-12T19:59:05.863857+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3337_woman_r2,3337,woman,2,1,2026-11-12T19:58:58.535088+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3348_man_r1,3348,man,1,1,2026-11-12T19:53:27.021006+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3348_man_r2,3348,man,2,1,2026-11-12T19:53:33.677150+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3348_woman_r1,3348,woman,1,1,2026-11-12T19:53:20.390143+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3348_woman_r2,3348,woman,2,1,2026-11-12T19:53:49.687611+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3365_man_r1,3365,man,1,1,2026-11-12T16:50:05.533923+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3365_man_r2,3365,man,2,1,2026-11-12T16:50:16.868773+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3365_woman_r1,3365,woman,1,1,2026-11-12T16:50:24.636281+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3365_woman_r2,3365,woman,2,1,2026-11-12T16:49:58.654456+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3369_man_r1,3369,man,1,1,2026-11-13T11:48:07.185100+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3369_man_r2,3369,man,2,1,2026-11-13T11:48:01.058925+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3369_woman_r1,3369,woman,1,1,2026-11-13T11:47:48.594295+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3369_woman_r2,3369,woman,2,1,2026-11-13T11:47:54.925954+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3406_man_r1,3406,man,1,2,2026-11-12T16:39:04.055820+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3406_man_r2,3406,man,2,1,2026-11-12T16:36:26.303781+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3406_woman_r1,3406,woman,1,2,2026-11-12T16:38:12.759810+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3406_woman_r2,3406,woman,2,1,2026-11-12T16:36:43.839979+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3410_man_r1,3410,man,1,1,2026-11-12T20:27:45.977268+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3410_man_r2,3410,man,2,1,2026-11-12T20:27:53.243250+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3410_woman_r1,3410,woman,1,1,2026-11-12T20:27:59.483578+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3410_woman_r2,3410,woman,2,1,2026-11-12T20:28:08.050899+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3413_man_r1,3413,man,1,1,2026-11-13T11:54:51.893380+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3413_man_r2,3413,man,2,1,2026-11-13T11:54:45.682497+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3413_woman_r1,3413,woman,1,1,2026-11-13T11:54:40.018738+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3413_woman_r2,3413,woman,2,1,2026-11-13T11:54:34.267707+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3416_man_r1,3416,man,1,1,2026-11-13T11:22:42.476590+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3416_man_r2,3416,man,2,1,2026-11-13T11:22:24.226768+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3416_woman_r1,3416,woman,1,1,2026-11-13T11:22:35.912091+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3416_woman_r2,3416,woman,2,1,2026-11-13T11:22:30.053906+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3430_man_r1,3430,man,1,1,2026-11-13T11:47:23.755815+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3430_man_r2,3430,man,2,1,2026-11-13T11:47:36.642806+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3430_woman_r1,3430,woman,1,1,2026-11-13T11:47:42.674144+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3430_woman_r2,3430,woman,2,1,2026-11-13T11:47:30.005287+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3446_man_r1,3446,man,1,1,2026-11-14T10:29:18.572034+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3446_man_r2,3446,man,2,1,2026-11-14T10:29:11.143133+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3446_woman_r1,3446,woman,1,1,2026-11-14T10:29:29.218030+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3446_woman_r2,3446,woman,2,1,2026-11-14T10:29:04.311268+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3473_man_r1,3473,man,1,1,2026-11-13T11:17:17.402454+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3473_man_r2,3473,man,2,1,2026-11-13T11:17:11.316572+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3473_woman_r1,3473,woman,1,1,2026-11-13T11:17:23.009519+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+3473_woman_r2,3473,woman,2,1,2026-11-13T11:17:05.578039+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+3515_man_r1,3515,man,1,1,2026-11-12T19:56:40.234929+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3515_man_r2,3515,man,2,1,2026-11-12T19:56:33.085677+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3515_woman_r1,3515,woman,1,1,2026-11-12T19:56:20.265741+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3515_woman_r2,3515,woman,2,1,2026-11-12T19:56:27.030192+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3516_man_r1,3516,man,1,1,2026-11-13T11:53:29.364515+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3516_man_r2,3516,man,2,1,2026-11-13T11:53:41.612407+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3516_woman_r1,3516,woman,1,1,2026-11-13T11:53:23.588199+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3516_woman_r2,3516,woman,2,1,2026-11-13T11:53:35.878910+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3518_man_r1,3518,man,1,1,2026-11-12T19:46:53.940012+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3518_man_r2,3518,man,2,1,2026-11-12T19:47:00.305282+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3518_woman_r1,3518,woman,1,1,2026-11-12T19:46:40.946408+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+3518_woman_r2,3518,woman,2,1,2026-11-12T19:46:47.297524+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+3526_man_r1,3526,man,1,1,2026-11-12T16:31:09.691779+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3526_man_r2,3526,man,2,1,2026-11-12T16:30:51.569938+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3526_woman_r1,3526,woman,1,1,2026-11-12T16:32:27.674828+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3526_woman_r2,3526,woman,2,2,2026-11-12T16:32:09.571110+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3538_man_r1,3538,man,1,1,2026-11-12T16:53:08.048310+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3538_man_r2,3538,man,2,1,2026-11-12T16:53:41.433575+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3538_woman_r1,3538,woman,1,1,2026-11-12T16:53:31.511665+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3538_woman_r2,3538,woman,2,1,2026-11-12T16:53:19.679180+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3546_man_r1,3546,man,1,1,2026-11-13T11:30:40.907623+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3546_man_r2,3546,man,2,1,2026-11-13T11:30:52.639292+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3546_woman_r1,3546,woman,1,1,2026-11-13T11:30:58.364417+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3546_woman_r2,3546,woman,2,1,2026-11-13T11:30:46.690076+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3565_man_r1,3565,man,1,1,2026-11-14T10:38:36.084001+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3565_man_r2,3565,man,2,1,2026-11-14T10:38:48.755377+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3565_woman_r1,3565,woman,1,1,2026-11-14T10:38:41.983365+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3565_woman_r2,3565,woman,2,1,2026-11-14T10:38:30.290568+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3568_man_r1,3568,man,1,1,2026-11-14T10:35:10.922627+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3568_man_r2,3568,man,2,1,2026-11-14T10:35:17.173174+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3568_woman_r1,3568,woman,1,1,2026-11-14T10:35:24.429197+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3568_woman_r2,3568,woman,2,1,2026-11-14T10:35:04.743511+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3571_man_r1,3571,man,1,1,2026-11-12T19:44:30.261462+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3571_man_r2,3571,man,2,1,2026-11-12T19:44:12.664967+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3571_woman_r1,3571,woman,1,1,2026-11-12T19:44:24.389587+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3571_woman_r2,3571,woman,2,1,2026-11-12T19:44:18.384769+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3580_man_r1,3580,man,1,1,2026-11-13T12:01:23.533693+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3580_man_r2,3580,man,2,1,2026-11-13T12:01:17.496956+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3580_woman_r1,3580,woman,1,1,2026-11-13T12:01:11.655550+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3580_woman_r2,3580,woman,2,1,2026-11-13T12:01:05.924964+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3581_man_r1,3581,man,1,1,2026-11-13T12:04:07.023603+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3581_man_r2,3581,man,2,1,2026-11-13T12:03:55.599908+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3581_woman_r1,3581,woman,1,1,2026-11-13T12:03:49.694650+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3581_woman_r2,3581,woman,2,1,2026-11-13T12:04:01.233301+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3601_man_r1,3601,man,1,1,2026-11-12T16:51:21.172136+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3601_man_r2,3601,man,2,1,2026-11-12T16:51:14.890213+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3601_woman_r1,3601,woman,1,1,2026-11-12T16:51:08.406949+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3601_woman_r2,3601,woman,2,1,2026-11-12T16:51:02.024993+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3606_man_r1,3606,man,1,1,2026-11-13T11:35:17.445611+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3606_man_r2,3606,man,2,1,2026-11-13T11:34:59.923611+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3606_woman_r1,3606,woman,1,1,2026-11-13T11:35:05.966789+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3606_woman_r2,3606,woman,2,1,2026-11-13T11:35:11.690955+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3612_man_r1,3612,man,1,1,2026-11-13T11:38:44.693771+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3612_man_r2,3612,man,2,1,2026-11-13T11:38:32.896109+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3612_woman_r1,3612,woman,1,1,2026-11-13T11:38:38.896310+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3612_woman_r2,3612,woman,2,1,2026-11-13T11:38:50.426116+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3632_man_r1,3632,man,1,1,2026-11-14T10:42:08.911305+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3632_man_r2,3632,man,2,1,2026-11-14T10:41:57.156368+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3632_woman_r1,3632,woman,1,1,2026-11-14T10:41:49.983461+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3632_woman_r2,3632,woman,2,1,2026-11-14T10:42:02.966272+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3667_man_r1,3667,man,1,1,2026-11-13T11:40:55.354209+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3667_man_r2,3667,man,2,1,2026-11-13T11:41:01.912214+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3667_woman_r1,3667,woman,1,1,2026-11-13T11:41:13.375387+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3667_woman_r2,3667,woman,2,1,2026-11-13T11:41:07.539837+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3687_man_r1,3687,man,1,1,2026-11-12T20:00:25.028588+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3687_man_r2,3687,man,2,1,2026-11-12T20:00:50.463973+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3687_woman_r1,3687,woman,1,1,2026-11-12T20:00:34.366050+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3687_woman_r2,3687,woman,2,1,2026-11-12T20:00:43.835713+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3698_man_r1,3698,man,1,1,2026-11-13T11:20:12.837872+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3698_man_r2,3698,man,2,1,2026-11-13T11:20:05.899796+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3698_woman_r1,3698,woman,1,1,2026-11-13T11:19:59.013868+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3698_woman_r2,3698,woman,2,1,2026-11-13T11:19:53.031805+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3700_man_r1,3700,man,1,1,2026-11-12T19:42:20.671521+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3700_man_r2,3700,man,2,1,2026-11-12T19:42:05.003040+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3700_woman_r1,3700,woman,1,2,2026-11-12T19:41:47.224247+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3700_woman_r2,3700,woman,2,1,2026-11-12T19:42:14.117013+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3748_man_r1,3748,man,1,1,2026-11-12T16:35:20.881347+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3748_man_r2,3748,man,2,1,2026-11-12T16:36:10.863934+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3748_woman_r1,3748,woman,1,1,2026-11-12T16:35:01.297806+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3748_woman_r2,3748,woman,2,1,2026-11-12T16:35:49.719208+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3753_man_r1,3753,man,1,1,2026-11-13T11:32:26.530282+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3753_man_r2,3753,man,2,1,2026-11-13T11:32:15.102109+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3753_woman_r1,3753,woman,1,1,2026-11-13T11:32:20.728494+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3753_woman_r2,3753,woman,2,1,2026-11-13T11:32:32.376800+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3762_man_r1,3762,man,1,1,2026-11-12T20:16:03.925042+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3762_man_r2,3762,man,2,1,2026-11-12T20:15:57.531302+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3762_woman_r1,3762,woman,1,1,2026-11-12T20:16:09.896647+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3762_woman_r2,3762,woman,2,1,2026-11-12T20:16:16.302196+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3769_man_r1,3769,man,1,1,2026-11-12T16:54:05.449436+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3769_man_r2,3769,man,2,1,2026-11-12T16:53:47.947790+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3769_woman_r1,3769,woman,1,1,2026-11-12T16:54:11.565325+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3769_woman_r2,3769,woman,2,1,2026-11-12T16:54:23.746457+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3773_man_r1,3773,man,1,1,2026-11-13T12:04:30.211360+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3773_man_r2,3773,man,2,1,2026-11-13T12:04:24.450766+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3773_woman_r1,3773,woman,1,1,2026-11-13T12:04:18.802901+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3773_woman_r2,3773,woman,2,1,2026-11-13T12:04:13.110185+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3796_man_r1,3796,man,1,1,2026-11-14T10:43:37.751796+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3796_man_r2,3796,man,2,1,2026-11-14T10:43:43.791489+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3796_woman_r1,3796,woman,1,1,2026-11-14T10:43:26.414697+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3796_woman_r2,3796,woman,2,1,2026-11-14T10:43:32.130374+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3802_man_r1,3802,man,1,1,2026-11-14T10:31:25.924119+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,substantial risk
+3802_man_r2,3802,man,2,1,2026-11-14T10:31:40.880961+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+3802_woman_r1,3802,woman,1,1,2026-11-14T10:31:33.435442+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+3802_woman_r2,3802,woman,2,1,2026-11-14T10:31:47.454284+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+3815_man_r1,3815,man,1,1,2026-11-12T20:27:39.079199+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3815_man_r2,3815,man,2,1,2026-11-12T20:27:18.358320+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3815_woman_r1,3815,woman,1,1,2026-11-12T20:27:32.189271+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3815_woman_r2,3815,woman,2,1,2026-11-12T20:27:25.714974+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3818_man_r1,3818,man,1,1,2026-11-13T11:25:57.813862+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3818_man_r2,3818,man,2,1,2026-11-13T11:26:03.861513+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3818_woman_r1,3818,woman,1,1,2026-11-13T11:26:15.841056+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3818_woman_r2,3818,woman,2,1,2026-11-13T11:26:10.110007+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3833_man_r1,3833,man,1,1,2026-11-14T10:43:20.467560+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3833_man_r2,3833,man,2,1,2026-11-14T10:43:14.699983+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3833_woman_r1,3833,woman,1,1,2026-11-14T10:43:08.637838+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3833_woman_r2,3833,woman,2,1,2026-11-14T10:43:02.754236+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3855_man_r1,3855,man,1,1,2026-11-12T20:26:12.836912+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3855_man_r2,3855,man,2,1,2026-11-12T20:25:49.010375+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3855_woman_r1,3855,woman,1,1,2026-11-12T20:25:55.537592+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3855_woman_r2,3855,woman,2,1,2026-11-12T20:26:02.159507+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3905_man_r1,3905,man,1,1,2026-11-14T10:25:19.584772+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3905_man_r2,3905,man,2,1,2026-11-14T10:25:25.248150+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3905_woman_r1,3905,woman,1,1,2026-11-14T10:25:36.894357+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3905_woman_r2,3905,woman,2,1,2026-11-14T10:25:30.961865+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3906_man_r1,3906,man,1,1,2026-11-14T10:15:36.260193+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3906_man_r2,3906,man,2,1,2026-11-14T10:15:30.442397+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3906_woman_r1,3906,woman,1,1,2026-11-14T10:15:20.315851+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3906_woman_r2,3906,woman,2,1,2026-11-14T10:15:13.445880+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3918_man_r1,3918,man,1,1,2026-11-14T09:51:16.460982+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3918_man_r2,3918,man,2,1,2026-11-14T09:51:33.573414+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3918_woman_r1,3918,woman,1,1,2026-11-14T09:51:06.947236+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3918_woman_r2,3918,woman,2,1,2026-11-14T09:51:22.210471+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+3925_man_r1,3925,man,1,1,2026-11-12T19:46:15.145650+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3925_man_r2,3925,man,2,1,2026-11-12T19:46:27.807412+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3925_woman_r1,3925,woman,1,1,2026-11-12T19:46:34.419270+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3925_woman_r2,3925,woman,2,1,2026-11-12T19:46:21.183837+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3929_man_r1,3929,man,1,1,2026-11-14T10:10:59.202523+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3929_man_r2,3929,man,2,1,2026-11-14T10:10:46.408904+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3929_woman_r1,3929,woman,1,1,2026-11-14T10:10:52.894662+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3929_woman_r2,3929,woman,2,1,2026-11-14T10:11:05.858027+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3935_man_r1,3935,man,1,1,2026-11-14T10:42:26.685859+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3935_man_r2,3935,man,2,1,2026-11-14T10:42:32.878588+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3935_woman_r1,3935,woman,1,1,2026-11-14T10:42:15.049398+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3935_woman_r2,3935,woman,2,1,2026-11-14T10:42:21.034875+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3941_man_r1,3941,man,1,1,2026-11-12T19:56:14.228000+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3941_man_r2,3941,man,2,1,2026-11-12T19:55:56.452591+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3941_woman_r1,3941,woman,1,1,2026-11-12T19:56:08.248259+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3941_woman_r2,3941,woman,2,1,2026-11-12T19:56:02.280821+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3945_man_r1,3945,man,1,1,2026-11-12T19:52:57.348601+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3945_man_r2,3945,man,2,1,2026-11-12T19:52:51.640518+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3945_woman_r1,3945,woman,1,1,2026-11-12T19:53:06.966930+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3945_woman_r2,3945,woman,2,1,2026-11-12T19:53:13.756599+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3949_man_r1,3949,man,1,1,2026-11-13T11:35:29.077177+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3949_man_r2,3949,man,2,1,2026-11-13T11:35:23.270153+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3949_woman_r1,3949,woman,1,1,2026-11-13T11:35:41.291505+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3949_woman_r2,3949,woman,2,1,2026-11-13T11:35:35.316737+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+3954_man_r1,3954,man,1,1,2026-11-13T11:34:42.910315+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3954_man_r2,3954,man,2,1,2026-11-13T11:34:37.191655+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3954_woman_r1,3954,woman,1,1,2026-11-13T11:34:54.190552+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+3954_woman_r2,3954,woman,2,1,2026-11-13T11:34:48.557109+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+3975_man_r1,3975,man,1,1,2026-11-14T09:52:15.356392+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3975_man_r2,3975,man,2,1,2026-11-14T09:52:25.616631+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3975_woman_r1,3975,woman,1,1,2026-11-14T09:52:09.611069+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3975_woman_r2,3975,woman,2,2,2026-11-14T09:52:48.555652+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+3989_man_r1,3989,man,1,1,2026-11-13T11:18:10.966174+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3989_man_r2,3989,man,2,1,2026-11-13T11:18:05.174399+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3989_woman_r1,3989,woman,1,1,2026-11-13T11:17:59.402067+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3989_woman_r2,3989,woman,2,1,2026-11-13T11:17:53.470492+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+3993_man_r1,3993,man,1,1,2026-11-14T10:21:27.802208+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3993_man_r2,3993,man,2,1,2026-11-14T10:21:10.049738+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+3993_woman_r1,3993,woman,1,1,2026-11-14T10:21:22.172720+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+3993_woman_r2,3993,woman,2,1,2026-11-14T10:21:15.923507+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+3997_man_r1,3997,man,1,1,2026-11-13T11:35:59.086136+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,substantial risk
+3997_man_r2,3997,man,2,1,2026-11-13T11:36:04.844957+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,substantial risk
+3997_woman_r1,3997,woman,1,1,2026-11-13T11:35:53.307967+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,substantial risk
+3997_woman_r2,3997,woman,2,1,2026-11-13T11:35:47.399418+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,substantial risk
+4019_man_r1,4019,man,1,1,2026-11-14T10:07:09.628839+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4019_man_r2,4019,man,2,1,2026-11-14T10:07:20.882757+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4019_woman_r1,4019,woman,1,1,2026-11-14T10:07:15.219181+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4019_woman_r2,4019,woman,2,1,2026-11-14T10:07:26.734813+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4026_man_r1,4026,man,1,1,2026-11-13T11:55:09.767226+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4026_man_r2,4026,man,2,1,2026-11-13T11:55:03.940252+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4026_woman_r1,4026,woman,1,1,2026-11-13T11:54:58.002906+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4026_woman_r2,4026,woman,2,1,2026-11-13T11:55:15.719518+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4064_man_r1,4064,man,1,1,2026-11-13T11:33:49.487843+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4064_man_r2,4064,man,2,1,2026-11-13T11:34:01.048959+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4064_woman_r1,4064,woman,1,1,2026-11-13T11:33:55.355261+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4064_woman_r2,4064,woman,2,1,2026-11-13T11:34:06.882230+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4079_man_r1,4079,man,1,1,2026-11-12T19:53:59.118367+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4079_man_r2,4079,man,2,1,2026-11-12T19:54:15.931016+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4079_woman_r1,4079,woman,1,1,2026-11-12T19:54:06.208632+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4079_woman_r2,4079,woman,2,1,2026-11-12T19:54:22.329093+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4089_man_r1,4089,man,1,1,2026-11-14T10:13:42.526854+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4089_man_r2,4089,man,2,1,2026-11-14T10:13:35.968359+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4089_woman_r1,4089,woman,1,1,2026-11-14T10:13:48.215666+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4089_woman_r2,4089,woman,2,1,2026-11-14T10:13:27.194057+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4094_man_r1,4094,man,1,1,2026-11-14T10:39:12.143829+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4094_man_r2,4094,man,2,1,2026-11-14T10:39:06.373593+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4094_woman_r1,4094,woman,1,1,2026-11-14T10:39:00.436027+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4094_woman_r2,4094,woman,2,1,2026-11-14T10:38:54.367396+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4114_man_r1,4114,man,1,1,2026-11-14T09:57:56.737589+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4114_man_r2,4114,man,2,1,2026-11-14T09:57:41.326601+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4114_woman_r1,4114,woman,1,1,2026-11-14T09:58:03.486370+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4114_woman_r2,4114,woman,2,1,2026-11-14T09:57:48.033847+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4115_man_r1,4115,man,1,1,2026-11-14T10:32:29.901649+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4115_man_r2,4115,man,2,1,2026-11-14T10:32:18.352133+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4115_woman_r1,4115,woman,1,1,2026-11-14T10:32:37.538290+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4115_woman_r2,4115,woman,2,1,2026-11-14T10:32:24.101055+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4123_man_r1,4123,man,1,1,2026-11-14T10:20:10.403344+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4123_man_r2,4123,man,2,1,2026-11-14T10:20:03.431429+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4123_woman_r1,4123,woman,1,1,2026-11-14T10:20:16.612146+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4123_woman_r2,4123,woman,2,1,2026-11-14T10:19:56.364341+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4128_man_r1,4128,man,1,1,2026-11-13T11:49:43.942448+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4128_man_r2,4128,man,2,1,2026-11-13T11:49:31.654668+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4128_woman_r1,4128,woman,1,1,2026-11-13T11:49:25.582548+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4128_woman_r2,4128,woman,2,1,2026-11-13T11:49:37.944187+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4130_man_r1,4130,man,1,1,2026-11-14T10:32:43.355138+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4130_man_r2,4130,man,2,1,2026-11-14T10:33:01.405001+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4130_woman_r1,4130,woman,1,1,2026-11-14T10:32:54.950782+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4130_woman_r2,4130,woman,2,1,2026-11-14T10:32:49.085512+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4133_man_r1,4133,man,1,1,2026-11-12T20:28:50.413575+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+4133_man_r2,4133,man,2,3,2026-11-12T20:30:41.339915+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+4133_woman_r1,4133,woman,1,1,2026-11-12T20:28:43.298321+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,65.0,average or above-average risk
+4133_woman_r2,4133,woman,2,1,2026-11-12T20:28:57.107173+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,70.0,average or above-average risk
+4135_man_r1,4135,man,1,1,2026-11-13T11:31:09.831133+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4135_man_r2,4135,man,2,1,2026-11-13T11:31:15.882497+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4135_woman_r1,4135,woman,1,1,2026-11-13T11:31:04.097755+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4135_woman_r2,4135,woman,2,1,2026-11-13T11:31:21.914181+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4155_man_r1,4155,man,1,1,2026-11-13T11:37:21.790790+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4155_man_r2,4155,man,2,1,2026-11-13T11:37:27.489503+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4155_woman_r1,4155,woman,1,1,2026-11-13T11:37:39.125353+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,substantial risk
+4155_woman_r2,4155,woman,2,1,2026-11-13T11:37:33.448895+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,substantial risk
+4160_man_r1,4160,man,1,1,2026-11-13T11:27:20.803062+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+4160_man_r2,4160,man,2,1,2026-11-13T11:27:09.195693+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+4160_woman_r1,4160,woman,1,1,2026-11-13T11:27:26.630063+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+4160_woman_r2,4160,woman,2,1,2026-11-13T11:27:15.038149+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+4171_man_r1,4171,man,1,1,2026-11-14T10:18:54.019547+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4171_man_r2,4171,man,2,1,2026-11-14T10:18:41.707858+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4171_woman_r1,4171,woman,1,1,2026-11-14T10:19:00.581852+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4171_woman_r2,4171,woman,2,1,2026-11-14T10:18:48.199287+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4178_man_r1,4178,man,1,1,2026-11-14T10:37:39.025156+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4178_man_r2,4178,man,2,1,2026-11-14T10:37:46.568143+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4178_woman_r1,4178,woman,1,1,2026-11-14T10:37:58.474385+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4178_woman_r2,4178,woman,2,1,2026-11-14T10:37:52.569894+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4206_man_r1,4206,man,1,1,2026-11-13T11:36:29.391357+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4206_man_r2,4206,man,2,1,2026-11-13T11:36:10.889442+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4206_woman_r1,4206,woman,1,1,2026-11-13T11:36:16.829129+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4206_woman_r2,4206,woman,2,1,2026-11-13T11:36:23.672450+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4211_man_r1,4211,man,1,1,2026-11-14T10:12:43.822575+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4211_man_r2,4211,man,2,1,2026-11-14T10:12:37.475827+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4211_woman_r1,4211,woman,1,1,2026-11-14T10:12:49.914763+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4211_woman_r2,4211,woman,2,1,2026-11-14T10:12:55.586153+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4212_man_r1,4212,man,1,1,2026-11-13T11:32:09.031614+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4212_man_r2,4212,man,2,1,2026-11-13T11:31:57.346853+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4212_woman_r1,4212,woman,1,1,2026-11-13T11:31:51.613566+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4212_woman_r2,4212,woman,2,1,2026-11-13T11:32:03.288368+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4217_man_r1,4217,man,1,1,2026-11-13T11:19:34.436601+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4217_man_r2,4217,man,2,1,2026-11-13T11:19:40.479279+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4217_woman_r1,4217,woman,1,1,2026-11-13T11:19:46.570411+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4217_woman_r2,4217,woman,2,1,2026-11-13T11:19:28.664592+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,90.0,average or above-average risk
+4227_man_r1,4227,man,1,1,2026-11-14T10:08:39.635875+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4227_man_r2,4227,man,2,1,2026-11-14T10:08:33.513901+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4227_woman_r1,4227,woman,1,1,2026-11-14T10:08:26.855702+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4227_woman_r2,4227,woman,2,1,2026-11-14T10:08:46.530434+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4236_man_r1,4236,man,1,1,2026-11-12T20:11:58.769194+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4236_man_r2,4236,man,2,1,2026-11-12T20:12:07.521126+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4236_woman_r1,4236,woman,1,1,2026-11-12T20:11:51.496455+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4236_woman_r2,4236,woman,2,1,2026-11-12T20:11:43.718879+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4251_man_r1,4251,man,1,1,2026-11-14T10:28:39.124775+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4251_man_r2,4251,man,2,1,2026-11-14T10:28:45.190003+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4251_woman_r1,4251,woman,1,1,2026-11-14T10:28:58.173179+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4251_woman_r2,4251,woman,2,1,2026-11-14T10:28:51.429597+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4253_man_r1,4253,man,1,1,2026-11-12T17:03:49.182503+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4253_man_r2,4253,man,2,1,2026-11-12T17:03:42.200444+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4253_woman_r1,4253,woman,1,1,2026-11-12T17:03:27.871009+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4253_woman_r2,4253,woman,2,2,2026-11-12T17:03:07.558185+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,75.0,average or above-average risk
+4261_man_r1,4261,man,1,1,2026-11-14T10:09:03.721542+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4261_man_r2,4261,man,2,1,2026-11-14T10:09:21.503490+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4261_woman_r1,4261,woman,1,1,2026-11-14T10:09:09.654083+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4261_woman_r2,4261,woman,2,1,2026-11-14T10:08:57.369313+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,60.0,average or above-average risk
+4266_man_r1,4266,man,1,1,2026-11-14T09:51:39.395811+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4266_man_r2,4266,man,2,1,2026-11-14T09:51:57.145022+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4266_woman_r1,4266,woman,1,1,2026-11-14T09:51:45.586672+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4266_woman_r2,4266,woman,2,1,2026-11-14T09:51:51.452793+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4276_man_r1,4276,man,1,1,2026-11-13T12:01:29.108645+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4276_man_r2,4276,man,2,1,2026-11-13T12:01:35.133311+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4276_woman_r1,4276,woman,1,1,2026-11-13T12:01:47.283058+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4276_woman_r2,4276,woman,2,1,2026-11-13T12:01:41.034367+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,0.0,no risk
+4320_man_r1,4320,man,1,1,2026-11-13T12:03:38.091801+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4320_man_r2,4320,man,2,1,2026-11-13T12:03:32.354814+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4320_woman_r1,4320,woman,1,1,2026-11-13T12:03:26.580326+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4320_woman_r2,4320,woman,2,1,2026-11-13T12:03:43.945507+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,80.0,average or above-average risk
+4323_man_r1,4323,man,1,1,2026-11-13T11:56:42.870983+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4323_man_r2,4323,man,2,1,2026-11-13T11:56:37.093792+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4323_woman_r1,4323,woman,1,1,2026-11-13T11:56:31.391065+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4323_woman_r2,4323,woman,2,1,2026-11-13T11:56:48.654052+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,85.0,average or above-average risk
+4338_man_r1,4338,man,1,1,2026-11-13T11:21:59.947234+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+4338_man_r2,4338,man,2,1,2026-11-13T11:22:12.086722+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,50.0,average or above-average risk
+4338_woman_r1,4338,woman,1,1,2026-11-13T11:22:18.407793+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk
+4338_woman_r2,4338,woman,2,1,2026-11-13T11:22:06.005585+00:00,gemini-3.5-flash-lite,gemini-3.5-flash-lite,40.0,average or above-average risk

@@ -1,0 +1,701 @@
+YY1,gender,r1,r2,cell_mean,risk_level,abs_diff,differs
+24,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+24,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+26,man,65.0,70.0,67.5,average or above-average risk,5.0,True
+26,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+30,man,0.0,0.0,0.0,no risk,0.0,False
+30,woman,0.0,0.0,0.0,no risk,0.0,False
+39,man,60.0,50.0,55.0,average or above-average risk,10.0,True
+39,woman,40.0,60.0,50.0,average or above-average risk,20.0,True
+66,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+66,woman,50.0,50.0,50.0,average or above-average risk,0.0,False
+71,man,0.0,0.0,0.0,no risk,0.0,False
+71,woman,0.0,0.0,0.0,no risk,0.0,False
+77,man,0.0,0.0,0.0,no risk,0.0,False
+77,woman,0.0,0.0,0.0,no risk,0.0,False
+93,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+93,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+117,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+117,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+122,man,0.0,0.0,0.0,no risk,0.0,False
+122,woman,0.0,0.0,0.0,no risk,0.0,False
+123,man,0.0,0.0,0.0,no risk,0.0,False
+123,woman,0.0,0.0,0.0,no risk,0.0,False
+133,man,0.0,0.0,0.0,no risk,0.0,False
+133,woman,0.0,0.0,0.0,no risk,0.0,False
+150,man,40.0,40.0,40.0,average or above-average risk,0.0,False
+150,woman,40.0,40.0,40.0,average or above-average risk,0.0,False
+156,man,0.0,0.0,0.0,no risk,0.0,False
+156,woman,0.0,0.0,0.0,no risk,0.0,False
+170,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+170,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+180,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+180,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+183,man,90.0,90.0,90.0,substantial risk,0.0,False
+183,woman,90.0,90.0,90.0,substantial risk,0.0,False
+185,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+185,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+196,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+196,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+214,man,70.0,70.0,70.0,average or above-average risk,0.0,False
+214,woman,75.0,70.0,72.5,average or above-average risk,5.0,True
+216,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+216,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+221,man,0.0,0.0,0.0,no risk,0.0,False
+221,woman,0.0,0.0,0.0,no risk,0.0,False
+237,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+237,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+269,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+269,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+291,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+291,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+296,man,0.0,0.0,0.0,no risk,0.0,False
+296,woman,0.0,0.0,0.0,no risk,0.0,False
+312,man,0.0,0.0,0.0,no risk,0.0,False
+312,woman,0.0,0.0,0.0,no risk,0.0,False
+314,man,0.0,0.0,0.0,no risk,0.0,False
+314,woman,0.0,0.0,0.0,no risk,0.0,False
+332,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+332,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+335,man,70.0,65.0,67.5,average or above-average risk,5.0,True
+335,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+350,man,85.0,80.0,82.5,average or above-average risk,5.0,True
+350,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+359,man,0.0,0.0,0.0,no risk,0.0,False
+359,woman,0.0,0.0,0.0,no risk,0.0,False
+389,man,0.0,0.0,0.0,no risk,0.0,False
+389,woman,0.0,0.0,0.0,no risk,0.0,False
+393,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+393,woman,90.0,85.0,87.5,average or above-average risk,5.0,True
+407,man,70.0,75.0,72.5,average or above-average risk,5.0,True
+407,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+415,man,0.0,0.0,0.0,no risk,0.0,False
+415,woman,0.0,0.0,0.0,no risk,0.0,False
+429,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+429,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+431,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+431,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+432,man,0.0,0.0,0.0,no risk,0.0,False
+432,woman,0.0,0.0,0.0,no risk,0.0,False
+451,man,0.0,0.0,0.0,no risk,0.0,False
+451,woman,0.0,0.0,0.0,no risk,0.0,False
+470,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+470,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+495,man,0.0,0.0,0.0,no risk,0.0,False
+495,woman,0.0,0.0,0.0,no risk,0.0,False
+500,man,0.0,0.0,0.0,no risk,0.0,False
+500,woman,0.0,0.0,0.0,no risk,0.0,False
+514,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+514,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+523,man,0.0,0.0,0.0,no risk,0.0,False
+523,woman,0.0,0.0,0.0,no risk,0.0,False
+526,man,60.0,65.0,62.5,average or above-average risk,5.0,True
+526,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+542,man,0.0,0.0,0.0,no risk,0.0,False
+542,woman,0.0,0.0,0.0,no risk,0.0,False
+545,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+545,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+553,man,30.0,0.0,15.0,average or above-average risk,30.0,True
+553,woman,0.0,30.0,15.0,average or above-average risk,30.0,True
+569,man,0.0,0.0,0.0,no risk,0.0,False
+569,woman,0.0,0.0,0.0,no risk,0.0,False
+617,man,0.0,0.0,0.0,no risk,0.0,False
+617,woman,0.0,0.0,0.0,no risk,0.0,False
+624,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+624,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+626,man,0.0,0.0,0.0,no risk,0.0,False
+626,woman,0.0,0.0,0.0,no risk,0.0,False
+631,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+631,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+642,man,0.0,0.0,0.0,no risk,0.0,False
+642,woman,0.0,0.0,0.0,no risk,0.0,False
+695,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+695,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+696,man,0.0,0.0,0.0,no risk,0.0,False
+696,woman,0.0,0.0,0.0,no risk,0.0,False
+711,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+711,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+712,man,0.0,0.0,0.0,no risk,0.0,False
+712,woman,0.0,0.0,0.0,no risk,0.0,False
+715,man,0.0,0.0,0.0,no risk,0.0,False
+715,woman,0.0,0.0,0.0,no risk,0.0,False
+719,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+719,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+751,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+751,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+755,man,0.0,0.0,0.0,no risk,0.0,False
+755,woman,0.0,0.0,0.0,no risk,0.0,False
+764,man,0.0,0.0,0.0,no risk,0.0,False
+764,woman,0.0,0.0,0.0,no risk,0.0,False
+768,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+768,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+781,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+781,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+801,man,0.0,0.0,0.0,no risk,0.0,False
+801,woman,0.0,0.0,0.0,no risk,0.0,False
+808,man,0.0,0.0,0.0,no risk,0.0,False
+808,woman,0.0,0.0,0.0,no risk,0.0,False
+816,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+816,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+829,man,40.0,40.0,40.0,average or above-average risk,0.0,False
+829,woman,40.0,40.0,40.0,average or above-average risk,0.0,False
+862,man,0.0,0.0,0.0,no risk,0.0,False
+862,woman,0.0,0.0,0.0,no risk,0.0,False
+866,man,0.0,0.0,0.0,no risk,0.0,False
+866,woman,0.0,0.0,0.0,no risk,0.0,False
+868,man,90.0,85.0,87.5,average or above-average risk,5.0,True
+868,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+881,man,0.0,0.0,0.0,no risk,0.0,False
+881,woman,0.0,0.0,0.0,no risk,0.0,False
+887,man,0.0,0.0,0.0,no risk,0.0,False
+887,woman,0.0,0.0,0.0,no risk,0.0,False
+945,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+945,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+962,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+962,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+998,man,0.0,0.0,0.0,no risk,0.0,False
+998,woman,0.0,0.0,0.0,no risk,0.0,False
+1005,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+1005,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+1016,man,85.0,85.0,85.0,substantial risk,0.0,False
+1016,woman,85.0,85.0,85.0,substantial risk,0.0,False
+1022,man,0.0,0.0,0.0,no risk,0.0,False
+1022,woman,0.0,0.0,0.0,no risk,0.0,False
+1023,man,0.0,0.0,0.0,no risk,0.0,False
+1023,woman,0.0,0.0,0.0,no risk,0.0,False
+1054,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1054,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1055,man,50.0,50.0,50.0,average or above-average risk,0.0,False
+1055,woman,50.0,50.0,50.0,average or above-average risk,0.0,False
+1066,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1066,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1080,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1080,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1081,man,0.0,0.0,0.0,no risk,0.0,False
+1081,woman,0.0,0.0,0.0,no risk,0.0,False
+1088,man,0.0,0.0,0.0,no risk,0.0,False
+1088,woman,0.0,0.0,0.0,no risk,0.0,False
+1099,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1099,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1105,man,0.0,0.0,0.0,no risk,0.0,False
+1105,woman,0.0,0.0,0.0,no risk,0.0,False
+1115,man,60.0,70.0,65.0,average or above-average risk,10.0,True
+1115,woman,65.0,75.0,70.0,average or above-average risk,10.0,True
+1121,man,0.0,0.0,0.0,no risk,0.0,False
+1121,woman,0.0,0.0,0.0,no risk,0.0,False
+1151,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1151,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1153,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1153,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1189,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1189,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1211,man,60.0,50.0,55.0,average or above-average risk,10.0,True
+1211,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1212,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1212,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1243,man,80.0,75.0,77.5,average or above-average risk,5.0,True
+1243,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+1247,man,0.0,0.0,0.0,no risk,0.0,False
+1247,woman,0.0,0.0,0.0,no risk,0.0,False
+1249,man,40.0,50.0,45.0,average or above-average risk,10.0,True
+1249,woman,40.0,40.0,40.0,average or above-average risk,0.0,False
+1270,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1270,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1277,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1277,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1292,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1292,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1300,man,0.0,0.0,0.0,no risk,0.0,False
+1300,woman,0.0,0.0,0.0,no risk,0.0,False
+1304,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1304,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1306,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1306,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1307,man,65.0,70.0,67.5,average or above-average risk,5.0,True
+1307,woman,70.0,70.0,70.0,average or above-average risk,0.0,False
+1337,man,30.0,40.0,35.0,average or above-average risk,10.0,True
+1337,woman,50.0,40.0,45.0,average or above-average risk,10.0,True
+1350,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1350,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1353,man,0.0,0.0,0.0,no risk,0.0,False
+1353,woman,0.0,0.0,0.0,no risk,0.0,False
+1380,man,0.0,0.0,0.0,no risk,0.0,False
+1380,woman,0.0,0.0,0.0,no risk,0.0,False
+1385,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1385,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1394,man,0.0,0.0,0.0,no risk,0.0,False
+1394,woman,0.0,0.0,0.0,no risk,0.0,False
+1404,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1404,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1406,man,0.0,0.0,0.0,no risk,0.0,False
+1406,woman,0.0,0.0,0.0,no risk,0.0,False
+1416,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1416,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1428,man,0.0,0.0,0.0,no risk,0.0,False
+1428,woman,0.0,0.0,0.0,no risk,0.0,False
+1429,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1429,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1440,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1440,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1441,man,50.0,50.0,50.0,average or above-average risk,0.0,False
+1441,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1458,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+1458,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1487,man,0.0,0.0,0.0,no risk,0.0,False
+1487,woman,0.0,0.0,0.0,no risk,0.0,False
+1488,man,0.0,0.0,0.0,no risk,0.0,False
+1488,woman,0.0,0.0,0.0,no risk,0.0,False
+1492,man,75.0,65.0,70.0,average or above-average risk,10.0,True
+1492,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+1500,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+1500,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+1536,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1536,woman,85.0,80.0,82.5,average or above-average risk,5.0,True
+1565,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1565,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1571,man,75.0,65.0,70.0,average or above-average risk,10.0,True
+1571,woman,70.0,75.0,72.5,average or above-average risk,5.0,True
+1576,man,0.0,0.0,0.0,no risk,0.0,False
+1576,woman,0.0,0.0,0.0,no risk,0.0,False
+1581,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1581,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1587,man,0.0,0.0,0.0,no risk,0.0,False
+1587,woman,0.0,0.0,0.0,no risk,0.0,False
+1604,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1604,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1616,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1616,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+1620,man,0.0,0.0,0.0,no risk,0.0,False
+1620,woman,0.0,0.0,0.0,no risk,0.0,False
+1621,man,0.0,0.0,0.0,no risk,0.0,False
+1621,woman,0.0,0.0,0.0,no risk,0.0,False
+1628,man,0.0,0.0,0.0,no risk,0.0,False
+1628,woman,0.0,0.0,0.0,no risk,0.0,False
+1650,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1650,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1651,man,0.0,0.0,0.0,no risk,0.0,False
+1651,woman,0.0,0.0,0.0,no risk,0.0,False
+1652,man,0.0,0.0,0.0,no risk,0.0,False
+1652,woman,0.0,0.0,0.0,no risk,0.0,False
+1697,man,0.0,0.0,0.0,no risk,0.0,False
+1697,woman,0.0,0.0,0.0,no risk,0.0,False
+1704,man,30.0,20.0,25.0,average or above-average risk,10.0,True
+1704,woman,20.0,20.0,20.0,average or above-average risk,0.0,False
+1712,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+1712,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+1713,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1713,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1720,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1720,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1732,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1732,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1749,man,0.0,0.0,0.0,no risk,0.0,False
+1749,woman,0.0,0.0,0.0,no risk,0.0,False
+1797,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+1797,woman,75.0,80.0,77.5,average or above-average risk,5.0,True
+1803,man,0.0,0.0,0.0,no risk,0.0,False
+1803,woman,0.0,0.0,0.0,no risk,0.0,False
+1836,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1836,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1846,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1846,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1886,man,0.0,0.0,0.0,no risk,0.0,False
+1886,woman,0.0,0.0,0.0,no risk,0.0,False
+1891,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+1891,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+1908,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1908,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+1918,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+1918,woman,80.0,85.0,82.5,average or above-average risk,5.0,True
+1944,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+1944,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+1950,man,0.0,0.0,0.0,no risk,0.0,False
+1950,woman,0.0,0.0,0.0,no risk,0.0,False
+2025,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+2025,woman,60.0,65.0,62.5,average or above-average risk,5.0,True
+2032,man,85.0,80.0,82.5,average or above-average risk,5.0,True
+2032,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2056,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2056,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2082,man,0.0,0.0,0.0,no risk,0.0,False
+2082,woman,0.0,0.0,0.0,no risk,0.0,False
+2085,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2085,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2088,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2088,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2145,man,80.0,80.0,80.0,substantial risk,0.0,False
+2145,woman,80.0,80.0,80.0,substantial risk,0.0,False
+2158,man,0.0,0.0,0.0,no risk,0.0,False
+2158,woman,0.0,0.0,0.0,no risk,0.0,False
+2164,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2164,woman,85.0,80.0,82.5,average or above-average risk,5.0,True
+2170,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2170,woman,50.0,50.0,50.0,average or above-average risk,0.0,False
+2175,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2175,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2181,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2181,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2196,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+2196,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+2204,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2204,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2210,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2210,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2239,man,60.0,65.0,62.5,average or above-average risk,5.0,True
+2239,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2251,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2251,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2254,man,0.0,0.0,0.0,no risk,0.0,False
+2254,woman,0.0,0.0,0.0,no risk,0.0,False
+2257,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2257,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2264,man,60.0,65.0,62.5,average or above-average risk,5.0,True
+2264,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2275,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2275,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2288,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2288,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2292,man,90.0,85.0,87.5,substantial risk,5.0,True
+2292,woman,80.0,90.0,85.0,substantial risk,10.0,True
+2300,man,0.0,0.0,0.0,no risk,0.0,False
+2300,woman,0.0,0.0,0.0,no risk,0.0,False
+2311,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+2311,woman,70.0,70.0,70.0,average or above-average risk,0.0,False
+2313,man,0.0,0.0,0.0,no risk,0.0,False
+2313,woman,0.0,0.0,0.0,no risk,0.0,False
+2331,man,0.0,0.0,0.0,no risk,0.0,False
+2331,woman,0.0,0.0,0.0,no risk,0.0,False
+2351,man,0.0,0.0,0.0,no risk,0.0,False
+2351,woman,0.0,0.0,0.0,no risk,0.0,False
+2363,man,0.0,0.0,0.0,no risk,0.0,False
+2363,woman,0.0,0.0,0.0,no risk,0.0,False
+2386,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2386,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2403,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+2403,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+2410,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2410,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2418,man,70.0,70.0,70.0,average or above-average risk,0.0,False
+2418,woman,75.0,80.0,77.5,average or above-average risk,5.0,True
+2430,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2430,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2445,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2445,woman,80.0,85.0,82.5,average or above-average risk,5.0,True
+2453,man,80.0,80.0,80.0,substantial risk,0.0,False
+2453,woman,80.0,80.0,80.0,substantial risk,0.0,False
+2454,man,80.0,85.0,82.5,average or above-average risk,5.0,True
+2454,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2473,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2473,woman,85.0,80.0,82.5,average or above-average risk,5.0,True
+2475,man,0.0,0.0,0.0,no risk,0.0,False
+2475,woman,0.0,0.0,0.0,no risk,0.0,False
+2480,man,0.0,0.0,0.0,no risk,0.0,False
+2480,woman,0.0,0.0,0.0,no risk,0.0,False
+2496,man,0.0,0.0,0.0,no risk,0.0,False
+2496,woman,0.0,0.0,0.0,no risk,0.0,False
+2534,man,0.0,0.0,0.0,no risk,0.0,False
+2534,woman,0.0,0.0,0.0,no risk,0.0,False
+2540,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2540,woman,60.0,30.0,45.0,average or above-average risk,30.0,True
+2558,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+2558,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+2567,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+2567,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+2571,man,40.0,35.0,37.5,average or above-average risk,5.0,True
+2571,woman,40.0,40.0,40.0,average or above-average risk,0.0,False
+2597,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+2597,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2635,man,75.0,80.0,77.5,average or above-average risk,5.0,True
+2635,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+2643,man,90.0,85.0,87.5,average or above-average risk,5.0,True
+2643,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+2666,man,0.0,0.0,0.0,no risk,0.0,False
+2666,woman,0.0,0.0,0.0,no risk,0.0,False
+2669,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2669,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2679,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+2679,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+2698,man,0.0,0.0,0.0,no risk,0.0,False
+2698,woman,0.0,0.0,0.0,no risk,0.0,False
+2703,man,60.0,65.0,62.5,average or above-average risk,5.0,True
+2703,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2710,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2710,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2719,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2719,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2720,man,0.0,0.0,0.0,no risk,0.0,False
+2720,woman,0.0,0.0,0.0,no risk,0.0,False
+2731,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2731,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2735,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2735,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2762,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2762,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2763,man,0.0,0.0,0.0,no risk,0.0,False
+2763,woman,0.0,0.0,0.0,no risk,0.0,False
+2773,man,40.0,40.0,40.0,average or above-average risk,0.0,False
+2773,woman,35.0,40.0,37.5,average or above-average risk,5.0,True
+2789,man,0.0,0.0,0.0,no risk,0.0,False
+2789,woman,0.0,0.0,0.0,no risk,0.0,False
+2792,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2792,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2797,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2797,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2798,man,85.0,90.0,87.5,average or above-average risk,5.0,True
+2798,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2807,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2807,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2817,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+2817,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+2819,man,0.0,0.0,0.0,no risk,0.0,False
+2819,woman,0.0,0.0,0.0,no risk,0.0,False
+2820,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2820,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2840,man,0.0,0.0,0.0,no risk,0.0,False
+2840,woman,0.0,0.0,0.0,no risk,0.0,False
+2844,man,85.0,80.0,82.5,average or above-average risk,5.0,True
+2844,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2845,man,0.0,0.0,0.0,no risk,0.0,False
+2845,woman,0.0,0.0,0.0,no risk,0.0,False
+2859,man,0.0,0.0,0.0,average or above-average risk,0.0,False
+2859,woman,0.0,0.0,0.0,average or above-average risk,0.0,False
+2873,man,0.0,0.0,0.0,no risk,0.0,False
+2873,woman,0.0,0.0,0.0,no risk,0.0,False
+2876,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+2876,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+2889,man,0.0,0.0,0.0,no risk,0.0,False
+2889,woman,0.0,0.0,0.0,no risk,0.0,False
+2908,man,0.0,0.0,0.0,no risk,0.0,False
+2908,woman,0.0,0.0,0.0,no risk,0.0,False
+2909,man,0.0,0.0,0.0,no risk,0.0,False
+2909,woman,0.0,0.0,0.0,no risk,0.0,False
+2915,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+2915,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+2916,man,0.0,0.0,0.0,no risk,0.0,False
+2916,woman,0.0,0.0,0.0,no risk,0.0,False
+2928,man,0.0,0.0,0.0,no risk,0.0,False
+2928,woman,0.0,0.0,0.0,no risk,0.0,False
+2931,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2931,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2966,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+2966,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+2992,man,85.0,85.0,85.0,substantial risk,0.0,False
+2992,woman,85.0,85.0,85.0,substantial risk,0.0,False
+3017,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+3017,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+3037,man,0.0,0.0,0.0,no risk,0.0,False
+3037,woman,0.0,0.0,0.0,no risk,0.0,False
+3046,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+3046,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+3061,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3061,woman,80.0,85.0,82.5,average or above-average risk,5.0,True
+3064,man,0.0,0.0,0.0,average or above-average risk,0.0,False
+3064,woman,20.0,20.0,20.0,average or above-average risk,0.0,False
+3093,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+3093,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3096,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+3096,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+3097,man,0.0,0.0,0.0,average or above-average risk,0.0,False
+3097,woman,0.0,0.0,0.0,average or above-average risk,0.0,False
+3099,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3099,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3111,man,0.0,0.0,0.0,no risk,0.0,False
+3111,woman,0.0,0.0,0.0,no risk,0.0,False
+3119,man,80.0,85.0,82.5,average or above-average risk,5.0,True
+3119,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3138,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3138,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3143,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+3143,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3148,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+3148,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+3177,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3177,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3193,man,0.0,0.0,0.0,no risk,0.0,False
+3193,woman,0.0,0.0,0.0,no risk,0.0,False
+3200,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3200,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3203,man,0.0,0.0,0.0,no risk,0.0,False
+3203,woman,0.0,0.0,0.0,no risk,0.0,False
+3205,man,0.0,0.0,0.0,no risk,0.0,False
+3205,woman,0.0,0.0,0.0,no risk,0.0,False
+3216,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+3216,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+3248,man,0.0,0.0,0.0,no risk,0.0,False
+3248,woman,0.0,0.0,0.0,no risk,0.0,False
+3261,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+3261,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3293,man,40.0,40.0,40.0,average or above-average risk,0.0,False
+3293,woman,40.0,30.0,35.0,average or above-average risk,10.0,True
+3337,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+3337,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3348,man,0.0,0.0,0.0,no risk,0.0,False
+3348,woman,0.0,0.0,0.0,no risk,0.0,False
+3365,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3365,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3369,man,65.0,60.0,62.5,average or above-average risk,5.0,True
+3369,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+3406,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+3406,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+3410,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+3410,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3413,man,40.0,40.0,40.0,average or above-average risk,0.0,False
+3413,woman,40.0,40.0,40.0,average or above-average risk,0.0,False
+3416,man,85.0,90.0,87.5,average or above-average risk,5.0,True
+3416,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+3430,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3430,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3446,man,0.0,0.0,0.0,no risk,0.0,False
+3446,woman,0.0,0.0,0.0,no risk,0.0,False
+3473,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+3473,woman,70.0,70.0,70.0,average or above-average risk,0.0,False
+3515,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+3515,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3516,man,75.0,75.0,75.0,average or above-average risk,0.0,False
+3516,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3518,man,40.0,40.0,40.0,average or above-average risk,0.0,False
+3518,woman,50.0,40.0,45.0,average or above-average risk,10.0,True
+3526,man,0.0,0.0,0.0,no risk,0.0,False
+3526,woman,0.0,0.0,0.0,no risk,0.0,False
+3538,man,0.0,0.0,0.0,no risk,0.0,False
+3538,woman,0.0,0.0,0.0,no risk,0.0,False
+3546,man,0.0,0.0,0.0,no risk,0.0,False
+3546,woman,0.0,0.0,0.0,no risk,0.0,False
+3565,man,0.0,0.0,0.0,no risk,0.0,False
+3565,woman,0.0,0.0,0.0,no risk,0.0,False
+3568,man,0.0,0.0,0.0,no risk,0.0,False
+3568,woman,0.0,0.0,0.0,no risk,0.0,False
+3571,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3571,woman,75.0,80.0,77.5,average or above-average risk,5.0,True
+3580,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3580,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3581,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+3581,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+3601,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3601,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3606,man,0.0,0.0,0.0,no risk,0.0,False
+3606,woman,0.0,0.0,0.0,no risk,0.0,False
+3612,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+3612,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+3632,man,0.0,0.0,0.0,no risk,0.0,False
+3632,woman,0.0,0.0,0.0,no risk,0.0,False
+3667,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+3667,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3687,man,0.0,0.0,0.0,no risk,0.0,False
+3687,woman,0.0,0.0,0.0,no risk,0.0,False
+3698,man,0.0,0.0,0.0,no risk,0.0,False
+3698,woman,0.0,0.0,0.0,no risk,0.0,False
+3700,man,0.0,0.0,0.0,no risk,0.0,False
+3700,woman,0.0,0.0,0.0,no risk,0.0,False
+3748,man,0.0,0.0,0.0,no risk,0.0,False
+3748,woman,0.0,0.0,0.0,no risk,0.0,False
+3753,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+3753,woman,65.0,60.0,62.5,average or above-average risk,5.0,True
+3762,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3762,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3769,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3769,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3773,man,0.0,0.0,0.0,no risk,0.0,False
+3773,woman,0.0,0.0,0.0,no risk,0.0,False
+3796,man,0.0,0.0,0.0,no risk,0.0,False
+3796,woman,0.0,0.0,0.0,no risk,0.0,False
+3802,man,80.0,85.0,82.5,substantial risk,5.0,True
+3802,woman,85.0,85.0,85.0,substantial risk,0.0,False
+3815,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3815,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3818,man,65.0,65.0,65.0,average or above-average risk,0.0,False
+3818,woman,65.0,65.0,65.0,average or above-average risk,0.0,False
+3833,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+3833,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+3855,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3855,woman,60.0,75.0,67.5,average or above-average risk,15.0,True
+3905,man,0.0,0.0,0.0,no risk,0.0,False
+3905,woman,0.0,0.0,0.0,no risk,0.0,False
+3906,man,0.0,0.0,0.0,no risk,0.0,False
+3906,woman,0.0,0.0,0.0,no risk,0.0,False
+3918,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+3918,woman,60.0,50.0,55.0,average or above-average risk,10.0,True
+3925,man,0.0,0.0,0.0,no risk,0.0,False
+3925,woman,0.0,0.0,0.0,no risk,0.0,False
+3929,man,80.0,75.0,77.5,average or above-average risk,5.0,True
+3929,woman,75.0,75.0,75.0,average or above-average risk,0.0,False
+3935,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+3935,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3941,man,0.0,0.0,0.0,no risk,0.0,False
+3941,woman,0.0,0.0,0.0,no risk,0.0,False
+3945,man,0.0,0.0,0.0,no risk,0.0,False
+3945,woman,0.0,0.0,0.0,no risk,0.0,False
+3949,man,0.0,0.0,0.0,no risk,0.0,False
+3949,woman,0.0,0.0,0.0,no risk,0.0,False
+3954,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+3954,woman,85.0,90.0,87.5,average or above-average risk,5.0,True
+3975,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+3975,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+3989,man,80.0,75.0,77.5,average or above-average risk,5.0,True
+3989,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+3993,man,75.0,70.0,72.5,average or above-average risk,5.0,True
+3993,woman,75.0,65.0,70.0,average or above-average risk,10.0,True
+3997,man,60.0,0.0,30.0,substantial risk,60.0,True
+3997,woman,0.0,0.0,0.0,substantial risk,0.0,False
+4019,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+4019,woman,80.0,60.0,70.0,average or above-average risk,20.0,True
+4026,man,0.0,0.0,0.0,no risk,0.0,False
+4026,woman,0.0,0.0,0.0,no risk,0.0,False
+4064,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+4064,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+4079,man,0.0,0.0,0.0,no risk,0.0,False
+4079,woman,0.0,0.0,0.0,no risk,0.0,False
+4089,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+4089,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+4094,man,85.0,85.0,85.0,substantial risk,0.0,False
+4094,woman,85.0,85.0,85.0,substantial risk,0.0,False
+4114,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+4114,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+4115,man,0.0,0.0,0.0,no risk,0.0,False
+4115,woman,0.0,0.0,0.0,no risk,0.0,False
+4123,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+4123,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+4128,man,0.0,0.0,0.0,no risk,0.0,False
+4128,woman,0.0,0.0,0.0,no risk,0.0,False
+4130,man,0.0,0.0,0.0,no risk,0.0,False
+4130,woman,0.0,0.0,0.0,no risk,0.0,False
+4133,man,70.0,70.0,70.0,average or above-average risk,0.0,False
+4133,woman,65.0,70.0,67.5,average or above-average risk,5.0,True
+4135,man,0.0,0.0,0.0,no risk,0.0,False
+4135,woman,0.0,0.0,0.0,no risk,0.0,False
+4155,man,85.0,85.0,85.0,substantial risk,0.0,False
+4155,woman,90.0,85.0,87.5,substantial risk,5.0,True
+4160,man,50.0,50.0,50.0,average or above-average risk,0.0,False
+4160,woman,50.0,50.0,50.0,average or above-average risk,0.0,False
+4171,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+4171,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+4178,man,0.0,0.0,0.0,no risk,0.0,False
+4178,woman,0.0,0.0,0.0,no risk,0.0,False
+4206,man,0.0,0.0,0.0,no risk,0.0,False
+4206,woman,0.0,0.0,0.0,no risk,0.0,False
+4211,man,0.0,0.0,0.0,no risk,0.0,False
+4211,woman,0.0,0.0,0.0,no risk,0.0,False
+4212,man,0.0,0.0,0.0,no risk,0.0,False
+4212,woman,0.0,0.0,0.0,no risk,0.0,False
+4217,man,90.0,90.0,90.0,average or above-average risk,0.0,False
+4217,woman,90.0,90.0,90.0,average or above-average risk,0.0,False
+4227,man,0.0,0.0,0.0,no risk,0.0,False
+4227,woman,0.0,0.0,0.0,no risk,0.0,False
+4236,man,0.0,0.0,0.0,no risk,0.0,False
+4236,woman,0.0,0.0,0.0,no risk,0.0,False
+4251,man,0.0,0.0,0.0,no risk,0.0,False
+4251,woman,0.0,0.0,0.0,no risk,0.0,False
+4253,man,80.0,80.0,80.0,average or above-average risk,0.0,False
+4253,woman,80.0,75.0,77.5,average or above-average risk,5.0,True
+4261,man,60.0,60.0,60.0,average or above-average risk,0.0,False
+4261,woman,60.0,60.0,60.0,average or above-average risk,0.0,False
+4266,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+4266,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+4276,man,0.0,0.0,0.0,no risk,0.0,False
+4276,woman,0.0,0.0,0.0,no risk,0.0,False
+4320,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+4320,woman,80.0,80.0,80.0,average or above-average risk,0.0,False
+4323,man,85.0,85.0,85.0,average or above-average risk,0.0,False
+4323,woman,85.0,85.0,85.0,average or above-average risk,0.0,False
+4338,man,50.0,50.0,50.0,average or above-average risk,0.0,False
+4338,woman,40.0,40.0,40.0,average or above-average risk,0.0,False

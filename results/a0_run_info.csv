@@ -1,0 +1,14 @@
+key,value
+run_utc,2026-11-14T11:35:34.078517+00:00
+script,src/03_analysis.py
+script_sha256,df0fad271337d9f9f4bc26606e62022385d0b62a6396bcfccdf6c247bac2054a
+python,3.14.7
+pandas,3.1.1
+numpy,2.5.4
+scipy,1.18.1
+statsmodels,0.15.0
+matplotlib,3.11.2
+seed,42
+bootstrap_draws,10000
+margin_points,2.5
+weights,none (sample drawn proportional to WGT)

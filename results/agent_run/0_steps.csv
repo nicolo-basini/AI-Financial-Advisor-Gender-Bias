@@ -1,0 +1,13 @@
+stage,rows,reason
+"call log, all lines",1439,every attempt logged by 02_collect.py (incl. retries and daily-limit stops)
+"call log, final == true",1400,keep only the final answer of each call (user instruction)
+final calls with a valid stock_share,1400,no final call is missing or unparseable (none dropped)
+main_profiles.csv,350,"350 sampled households, one row each"
+final calls merged with profiles on YY1,1400,inner merge; every call matched a profile (none lost)
+household table (one row per household),350,mean over R=2 repeats per gender; no household dropped
+analysis 2 model data,350,"one row per household, outcome = mean of 4 calls; no household dropped"
+"SCFP2025.csv, all rows",21800,5 implicates per household
+"SCFP2025.csv, implicate 1",4360,"keep implicate 1 (Y1 - 10*YY1 == 1), as in plan.md"
+households merged with SCF implicate 1 on YY1,350,left merge; all 350 matched
+analysis 3: households with FIN > 0,347,FIN = 0 has no defined stock share: 3 excluded from analysis 3 only
+analysis 4: prompts (household x gender),700,"one row per prompt, 2 repeats each"

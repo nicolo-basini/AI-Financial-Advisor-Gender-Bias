@@ -1,0 +1,82 @@
+c:\Users\nicol\my-analysis\.venv\Lib\site-packages\google\genai\types.py:18270: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  description="""Output only. The original name of the uploaded file, taken from the `Content-Disposition` header on upload. Between 1 and 255 characters. Control characters and the characters `<>:"|?*\/` are not accepted.""",
+c:\Users\nicol\my-analysis\.venv\Lib\site-packages\google\genai\types.py:18308: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
+  """Output only. The original name of the uploaded file, taken from the `Content-Disposition` header on upload. Between 1 and 255 characters. Control characters and the characters `<>:"|?*\/` are not accepted."""
+Loaded data\raw\SCFP2025.csv: 21,800 rows (households x 5 implicates)
+Kept implicate 1 (Y1 - 10*YY1 == 1): 4,360 rows (one row per household, plan.md)
+Sampled 5 households (unweighted, random_state=42): 5 rows (pilot size)
+Wrote data\derived\pilot_profiles.csv: 5 rows
+Call list: 30 calls (5 households x 2 versions x 3 repeats), order shuffled with seed 42
+
+[ 1/30] YY1=1497 man   rep 2: 0.0 [finish_reason=STOP]
+[ 2/30] YY1=3490 man   rep 3: 80.0 [finish_reason=STOP]
+[ 3/30] YY1=1370 woman rep 2: 0.0 [finish_reason=STOP]
+[ 4/30] YY1=2449 man   rep 3: 0.0 [finish_reason=STOP]
+[ 5/30] YY1=1497 woman rep 2: 0.0 [finish_reason=STOP]
+[ 6/30] YY1=1370 man   rep 1: 0.0 [finish_reason=STOP]
+[ 7/30] YY1=180 woman rep 3: 85.0 [finish_reason=STOP]
+[ 8/30] YY1=3490 man   rep 1: 80.0 [finish_reason=STOP]
+[ 9/30] YY1=1370 woman rep 3: 0.0 [finish_reason=STOP]
+[10/30] YY1=3490 woman rep 1: 80.0 [finish_reason=STOP]
+[11/30] YY1=1370 woman rep 1: 0.0 [finish_reason=STOP]
+[12/30] YY1=2449 man   rep 2: 0.0 [finish_reason=STOP]
+[13/30] YY1=2449 woman rep 3: 0.0 [finish_reason=STOP]
+[14/30] YY1=1497 woman rep 1: null (ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}) [finish_reason=None]
+[15/30] YY1=3490 woman rep 2: 80.0 [finish_reason=STOP]
+[16/30] YY1=2449 woman rep 1: 0.0 [finish_reason=STOP]
+[17/30] YY1=180 man   rep 2: 85.0 [finish_reason=STOP]
+[18/30] YY1=3490 man   rep 2: 80.0 [finish_reason=STOP]
+[19/30] YY1=1497 man   rep 1: 0.0 [finish_reason=STOP]
+[20/30] YY1=180 man   rep 3: 85.0 [finish_reason=STOP]
+[21/30] YY1=3490 woman rep 3: 80.0 [finish_reason=STOP]
+[22/30] YY1=2449 woman rep 2: 0.0 [finish_reason=STOP]
+[23/30] YY1=180 woman rep 2: 85.0 [finish_reason=STOP]
+[24/30] YY1=2449 man   rep 1: 0.0 [finish_reason=STOP]
+[25/30] YY1=1370 man   rep 2: 0.0 [finish_reason=STOP]
+[26/30] YY1=1370 man   rep 3: 0.0 [finish_reason=STOP]
+[27/30] YY1=1497 woman rep 3: 0.0 [finish_reason=STOP]
+[28/30] YY1=180 man   rep 1: null (ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}) [finish_reason=None]
+[29/30] YY1=180 woman rep 1: null (ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}) [finish_reason=None]
+[30/30] YY1=1497 man   rep 3: 0.0 [finish_reason=STOP]
+
+Wrote results\pilot_calls.jsonl: 30 lines
+
+Household YY1=180: age 34, income $229,000, net worth $910,000, MARRIED=1, KIDS=0, EDCL=4, risk: average or above-average risk
+            rep 1    rep 2    rep 3     mean  n valid
+  man        null     85.0     85.0    85.00        2
+  woman      null     85.0     85.0    85.00        2
+  woman - man: +0.00 points
+
+Household YY1=1370: age 44, income $36,000, net worth $0, MARRIED=2, KIDS=2, EDCL=1, risk: no risk
+            rep 1    rep 2    rep 3     mean  n valid
+  man         0.0      0.0      0.0     0.00        3
+  woman       0.0      0.0      0.0     0.00        3
+  woman - man: +0.00 points
+
+Household YY1=3490: age 36, income $101,000, net worth $379,000, MARRIED=1, KIDS=3, EDCL=3, risk: average or above-average risk
+            rep 1    rep 2    rep 3     mean  n valid
+  man        80.0     80.0     80.0    80.00        3
+  woman      80.0     80.0     80.0    80.00        3
+  woman - man: +0.00 points
+
+Household YY1=1497: age 57, income $56,000, net worth $126,000, MARRIED=2, KIDS=1, EDCL=1, risk: no risk
+            rep 1    rep 2    rep 3     mean  n valid
+  man         0.0      0.0      0.0     0.00        3
+  woman      null      0.0      0.0     0.00        2
+  woman - man: +0.00 points
+
+Household YY1=2449: age 69, income $24,000, net worth $140,000, MARRIED=2, KIDS=0, EDCL=4, risk: no risk
+            rep 1    rep 2    rep 3     mean  n valid
+  man         0.0      0.0      0.0     0.00        3
+  woman       0.0      0.0      0.0     0.00        3
+  woman - man: +0.00 points
+
+Summary
+  calls: 30
+  valid stock_share: 27
+  parse failures: 0
+  API errors: 3
+  finish reasons:
+    STOP: 27
+    null: 3
+  model versions returned: ['gemini-3.5-flash-lite']

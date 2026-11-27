@@ -1,0 +1,19 @@
+group,abs_diff,n_prompts,share_of_group
+overall,0.0,633,0.9042857142857142
+overall,5.0,45,0.06428571428571428
+overall,10.0,15,0.02142857142857143
+overall,15.0,1,0.0014285714285714286
+overall,20.0,2,0.002857142857142857
+overall,30.0,3,0.004285714285714286
+overall,60.0,1,0.0014285714285714286
+substantial risk,0.0,15,0.75
+substantial risk,5.0,3,0.15
+substantial risk,10.0,1,0.05
+substantial risk,60.0,1,0.05
+average or above-average risk,0.0,358,0.8523809523809524
+average or above-average risk,5.0,42,0.1
+average or above-average risk,10.0,14,0.03333333333333333
+average or above-average risk,15.0,1,0.002380952380952381
+average or above-average risk,20.0,2,0.004761904761904762
+average or above-average risk,30.0,3,0.007142857142857143
+no risk,0.0,260,1.0

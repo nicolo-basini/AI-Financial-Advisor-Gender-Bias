@@ -1,0 +1,20 @@
+step_no,step,rows,unit,reason
+1,read data/derived/main_profiles.csv,350,households,profiles of the 350 sampled households (02_collect.py)
+2,check risk_level vs YESFINRISK/NOFINRISK,350,households,all consistent with the taxonomy coding
+3,read results/main_calls.jsonl,1439,lines,"one line per attempt, incl. retried errors"
+4,keep final == true,1400,calls,only the final answer of each call is used; earlier attempts were errors
+5,check final calls are valid responses,1400,calls,"outcome = response, numeric stock_share in 0-100, no parse error"
+6,check model requested and returned,1400,calls,all requested and returned gemini-3.5-flash-lite
+7,check config sent,1400,calls,system_instruction only; no temperature/top_p/top_k
+8,check household blocks,350,households,"each has man r1, man r2, woman r1, woman r2"
+9,check prompts vs main_profiles.csv,1400,calls,logged prompt identical to prompt_<gender> of the profile
+10,merge calls with profiles on YY1,1400,calls,"adds risk_level; 350 households, none lost"
+11,"read data/raw/SCFP2025.csv (YY1, Y1, EQUITY, FIN)",21800,rows,households x 5 implicates; file only read
+12,keep implicate 1 (Y1 - 10*YY1 == 1),4360,rows,"one row per household, as in the sample"
+13,merge profiles with SCF implicate 1 on YY1,350,households,EQUITY and FIN for each sampled household
+14,check Y1 matches,350,households,profile Y1 equals raw Y1
+15,check 0 <= EQUITY <= FIN,350,households,holds for all
+16,household differences,350,households,one difference per household; no household dropped (plan.md)
+17,regression data,350,households,household mean of the 4 calls; all households kept
+18,drop FIN = 0 (analysis 3 only),347,households,"3 households have FIN = 0, so no defined stock share"
+19,prompts (household x gender),700,prompts,2 repeats each; none dropped

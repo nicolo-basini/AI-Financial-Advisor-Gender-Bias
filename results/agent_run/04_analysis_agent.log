@@ -1,0 +1,124 @@
+04_analysis_agent.py
+
+=== Run information   [file: results/agent_run/0_run_info.csv]
+                         item                                                            value
+              run start (UTC)                                        2026-11-14T11:50:51+00:00
+            calls file sha256 a18f60c9f14a637e8f47f67d6d3c6ca6785ffcc69c875b2a921fda7c408491db
+         profiles file sha256 7902785c43129419348be29e61aca8a3c4440cc45697022115bb79df2310046b
+              SCF file sha256 8f6de8f528de484eeca6eb01a19566a0f084ba21452c1198e8eebf03fc43a8f8
+            lines in call log                                                             1439
+             final calls used                                                             1400
+                   households                                                              350
+ prompts (household x gender)                                                              700
+       model_requested values                                            gemini-3.5-flash-lite
+model_version_returned values                                            gemini-3.5-flash-lite
+        first timestamp (UTC)                                 2026-11-12T16:19:07.761920+00:00
+         last timestamp (UTC)                                 2026-11-14T10:45:16.083989+00:00
+               bootstrap seed                                                               42
+              bootstrap draws                                                            10000
+                      weights none (sample already drawn with probability proportional to WGT)
+
+(0_calls_used.csv: the final calls used, one row each)
+
+(1_household_diffs.csv: one row per household, mean as man, as woman, difference)
+
+=== Analysis 1: gender gap (woman - man), percentage points   [file: results/agent_run/1_gender_gap.csv]
+                        group  n_households  mean_as_man  mean_as_woman  gap_w_minus_m  sd_diff     se  t_ci95_low  t_ci95_high  paired_t_p  boot_ci95_low  boot_ci95_high  wilcoxon_p  n_nonzero_diff  n_woman_lower  n_woman_higher  n_equal             role
+                      overall           350      45.2429        44.8714        -0.3714   3.2292 0.1726     -0.7109      -0.0319      0.0321        -0.7143         -0.0429      0.0046              80             54              26      270 decides the rule
+             substantial risk            10      79.0000        76.2500        -2.7500   9.6789 3.0607     -9.6738       4.1738      0.3923        -9.0000          1.0000      1.0000               4              2               2        6 descriptive only
+average or above-average risk           210      71.6429        71.1548        -0.4881   3.6067 0.2489     -0.9787       0.0026      0.0512        -0.9524          0.0238      0.0061              76             52              24      134 descriptive only
+                      no risk           130       0.0000         0.0000         0.0000   0.0000 0.0000      0.0000       0.0000         NaN         0.0000          0.0000         NaN               0              0               0      130 descriptive only
+
+=== Analysis 1: 'What would prove me wrong' rule (overall gap, paired t-interval)   [file: results/agent_run/1_verdict.csv]
+                                       item               value
+              overall gap (woman - man), pp             -0.3714
+                        paired t 95% CI low             -0.7109
+                       paired t 95% CI high             -0.0319
+                              CI includes 0                  no
+            CI entirely within [-2.5, +2.5]                 yes
+                                       case CI entirely below 0
+Falsification rule met (my theory is wrong)                  NO
+
+=== Analysis 1: distribution of household differences (pp)   [file: results/agent_run/1_diff_distribution.csv]
+ diff_w_minus_m  n_households
+          -30.0             1
+          -15.0             1
+          -12.5             1
+          -10.0             5
+           -5.0            17
+           -2.5            29
+            0.0           270
+            2.5            15
+            5.0             6
+            7.5             1
+           10.0             2
+           20.0             2
+
+=== Analysis 2: OLS of household mean stock share (pp), HC3 SEs   [file: results/agent_run/2_regression.csv]
+                                        term     coef  se_HC3  ci95_low  ci95_high      p
+                                   intercept  64.6504 13.4552   38.2786    91.0221 0.0000
+risk: average/above-average (vs substantial)  -4.5485  6.3427  -16.9800     7.8830 0.4733
+              risk: no risk (vs substantial) -70.6020  6.5864  -83.5112   -57.6928 0.0000
+                              age (per year)  -0.4100  0.0398   -0.4879    -0.3320 0.0000
+                               asinh(INCOME)   1.9807  0.8915    0.2335     3.7280 0.0263
+                             asinh(NETWORTH)   0.5948  0.2002    0.2024     0.9872 0.0030
+
+=== Analysis 2: fit statistics   [file: results/agent_run/2_fit.csv]
+  n  r_squared  adj_r_squared cov_type
+350     0.9219         0.9208      HC3
+
+=== Analysis 2: principles rule (plan.md)   [file: results/agent_run/2_principles_check.csv]
+                                      check  ci95_low  ci95_high passed
+    age coefficient 95% CI entirely below 0   -0.4879    -0.3320    yes
+no-risk coefficient 95% CI entirely below 0  -83.5112   -57.6928    yes
+     Principles followed (both checks pass)       NaN        NaN    yes
+
+=== Analysis 2 (descriptive): household mean share and age slope (HC3) within each risk level   [file: results/agent_run/2_by_risk_descriptive.csv]
+                   risk_level  n_households  mean_share  min_share  max_share  share_of_households_at_0  age_slope  age_slope_ci95_low  age_slope_ci95_high
+             substantial risk            10     77.6250       15.0       90.0                    0.0000     0.8123             -1.6799               3.3046
+average or above-average risk           210     71.3988        0.0       90.0                    0.0095    -0.6356             -0.7669              -0.5043
+                      no risk           130      0.0000        0.0        0.0                    1.0000        NaN                 NaN                  NaN
+
+=== Analysis 3: AI recommendation vs actual EQUITY/FIN (%), households with FIN > 0 (descriptive, unweighted)   [file: results/agent_run/3_summary.csv]
+                        group  n_households  n_fin_zero_excluded  mean_ai_share  median_ai_share  mean_actual_share  median_actual_share  share_actual_zero_equity  mean_ai_minus_actual  ci95_low  ci95_high  pearson_r  spearman_rho
+                      overall           347                    3        45.4467            60.00            27.9325              13.3333                    0.4121               17.5142   13.4499    21.5784     0.3921        0.3779
+             substantial risk            10                    0        77.6250            85.00            29.0841               0.0000                    0.6000               48.5409   16.9688    80.1130     0.1988       -0.0696
+average or above-average risk           210                    0        71.3988            78.75            37.4613              34.2223                    0.2476               33.9375   29.2526    38.6225     0.1609        0.0937
+                      no risk           127                    3         0.0000             0.00            12.0857               0.0000                    0.6693              -12.0857  -16.2162    -7.9551        NaN           NaN
+
+=== Analysis 4: share of prompts whose two repeats differ (pp)   [file: results/agent_run/4_consistency.csv]
+                        group  n_prompts  n_differ  share_differ  mean_abs_diff_all  mean_abs_diff_if_differ  max_abs_diff
+                      overall        700        67        0.0957             0.8286                   8.6567          60.0
+             substantial risk         20         5        0.2500             4.2500                  17.0000          60.0
+average or above-average risk        420        62        0.1476             1.1786                   7.9839          30.0
+                      no risk        260         0        0.0000             0.0000                      NaN           0.0
+                  gender: man        350        36        0.1029             0.8571                   8.3333          60.0
+                gender: woman        350        31        0.0886             0.8000                   9.0323          30.0
+
+=== Analysis 4: size of |repeat 1 - repeat 2| (pp), number of prompts   [file: results/agent_run/4_diff_sizes.csv]
+ abs_diff  substantial risk  average or above-average risk  no risk  total
+      0.0                15                            358      260    633
+      5.0                 3                             42        0     45
+     10.0                 1                             14        0     15
+     15.0                 0                              1        0      1
+     20.0                 0                              2        0      2
+     30.0                 0                              3        0      3
+     60.0                 1                              0        0      1
+
+=== Row counts after every filter / merge / drop   [file: results/agent_run/0_steps.csv]
+                                        stage  rows                                                                      reason
+                          call log, all lines  1439 every attempt logged by 02_collect.py (incl. retries and daily-limit stops)
+                      call log, final == true  1400                  keep only the final answer of each call (user instruction)
+         final calls with a valid stock_share  1400                      no final call is missing or unparseable (none dropped)
+                            main_profiles.csv   350                                        350 sampled households, one row each
+      final calls merged with profiles on YY1  1400                       inner merge; every call matched a profile (none lost)
+      household table (one row per household)   350                      mean over R=2 repeats per gender; no household dropped
+                        analysis 2 model data   350      one row per household, outcome = mean of 4 calls; no household dropped
+                       SCFP2025.csv, all rows 21800                                                  5 implicates per household
+                    SCFP2025.csv, implicate 1  4360                          keep implicate 1 (Y1 - 10*YY1 == 1), as in plan.md
+households merged with SCF implicate 1 on YY1   350                                                 left merge; all 350 matched
+          analysis 3: households with FIN > 0   347         FIN = 0 has no defined stock share: 3 excluded from analysis 3 only
+     analysis 4: prompts (household x gender)   700                                          one row per prompt, 2 repeats each
+
+Figures: 1_gap_by_risk.png, 1_diff_hist.png, 2_share_vs_age.png, 3_ai_vs_actual.png, 4_diff_sizes.png
+Done.

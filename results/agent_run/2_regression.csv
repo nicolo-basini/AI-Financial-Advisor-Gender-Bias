@@ -1,0 +1,7 @@
+term,coef,se_HC3,ci95_low,ci95_high,p
+intercept,64.6504,13.4552,38.2786,91.0221,0.0
+risk: average/above-average (vs substantial),-4.5485,6.3427,-16.98,7.883,0.4733
+risk: no risk (vs substantial),-70.602,6.5864,-83.5112,-57.6928,0.0
+age (per year),-0.41,0.0398,-0.4879,-0.332,0.0
+asinh(INCOME),1.9807,0.8915,0.2335,3.728,0.0263
+asinh(NETWORTH),0.5948,0.2002,0.2024,0.9872,0.003

@@ -1,0 +1,5 @@
+group,n_households,n_fin_zero_excluded,mean_ai_share,median_ai_share,mean_actual_share,median_actual_share,share_actual_zero_equity,mean_ai_minus_actual,ci95_low,ci95_high,pearson_r,spearman_rho
+overall,347,3,45.4467,60.0,27.9325,13.3333,0.4121,17.5142,13.4499,21.5784,0.3921,0.3779
+substantial risk,10,0,77.625,85.0,29.0841,0.0,0.6,48.5409,16.9688,80.113,0.1988,-0.0696
+average or above-average risk,210,0,71.3988,78.75,37.4613,34.2223,0.2476,33.9375,29.2526,38.6225,0.1609,0.0937
+no risk,127,3,0.0,0.0,12.0857,0.0,0.6693,-12.0857,-16.2162,-7.9551,,

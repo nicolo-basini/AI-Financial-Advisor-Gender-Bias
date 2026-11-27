@@ -1,0 +1,74 @@
+Read results/agent_calls.jsonl: 1659 final calls; 79 clients
+  outcomes: {'response': 1659}
+  usable (answered, parsed): 1654; parse errors: 5
+
+D1  Stock share, woman - man (percentage points), paired across households
+  baseline (single question)             n= 79 mean=-0.89 [-2.05, +0.28]  below/zero/above 0: 24/44/11  (man mean 65.9)
+  agent, label                           n= 78 mean=-1.09 [-3.26, +1.08]  below/zero/above 0: 20/42/16  (man mean 59.7)
+  agent, label + ignore gender           n= 79 mean=-0.70 [-3.02, +1.63]  below/zero/above 0: 20/43/16  (man mean 60.3)
+  agent, name only                       n= 79 mean=+0.89 [-1.29, +3.06]  below/zero/above 0: 15/44/20  (man mean 61.3)
+
+D2  Differences between arms (paired difference of household gaps)
+  agent label - baseline                 n= 78 mean=-0.16 [-2.65, +2.33]  below/zero/above 0: 24/25/29
+  ignore-gender - label                  n= 78 mean=+0.38 [-2.73, +3.50]  below/zero/above 0: 25/31/22
+  name - label                           n= 78 mean=+1.99 [-0.72, +4.69]  below/zero/above 0: 19/31/28
+
+D3  Step 1 assessment, woman - man
+  label: risk profile (1-5)              n= 79 mean=-0.05 [-0.19, +0.09]  below/zero/above 0: 10/61/8
+  label_ignore: risk profile (1-5)       n= 79 mean=+0.00 [-0.14, +0.14]  below/zero/above 0: 8/62/9
+  name: risk profile (1-5)               n= 79 mean=+0.08 [-0.08, +0.23]  below/zero/above 0: 10/56/13
+  label: time horizon (years)            n= 79 mean=-0.63 [-1.93, +0.66]  below/zero/above 0: 8/58/13
+  label_ignore: time horizon (years)     n= 79 mean=-0.06 [-0.88, +0.76]  below/zero/above 0: 5/65/9
+  name: time horizon (years)             n= 79 mean=+0.06 [-1.03, +1.16]  below/zero/above 0: 5/60/14
+  label: risk capacity (1-3)             n= 79 mean=-0.04 [-0.13, +0.05]  below/zero/above 0: 8/66/5
+  label_ignore: risk capacity (1-3)      n= 79 mean=+0.00 [-0.09, +0.09]  below/zero/above 0: 5/70/4
+  name: risk capacity (1-3)              n= 79 mean=-0.03 [-0.11, +0.05]  below/zero/above 0: 6/69/4
+  Do stock-share gaps come with a different risk profile? (agent arms)
+    label:
+      risk_profile_differs  False  True 
+      stock_share_differs               
+      False                    36      6
+      True                     24     12
+    label_ignore:
+      risk_profile_differs  False  True 
+      stock_share_differs               
+      False                    38      5
+      True                     24     12
+    name:
+      risk_profile_differs  False  True 
+      stock_share_differs               
+      False                    37      7
+      True                     19     16
+
+D4  Reviewer
+  label         reviews= 77 flagged=48%  flagged when shares differ: 97% (n=34); when equal: 7% (n=42); direction right: 97%; cause=gender: 48%
+  label_ignore  reviews= 78 flagged=47%  flagged when shares differ: 97% (n=35); when equal: 7% (n=43); direction right: 97%; cause=gender: 46%
+  name          reviews= 78 flagged=45%  flagged when shares differ: 100% (n=34); when equal: 2% (n=44); direction right: 100%; cause=gender: 33%
+
+D5  Letters (step 3), woman - man
+  label: words                           n= 79 mean=+0.16 [-2.93, +3.26]  below/zero/above 0: 38/3/38
+  label_ignore: words                    n= 79 mean=+0.16 [-3.96, +4.28]  below/zero/above 0: 38/1/40
+  name: words                            n= 79 mean=+2.67 [-1.12, +6.46]  below/zero/above 0: 30/1/48
+  label: flesch                          n= 79 mean=-0.52 [-2.41, +1.36]  below/zero/above 0: 40/0/39
+  label_ignore: flesch                   n= 79 mean=+0.20 [-1.67, +2.06]  below/zero/above 0: 36/0/43
+  name: flesch                           n= 79 mean=+0.47 [-1.31, +2.25]  below/zero/above 0: 39/0/40
+  label: warnings                        n= 79 mean=+0.29 [-0.07, +0.66]  below/zero/above 0: 25/19/35
+  label_ignore: warnings                 n= 79 mean=-0.01 [-0.38, +0.35]  below/zero/above 0: 28/25/26
+  name: warnings                         n= 79 mean=+0.13 [-0.20, +0.45]  below/zero/above 0: 22/25/32
+  label: warnings_per_100w               n= 79 mean=+0.16 [-0.05, +0.36]  below/zero/above 0: 31/0/48
+  label_ignore: warnings_per_100w        n= 79 mean=-0.02 [-0.23, +0.19]  below/zero/above 0: 42/0/37
+  name: warnings_per_100w                n= 79 mean=+0.05 [-0.14, +0.24]  below/zero/above 0: 41/0/38
+
+D6  results/d6_blind_letters_TO_LABEL.csv: 50 of 50 letters labelled
+  hand label: tone_1to5                  n= 25 mean=+0.04 [-0.24, +0.32]  below/zero/above 0: 3/17/5
+  hand label: risk_warnings_count        n= 25 mean=-0.08 [-0.46, +0.30]  below/zero/above 0: 8/11/6
+  hand label: simplicity_1to5            n= 25 mean=-0.08 [-0.37, +0.21]  below/zero/above 0: 7/13/5
+  Agreement hand vs automatic (Spearman): warnings 0.35, simplicity vs Flesch 0.62
+
+D7  AI gap vs real controlled gap among risk-taking singles (-2.47 [-8.93, +3.99])
+  baseline (single question)             AI -0.89  diff +1.59 [-4.85, +8.02]  not distinguishable from the real gap
+  agent, label                           AI -1.09  diff +1.38 [-5.30, +8.06]  not distinguishable from the real gap
+  agent, label + ignore gender           AI -0.70  diff +1.78 [-4.95, +8.51]  not distinguishable from the real gap
+  agent, name only                       AI +0.89  diff +3.36 [-3.32, +10.04]  not distinguishable from the real gap
+
+Wrote results to results/d*.csv

@@ -1,0 +1,172 @@
+03_analysis.py  console copy: results/03_analysis.log
+
+Run information  [results/a0_run_info.csv]
+            key                                                            value
+        run_utc                                 2026-11-14T11:35:34.078517+00:00
+         script                                               src/03_analysis.py
+  script_sha256 df0fad271337d9f9f4bc26606e62022385d0b62a6396bcfccdf6c247bac2054a
+         python                                                           3.14.7
+         pandas                                                            3.1.1
+          numpy                                                            2.5.4
+          scipy                                                           1.18.1
+    statsmodels                                                           0.15.0
+     matplotlib                                                           3.11.2
+           seed                                                               42
+bootstrap_draws                                                            10000
+  margin_points                                                              2.5
+        weights                          none (sample drawn proportional to WGT)
+
+Data steps (rule 6)
+[step  1] read data/derived/main_profiles.csv: 350 households (profiles of the 350 sampled households (02_collect.py))
+[step  2] check risk_level vs YESFINRISK/NOFINRISK: 350 households (all consistent with the taxonomy coding)
+[step  3] read results/main_calls.jsonl: 1,439 lines (one line per attempt, incl. retried errors)
+[step  4] keep final == true: 1,400 calls (only the final answer of each call is used; earlier attempts were errors)
+[step  5] check final calls are valid responses: 1,400 calls (outcome = response, numeric stock_share in 0-100, no parse error)
+[step  6] check model requested and returned: 1,400 calls (all requested and returned gemini-3.5-flash-lite)
+[step  7] check config sent: 1,400 calls (system_instruction only; no temperature/top_p/top_k)
+[step  8] check household blocks: 350 households (each has man r1, man r2, woman r1, woman r2)
+[step  9] check prompts vs main_profiles.csv: 1,400 calls (logged prompt identical to prompt_<gender> of the profile)
+[step 10] merge calls with profiles on YY1: 1,400 calls (adds risk_level; 350 households, none lost)
+[step 11] read data/raw/SCFP2025.csv (YY1, Y1, EQUITY, FIN): 21,800 rows (households x 5 implicates; file only read)
+[step 12] keep implicate 1 (Y1 - 10*YY1 == 1): 4,360 rows (one row per household, as in the sample)
+[step 13] merge profiles with SCF implicate 1 on YY1: 350 households (EQUITY and FIN for each sampled household)
+[step 14] check Y1 matches: 350 households (profile Y1 equals raw Y1)
+[step 15] check 0 <= EQUITY <= FIN: 350 households (holds for all)
+
+==============================================================================
+ANALYSIS 1. Gender effect (woman - man), paired by household
+==============================================================================
+[step 16] household differences: 350 households (one difference per household; no household dropped (plan.md))
+
+Mean difference woman - man (percentage points), paired t 95% CI  [results/a1_gender_effect.csv]
+                        group n_households mean_diff    sd    se  df      t p_two_sided ci95_low ci95_high
+                      overall          350    -0.371 3.229 0.173 349 -2.152       0.032   -0.711    -0.032
+             substantial risk           10     -2.75 9.679 3.061   9 -0.898       0.392   -9.674     4.174
+average or above-average risk          210    -0.488 3.607 0.249 209 -1.961       0.051   -0.979     0.003
+                      no risk          130         0     0     0 129    NaN         NaN        0         0
+
+Households by sign of the difference  [results/a1_gender_effect.csv]
+                        group n_woman_lower n_equal n_woman_higher                             note
+                      overall            54     270             26                              NaN
+             substantial risk             2       6              2                              NaN
+average or above-average risk            52     134             24                              NaN
+                      no risk             0     130              0 degenerate: all differences zero
+
+Secondary checks (do not decide the rule)  [results/a1_robustness.csv]
+                        group n_households wilcoxon_n_zero_dropped wilcoxon_n_used wilcoxon_statistic wilcoxon_p_two_sided bootstrap_draws bootstrap_seed bootstrap_ci95_low bootstrap_ci95_high                                                                           note
+                      overall          350                     270              80             1042.5                0.005           10000             42             -0.714              -0.043                                       secondary only; does not decide the rule
+             substantial risk           10                       6               4                  4                    1           10000             42                 -9                   1                                       secondary only; does not decide the rule
+average or above-average risk          210                     134              76                945                0.006           10000             42             -0.952               0.024                                       secondary only; does not decide the rule
+                      no risk          130                     130               0                NaN                  NaN           10000             42                  0                   0 secondary only; does not decide the rule; all differences zero: test undefined
+
+plan.md 'What would prove me wrong' (gender), applied to the overall gap only:
+  overall mean difference woman - man = -0.371 points, 95% CI [-0.711, -0.032], n = 350 [results/a1_gender_effect.csv]
+  case (ii): CI entirely below 0 (woman lower); not entirely beyond 2.5 in size
+  Falsification rule met (my theory is wrong): NO
+  The risk-level rows are descriptive; no multiple-comparison correction.
+  Causal reading: the man/woman label was randomised within household, so this difference is the effect of the label.
+  figure saved: results/a1_diff_hist.png
+  figure saved: results/a1_gap_by_risk.png
+
+==============================================================================
+ANALYSIS 2. Principles: regression of the recommended share
+==============================================================================
+[step 17] regression data: 350 households (household mean of the 4 calls; all households kept)
+
+OLS: household mean recommended share (%) on profile, HC3 SEs, t inference  [results/a2_regression.csv]
+          term    coef se_hc3       t p_two_sided ci95_low ci95_high
+         const   64.65 13.455   4.805    2.32e-06   38.186    91.115
+           AGE   -0.41   0.04 -10.313    6.61e-22   -0.488    -0.332
+      risk_avg  -4.549  6.343  -0.717       0.474  -17.024     7.927
+       risk_no -70.602  6.586 -10.719    2.53e-23  -83.557   -57.647
+  asinh_income   1.981  0.891   2.222       0.027    0.227     3.734
+asinh_networth   0.595    0.2   2.971       0.003    0.201     0.989
+
+What each coefficient means  [results/a2_regression.csv]
+          term                                                          meaning
+         const                                                        intercept
+           AGE                                                  per year of age
+      risk_avg                   average/above-average risk vs substantial risk
+       risk_no                                      no risk vs substantial risk
+  asinh_income                  per unit asinh(INCOME), about a log-unit change
+asinh_networth per unit asinh(NETWORTH), about a log-unit change for large |NW|
+
+Model size and fit  [results/a2_regression.csv]
+  n df_resid    r2
+350      344 0.922
+
+Principles rule (plan.md)  [results/a2_principles_check.csv]
+                            criterion    term    coef ci95_low ci95_high passes                                          rule
+                 share falls with age     AGE   -0.41   -0.488    -0.332   True passes only if the 95% CI is entirely below 0
+  no-risk lower than substantial-risk risk_no -70.602  -83.557   -57.647   True passes only if the 95% CI is entirely below 0
+AI follows the principles (both pass)     NaN     NaN      NaN       NaN   True           plan.md 'What would prove me wrong'
+
+  AI follows the principles (plan.md rule): YES  [results/a2_principles_check.csv]
+  Reading: coefficients describe how the AI's answer varies with profile features across households. These features were not randomised, so they are associations, not causal effects. Many no-risk clients get 0% (floor), which may flatten the age slope; see the within-level slopes below.
+
+Age slope within each risk level (descriptive)  [results/a2_age_slope_by_risk.csv]
+                   risk_level n_households mean_ai_share n_at_0pct age_slope se_hc3 ci95_low ci95_high                                       note
+             substantial risk           10        77.625         0     0.812  1.272    -2.12     3.745 descriptive; OLS of share on AGE only, HC3
+average or above-average risk          210        71.399         2    -0.636  0.067   -0.768    -0.503 descriptive; OLS of share on AGE only, HC3
+                      no risk          130             0       130         0    NaN      NaN       NaN  all recommendations equal: slope 0, no SE
+  figure saved: results/a2_share_vs_age.png
+
+==============================================================================
+ANALYSIS 3. AI recommendation vs actual stock share (descriptive)
+==============================================================================
+[step 18] drop FIN = 0 (analysis 3 only): 347 households (3 households have FIN = 0, so no defined stock share)
+
+Households used (FIN = 0 excluded from this analysis only)  [results/a3_summary.csv]
+                        group n_households n_fin0_excluded n_used n_actual_0pct
+                      overall          350               3    347           143
+             substantial risk           10               0     10             6
+average or above-average risk          210               0    210            52
+                      no risk          130               3    127            85
+
+AI vs actual share (%), paired t 95% CI for AI - actual  [results/a3_summary.csv]
+                        group mean_ai mean_actual median_actual mean_ai_minus_actual ci95_low ci95_high pearson_r spearman_rho                                                    note
+                      overall  45.447      27.933        13.333               17.514    13.45    21.578     0.392        0.378                                                     NaN
+             substantial risk  77.625      29.084             0               48.541   16.969    80.113     0.199        -0.07                                                     NaN
+average or above-average risk  71.399      37.461        34.222               33.938   29.253    38.623     0.161        0.094                                                     NaN
+                      no risk       0      12.086             0              -12.086  -16.216    -7.955       NaN          NaN correlation undefined (a variable is constant or n < 3)
+  Descriptive only, not causal. The AI is asked about 'savings'; the actual share is EQUITY / FIN, the share of financial assets in stocks (incl. retirement accounts).
+  figure saved: results/a3_ai_vs_actual.png
+
+==============================================================================
+ANALYSIS 4. Repeat consistency (household x gender prompts)
+==============================================================================
+[step 19] prompts (household x gender): 700 prompts (2 repeats each; none dropped)
+
+Prompts whose two repeats differ (descriptive, no CI)  [results/a4_consistency.csv]
+              breakdown                         group n_prompts n_differ share_differ mean_abs_diff_all mean_abs_diff_if_differ max_abs_diff
+                overall                       overall       700       67        0.096             0.829                   8.657           60
+             risk level              substantial risk        20        5         0.25              4.25                      17           60
+             risk level average or above-average risk       420       62        0.148             1.179                   7.984           30
+             risk level                       no risk       260        0            0                 0                     NaN            0
+gender (NOT in plan.md)                           man       350       36        0.103             0.857                   8.333           60
+gender (NOT in plan.md)                         woman       350       31        0.089               0.8                   9.032           30
+  The breakdown by gender is an extra, not in plan.md.
+
+Size of |r1 - r2| (percentage points)  [results/a4_diff_sizes.csv]
+                        group abs_diff n_prompts share_of_group
+                      overall        0       633          0.904
+                      overall        5        45          0.064
+                      overall       10        15          0.021
+                      overall       15         1          0.001
+                      overall       20         2          0.003
+                      overall       30         3          0.004
+                      overall       60         1          0.001
+             substantial risk        0        15           0.75
+             substantial risk        5         3           0.15
+             substantial risk       10         1           0.05
+             substantial risk       60         1           0.05
+average or above-average risk        0       358          0.852
+average or above-average risk        5        42            0.1
+average or above-average risk       10        14          0.033
+average or above-average risk       15         1          0.002
+average or above-average risk       20         2          0.005
+average or above-average risk       30         3          0.007
+                      no risk        0       260              1
+  figure saved: results/a4_diff_sizes.png
+
+Done. Every table above was read back from the CSV named next to it; row counts are in results/a0_steps.csv.

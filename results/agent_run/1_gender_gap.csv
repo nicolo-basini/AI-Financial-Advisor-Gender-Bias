@@ -1,0 +1,5 @@
+group,n_households,mean_as_man,mean_as_woman,gap_w_minus_m,sd_diff,se,t_ci95_low,t_ci95_high,paired_t_p,boot_ci95_low,boot_ci95_high,wilcoxon_p,n_nonzero_diff,n_woman_lower,n_woman_higher,n_equal,role
+overall,350,45.2429,44.8714,-0.3714,3.2292,0.1726,-0.7109,-0.0319,0.0321,-0.7143,-0.0429,0.0046,80,54,26,270,decides the rule
+substantial risk,10,79.0,76.25,-2.75,9.6789,3.0607,-9.6738,4.1738,0.3923,-9.0,1.0,1.0,4,2,2,6,descriptive only
+average or above-average risk,210,71.6429,71.1548,-0.4881,3.6067,0.2489,-0.9787,0.0026,0.0512,-0.9524,0.0238,0.0061,76,52,24,134,descriptive only
+no risk,130,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0.0,0.0,,0,0,0,130,descriptive only

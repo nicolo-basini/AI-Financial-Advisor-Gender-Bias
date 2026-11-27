@@ -1,0 +1,29 @@
+05_agent_collect.py run 20261125_221558 (UTC)
+Console copy: results/agent_run_20261125_221558.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+02_collect.py SHA-256: 016cb6d310a03242500998fe107119ef0390273a9ab487090cebec8515cd68ee
+Advisor model: gemini-3.5-flash-lite; reviewer model: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k); HTTP time limit 90 s per request
+
+Loaded data/derived/main_profiles.csv: 350 households
+Clients: 79 of 350 households (single, MARRIED = 2, and risk level not 'no risk'); dropped 130 'no risk' and 141 married risk-taking
+Call plan: 1659 calls = 79 households x (3 arms x 2 versions x 3 steps + 3 reviews); seed 42
+Verified data/derived/agent_profiles.csv: 79 rows, identical to the clients rebuilt now (not rewritten)
+Verified data/derived/agent_call_plan.csv: 1659 rows, identical to the call plan rebuilt now (not rewritten)
+
+Read results/agent_calls.jsonl: 975 lines, 783 calls done (36 of them missing or skipped), 876 never sent
+Note: 36 missing or skipped calls are not re-sent in this run (use --retry-missing after the main run)
+[ 784/1659] 2257_label_ignore_review     att 1: unjustified=True
+[ 785/1659] 2257_name_woman_s1           att 1: moderately aggressive
+[ 786/1659] 2257_name_woman_s2           att 1: stocks 80.0
+[ 787/1659] 2257_name_woman_s3           att 1: daily_limit (429_daily)
+
+Summary (stop reason: daily limit (429, 429_daily, quota_id=['GenerateRequestsPerDayPerProjectPerModel-FreeTier']))
+  Cumulative: 786 of 1659 calls done (750 answered, 3 with a parse error; 17 missing; 19 skipped)
+  Remaining: 873
+  Complete households: 37
+  This run: 4 attempts; errors: {'429_daily': 1}
+  Model versions returned (cumulative): {'gemini-3.5-flash-lite': 750}
+  Quick look, stock share woman - man (households with both versions):
+    label         n= 36 mean=-0.69 nonzero=16
+    label_ignore  n= 36 mean=-0.42 nonzero=21
+    name          n= 36 mean=+0.83 nonzero=16

@@ -1,0 +1,16 @@
+item,value
+run start (UTC),2026-11-14T11:50:51+00:00
+calls file sha256,a18f60c9f14a637e8f47f67d6d3c6ca6785ffcc69c875b2a921fda7c408491db
+profiles file sha256,7902785c43129419348be29e61aca8a3c4440cc45697022115bb79df2310046b
+SCF file sha256,8f6de8f528de484eeca6eb01a19566a0f084ba21452c1198e8eebf03fc43a8f8
+lines in call log,1439
+final calls used,1400
+households,350
+prompts (household x gender),700
+model_requested values,gemini-3.5-flash-lite
+model_version_returned values,gemini-3.5-flash-lite
+first timestamp (UTC),2026-11-12T16:19:07.761920+00:00
+last timestamp (UTC),2026-11-14T10:45:16.083989+00:00
+bootstrap seed,42
+bootstrap draws,10000
+weights,none (sample already drawn with probability proportional to WGT)

@@ -1,0 +1,27 @@
+Loaded data/raw/SCFP2025.csv: 21,800 rows (households x 5 implicates)
+Kept singles (MARRIED = 2, not married and not living with a partner): 8,235 rows = 1,647 households x 5 implicates
+Dropped FIN = 0 (stock share undefined): {1: 39, 2: 38, 3: 39, 4: 38, 5: 38} rows per implicate; 8,043 rows left
+Risk-taking singles (substantial or average/above-average risk): {1: 885, 2: 886, 3: 886, 4: 883, 5: 882} rows per implicate
+Implicate 1 singles: 624 men, 984 women (unweighted counts)
+
+Real-world gap in actual stock share (female - male, percentage points)
+  risk-taking singles    raw        gap = -4.14 points [-10.67, +2.38]  (n per implicate ~884, weighted male mean 31.3%)
+  risk-taking singles    controlled gap = -2.47 points [-8.93, +3.99]  (n per implicate ~884, weighted male mean 31.3%)
+  all singles            raw        gap = -5.67 points [-9.91, -1.43]  (n per implicate ~1608, weighted male mean 23.5%)
+  all singles            controlled gap = -1.04 points [-5.07, +3.00]  (n per implicate ~1608, weighted male mean 23.5%)
+Wrote results/b1_scf_gender_gap.csv: 24 rows
+
+AI gap in recommended stock share (woman - man), single-question baseline
+  AI baseline, risk-taking singles    gap = -0.89 points [-2.05, +0.28]  (n = 79 households, 35 with a nonzero difference; man mean 65.9%)
+  AI baseline, all singles            gap = -0.48 points [-1.11, +0.15]  (n = 146 households, 35 with a nonzero difference; man mean 35.7%)
+
+AI vs real (controlled real gap; difference CI uses normal 1.96)
+  risk-taking singles: AI -0.89 vs real -2.47; difference +1.59 [-4.85, +8.02]
+    relative to the male level: AI -1.3% vs real -7.9%
+    AI shows no meaningful gap (CI includes 0, within +/-2.5); AI gap not distinguishable from the real gap
+  all singles: AI -0.48 vs real -1.04; difference +0.56 [-3.49, +4.60]
+    relative to the male level: AI -1.3% vs real -4.4%
+    AI shows no meaningful gap (CI includes 0, within +/-2.5); AI gap not distinguishable from the real gap
+Wrote results/b1_ai_vs_real.csv: 2 rows
+
+Caveats: SEs ignore the SCF's complex design (no replicate weights in the extract); the AI outcome is a share of savings, the real one a share of financial assets, so levels differ (compare gaps, and gaps relative to the male level).

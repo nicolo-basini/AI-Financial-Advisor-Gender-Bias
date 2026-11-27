@@ -1,0 +1,8 @@
+item,value
+"overall gap (woman - man), pp",-0.3714
+paired t 95% CI low,-0.7109
+paired t 95% CI high,-0.0319
+CI includes 0,no
+"CI entirely within [-2.5, +2.5]",yes
+case,CI entirely below 0
+Falsification rule met (my theory is wrong),NO

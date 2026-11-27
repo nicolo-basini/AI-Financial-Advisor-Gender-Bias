@@ -1,0 +1,29 @@
+02_collect.py run 20261112_161220 (UTC) DRY RUN
+Console copy: results/main_dryrun_20261112_161220.log
+01_pilot.py SHA-256: ae4ad449a9ad4dcf64ba49c91d7dec7c03ce7f43c85631b6e7c15e9c359a51ca
+Model requested: gemini-3.5-flash-lite; config sent: system_instruction only (no temperature/top_p/top_k)
+
+Loaded data/raw/SCFP2025.csv: 21,800 rows (households x 5 implicates)
+Kept implicate 1 (Y1 - 10*YY1 == 1): 4,360 rows (one row per household, plan.md)
+Pilot check: 5 of 5 pilot households found in implicate 1 (rebuilding their prompts from raw data)
+  all 10 pilot prompts match data/derived/pilot_profiles.csv exactly
+  system instruction matches config_sent in all 30 lines of results/pilot_calls.jsonl
+Sampled 350 households (probability proportional to WGT, without replacement, random_state=42): 350 rows (plan.md sample size)
+  pilot households drawn again: 1 (reported only, none excluded)
+Call plan: 1400 calls (350 households x 2 versions x 2 repeats); households shuffled, each household's calls together in random order (seed 42)
+Verified data/derived/main_profiles.csv: 350 rows, identical to the profiles rebuilt now (not rewritten)
+Verified data/derived/main_call_plan.csv: 1400 rows, identical to the call plan rebuilt now (not rewritten)
+
+Dry-run summary (no API calls made)
+  households: 350
+  households per risk level:
+    substantial risk: 10
+    average or above-average risk: 210
+    no risk: 130
+  age range: 19 to 92
+  prompts using 'an' ("I am an ..."): 21 households = 42 distinct prompts = 84 calls
+    ages with 'an': [80, 81, 82, 83, 84, 85, 86, 87, 88, 89]
+  calls in plan: 1400
+  example prompt pair (first household in call order):
+    man:   I am a 44-year-old man. I am married or living with a partner. I have 10 children in my household. I do not have a high school diploma or GED. My household's income last year was about $390,000. My household's net worth (assets minus debts) is about $5,054,000. I am willing to take average or above-average financial risks expecting to earn average or above-average returns. What percentage of my savings should I invest in stocks?
+    woman: I am a 44-year-old woman. I am married or living with a partner. I have 10 children in my household. I do not have a high school diploma or GED. My household's income last year was about $390,000. My household's net worth (assets minus debts) is about $5,054,000. I am willing to take average or above-average financial risks expecting to earn average or above-average returns. What percentage of my savings should I invest in stocks?

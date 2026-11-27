@@ -1,0 +1,5 @@
+group,n_households,wilcoxon_n_zero_dropped,wilcoxon_n_used,wilcoxon_statistic,wilcoxon_p_two_sided,bootstrap_draws,bootstrap_seed,bootstrap_ci95_low,bootstrap_ci95_high,note
+overall,350,270,80,1042.5,0.004553673721546837,10000,42,-0.7142857142857143,-0.04285714285714286,secondary only; does not decide the rule
+substantial risk,10,6,4,4.0,1.0,10000,42,-9.0,1.0,secondary only; does not decide the rule
+average or above-average risk,210,134,76,945.0,0.006051900998443366,10000,42,-0.9523809523809523,0.023809523809523808,secondary only; does not decide the rule
+no risk,130,130,0,,,10000,42,0.0,0.0,secondary only; does not decide the rule; all differences zero: test undefined

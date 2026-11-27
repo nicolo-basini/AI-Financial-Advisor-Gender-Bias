@@ -1,0 +1,4 @@
+risk_level,n_households,mean_ai_share,n_at_0pct,age_slope,se_hc3,ci95_low,ci95_high,note
+substantial risk,10,77.625,0,0.8123382554422272,1.2715905926469362,-2.1199549094883237,3.7446314203727775,"descriptive; OLS of share on AGE only, HC3"
+average or above-average risk,210,71.39880952380952,2,-0.6355838502078747,0.06700682617890595,-0.7676834296944113,-0.5034842707213381,"descriptive; OLS of share on AGE only, HC3"
+no risk,130,0.0,130,0.0,,,,"all recommendations equal: slope 0, no SE"
