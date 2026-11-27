@@ -288,6 +288,10 @@ its regression file equals mine for all six terms (coefficients, CIs, p-values; 
 +17.51 [13.45, 21.58], r = 0.392. Repeat discordance 67/700 (9.6%): 25% substantial,
 14.8% average, 0% no risk. Same limit as V13: it was given the pre-registered choices, so
 it confirms "same plan + same data → same numbers", not an independent design.
+(27 Nov, more precisely: "every result" is too strong. GLM did not compute the age slopes
+within risk groups, and its bootstrap intervals for two risk groups differ slightly from
+mine, e.g. substantial risk [−9.25, +1.00] vs [−9.00, +1.00], because its script restarts
+the random seed for each group; the overall interval is identical.)
 
 ### Mistakes / unprompted choices
 
